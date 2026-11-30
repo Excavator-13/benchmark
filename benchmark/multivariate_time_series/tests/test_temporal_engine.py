@@ -124,10 +124,19 @@ class WindowOptimizationTests(unittest.TestCase):
             with self.subTest(override=override):
                 with self.assertRaises(protocol.ProtocolError):
                     protocol.FitConfig(**override).validate()
-        with self.assertRaisesRegex(protocol.ProtocolError, "protocol-v3.md"):
-            protocol.require_formal_controls(
-                protocol.FitConfig(hidden_size=protocol.HIDDEN_SIZE)
-            )
+        protocol.require_formal_controls(
+            protocol.FitConfig(hidden_size=protocol.HIDDEN_SIZE)
+        )
+        identities = protocol.protocol_document_identities(require_v3=True)
+        self.assertEqual(
+            [item["path"] for item in identities],
+            [
+                "research/phases/P02/protocol-v3.md",
+                "research/phases/P02/protocol-v2.md",
+                "research/phases/P02/protocol.md",
+            ],
+        )
+        self.assertEqual(identities[0]["sha256"], protocol.protocol_content_sha256())
         with self.assertRaises(protocol.ProtocolError):
             protocol.require_formal_controls(protocol.FitConfig(epochs=2))
 
