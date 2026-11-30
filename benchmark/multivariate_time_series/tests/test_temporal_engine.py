@@ -113,7 +113,7 @@ class WindowOptimizationTests(unittest.TestCase):
 
     def test_configuration_violations_are_rejected(self):
         for override in (
-            {"epochs": 201},
+            {"epochs": 401},
             {"threads": 2},
             {"learning_rate": 0.01},
             {"node_chunk": 0},
@@ -124,9 +124,10 @@ class WindowOptimizationTests(unittest.TestCase):
             with self.subTest(override=override):
                 with self.assertRaises(protocol.ProtocolError):
                     protocol.FitConfig(**override).validate()
-        protocol.require_formal_controls(
-            protocol.FitConfig(hidden_size=protocol.HIDDEN_SIZE)
-        )
+        with self.assertRaisesRegex(protocol.ProtocolError, "protocol-v3.md"):
+            protocol.require_formal_controls(
+                protocol.FitConfig(hidden_size=protocol.HIDDEN_SIZE)
+            )
         with self.assertRaises(protocol.ProtocolError):
             protocol.require_formal_controls(protocol.FitConfig(epochs=2))
 

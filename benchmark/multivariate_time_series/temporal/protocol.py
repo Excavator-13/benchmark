@@ -1,8 +1,8 @@
-"""Fixed ``P2-effective-training-L6-H3-v2`` constants and stage contracts.
+"""Fixed ``P2-effective-training-L6-H3-v3`` constants and stage contracts.
 
-Everything scientific in this package derives from ``research/phases/P02/
-protocol-v2.md``, its immutable inherited v1 document, and inherited P01
-definitions. The documents are identity-bound before evidence can be published.
+Everything scientific in this package derives from the research-owned v3
+protocol when finalized, its immutable v2 and v1 ancestors, and inherited P01
+definitions. The ordered documents are identity-bound before evidence can be published.
 
 Nothing in this module imports torch, pandas or psutil: the saved-only checks
 must run with only NumPy available.
@@ -19,16 +19,19 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from benchmark.nograph_baseline import protocol as p01
 
-SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v2"
+SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v3"
 ARTIFACT_FORMAT_VERSION = 2
 REPORT_VERSION = 1
 
 #: Ordered scientific documents required by the current execution profile.
-P02_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v2.md"
+P02_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v3.md"
+P02_V2_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v2.md"
 P02_INHERITED_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol.md"
 P02_INHERITED_PROTOCOL_SHA256 = "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+P02_V2_PROTOCOL_SHA256 = "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
 P02_PROTOCOL_DOCUMENTS = (
-    ("research/phases/P02/protocol-v2.md", P02_PROTOCOL_PATH),
+    ("research/phases/P02/protocol-v3.md", P02_PROTOCOL_PATH),
+    ("research/phases/P02/protocol-v2.md", P02_V2_PROTOCOL_PATH),
     ("research/phases/P02/protocol.md", P02_INHERITED_PROTOCOL_PATH),
 )
 
@@ -53,7 +56,7 @@ OPERATIONS: Tuple[str, ...] = (
 # -- section 3: model and optimization unit ---------------------------------
 HIDDEN_SIZE = 32
 LAYERS = 1
-EPOCHS = 200
+EPOCHS = 400
 TRAIN_WINDOW_COUNT = 19
 UPDATES_PER_EPOCH = TRAIN_WINDOW_COUNT
 TOTAL_UPDATES = EPOCHS * UPDATES_PER_EPOCH
@@ -62,7 +65,7 @@ ADAM_EPS = 1e-8
 WEIGHT_DECAY = 0.0
 AMSGRAD = False
 GRAD_CLIP_NORM = 1.0
-DIAGNOSTIC_EPOCHS: Tuple[int, ...] = (10, 50, 100, 200)
+DIAGNOSTIC_EPOCHS: Tuple[int, ...] = (10, 50, 100, 200, 300, 400)
 PARAMETER_COUNTS: Mapping[str, int] = {"GRU": 3459, "LSTM": 4579}
 LR_CANDIDATES: Tuple[float, ...] = (1e-3, 3e-3)
 SEEDS: Tuple[int, ...] = (0, 1, 2)
@@ -73,7 +76,8 @@ CANDIDATE_ROLES: Tuple[str, ...] = ("screening", "confirmation")
 LEARNING_TRAIN_REDUCTION = 0.10
 LEARNING_VAL_REDUCTION = 0.05
 ZERO_MAE_IMPROVEMENT = 0.05
-BUDGET_TAIL_EPOCH = 160
+BUDGET_TAIL_EPOCH = 320
+BUDGET_TAIL_FULL_EPOCH = 400
 BUDGET_TAIL_RELATIVE = 0.01
 MIN_PASSING_SEEDS = 2
 REQUIRED_SEED_COUNT = 3
@@ -92,7 +96,7 @@ FIT_SECONDS = 60 * 60
 BATCH_SECONDS = 12 * 60 * 60
 STEADY_STATE_EPOCHS: Tuple[int, ...] = (6, 7, 8, 9, 10)
 COST_RESERVE_FACTOR = 1.3
-COST_RESERVE_NOTE = "setup + 2*200*t with a 30% terminal reserve"
+COST_RESERVE_NOTE = "setup + 2*400*t with a 30% terminal reserve"
 MAX_FITS_PER_BLOCK = 7
 MAX_BLOCK_FITS = 42
 
@@ -181,20 +185,29 @@ def content_sha256(payload: Any) -> str:
 
 
 def protocol_content_sha256() -> Optional[str]:
-    """SHA256 of the current v2 protocol document, or ``None`` when absent."""
+    """SHA256 of the v3 document or, before finalization, its software identity."""
     if P02_PROTOCOL_PATH.is_file():
         return protocol_document_sha256(P02_PROTOCOL_PATH)
-    return None
+    return content_sha256(protocol_identity_payload())
 
 
-def protocol_document_identities() -> List[Dict[str, str]]:
-    """Return ordered, validated identities for v2 and its immutable v1 basis."""
+def protocol_document_identities(*, require_v3: bool = False) -> List[Dict[str, str]]:
+    """Return the ordered v3 -> v2 -> v1 identities used by this entry."""
     identities: List[Dict[str, str]] = []
-    for relative_path, path in P02_PROTOCOL_DOCUMENTS:
+    for index, (relative_path, path) in enumerate(P02_PROTOCOL_DOCUMENTS):
         if not path.is_file():
+            if index == 0 and not require_v3:
+                identities.append({"path": relative_path, "sha256": "unfinalized"})
+                continue
             raise ProtocolError(f"required protocol document is missing: {relative_path}")
         identities.append({"path": relative_path, "sha256": protocol_document_sha256(path)})
-    inherited = identities[1]["sha256"]
+    v2 = identities[1]["sha256"]
+    if v2 != P02_V2_PROTOCOL_SHA256:
+        raise ProtocolError(
+            "inherited v2 protocol identity differs from its frozen SHA256: "
+            f"expected {P02_V2_PROTOCOL_SHA256}, got {v2}"
+        )
+    inherited = identities[2]["sha256"]
     if inherited != P02_INHERITED_PROTOCOL_SHA256:
         raise ProtocolError(
             "inherited v1 protocol identity differs from the research-declared "
@@ -210,6 +223,13 @@ def protocol_identity_payload() -> Dict[str, Any]:
     }
 
 
+def require_finalized_v3_protocol() -> None:
+    """Formal v3 work requires the research-owned immutable protocol document."""
+    identities = protocol_document_identities(require_v3=True)
+    if identities[0]["sha256"] == "unfinalized":
+        raise ProtocolError("formal v3 work requires a finalized protocol-v3.md")
+
+
 def validate_protocol_identity(provenance: Mapping[str, Any]) -> None:
     """Reject historical or incomplete provenance before saved evidence is used."""
     version = provenance.get("scientific_version")
@@ -223,7 +243,7 @@ def validate_protocol_identity(provenance: Mapping[str, Any]) -> None:
     actual = (provenance.get("protocol") or {}).get("identity")
     if actual != expected:
         raise ProtocolError(
-            "saved evidence is missing or has different v2/inherited protocol "
+            "saved evidence is missing or has different v3/v2/v1 protocol "
             "document identities"
         )
 
@@ -239,7 +259,7 @@ def validate_bound_protocol_identity(
         )
     if identity != protocol_identity_payload():
         raise ProtocolError(
-            f"{artifact} is missing or has changed v2/inherited protocol identities"
+            f"{artifact} is missing or has changed v3/v2/v1 protocol identities"
         )
 
 
@@ -438,6 +458,14 @@ def require_formal_controls(config: FitConfig) -> None:
         raise ProtocolError(
             "formal purpose requires complete protocol controls; deviations: "
             + ", ".join(deviations)
+        )
+    require_finalized_v3_protocol()
+
+
+def require_formal_scope(dataset: str, model: str, mode: str = "count") -> None:
+    if (dataset, model, mode) != ("r0", "GRU", "count"):
+        raise ProtocolError(
+            "formal v3 scope is restricted to dataset r0, mode count and model GRU"
         )
 
 

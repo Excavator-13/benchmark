@@ -16,7 +16,7 @@ from benchmark.multivariate_time_series.temporal import checks, protocol, runner
 
 class PublicSurfaceTests(unittest.TestCase):
     def test_versions_and_config_alias(self):
-        self.assertEqual(entry.PROTOCOL_VERSION, "P2-effective-training-L6-H3-v2")
+        self.assertEqual(entry.PROTOCOL_VERSION, "P2-effective-training-L6-H3-v3")
         self.assertEqual(entry.SCIENTIFIC_VERSION, protocol.SCIENTIFIC_VERSION)
         self.assertEqual(entry.ARTIFACT_FORMAT_VERSION, 2)
         self.assertIs(entry.Config, protocol.FitConfig)
@@ -98,6 +98,11 @@ class StagedChainTests(unittest.TestCase):
                 epochs=1,
                 candidate_role="screening",
             )
+            low_config = fx.read_json(Path(low["run_dir"]) / "config.json")
+            self.assertIsNone(low_config.get("parent"))
+            low_scores = fx.read_json(Path(low["run_dir"]) / "scores.json")
+            self.assertEqual(low_scores["init"]["epoch"], 0)
+            self.assertEqual(low_config["scientific_version"], protocol.SCIENTIFIC_VERSION)
             selection = runner.run_select(
                 {
                     "block_id": "chain-block",

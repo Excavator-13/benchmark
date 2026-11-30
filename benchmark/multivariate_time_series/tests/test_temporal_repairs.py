@@ -489,7 +489,7 @@ ledger.record(execution_id="writer", run_id="writer", seconds=11)
         block = self.root/'block'
         fx.write_json(block/'selection.json', fx.selection_document(self.root, winner_run_dir=directory))
         with patch.object(self.data, 'report_arrays', side_effect=AssertionError('test access')) as sentinel:
-            with self.assertRaises(report.ReportError):
+            with self.assertRaises(protocol.ProtocolError):
                 runner.run_report({'purpose':'formal','block_dir':str(block),'run_dir':str(directory),
                                    'run_id':'refused','output_root':str(self.root)}, data=self.data)
         sentinel.assert_not_called()

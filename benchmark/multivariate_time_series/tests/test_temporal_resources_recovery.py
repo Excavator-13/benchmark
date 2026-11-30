@@ -291,10 +291,12 @@ class LedgerAndWatchdogTests(unittest.TestCase):
 
     def test_cost_gate_limits(self):
         history = _history(10, wall=1.0)
-        passed = resources.cost_gate(history, epochs=200, setup_seconds=0.0)
+        passed = resources.cost_gate(history, epochs=400, setup_seconds=0.0)
         self.assertEqual(passed["status"], "ok", passed)
         self.assertAlmostEqual(passed["steady_state_median_seconds"], 1.0)
-        self.assertAlmostEqual(passed["estimate_seconds"], 1.3 * 400.0)
+        self.assertAlmostEqual(passed["estimate_seconds"], 1.3 * 800.0)
+        self.assertEqual(protocol.EPOCHS, 400)
+        self.assertEqual(protocol.TOTAL_UPDATES, 7600)
         slow_sample = resources.cost_gate(
             history, sample_seconds=protocol.COST_SAMPLE_SECONDS + 1
         )
@@ -517,6 +519,16 @@ class CheckpointTests(unittest.TestCase):
                 best_path, expected_config=protocol.FitConfig(epochs=3, hidden_size=4)
             )
 
+    def test_v2_checkpoint_cannot_be_loaded_as_v3_and_is_not_modified(self):
+        path = self.root / "v2-last.pt"
+        payload = self._payload()
+        payload["scientific_version"] = "P2-effective-training-L6-H3-v2"
+        torch.save(payload, path)
+        before = path.read_bytes()
+        with self.assertRaisesRegex(protocol.ProtocolError, "current entry requires P2-effective-training-L6-H3-v3"):
+            checkpoints.load_last(path)
+        self.assertEqual(path.read_bytes(), before)
+
 
 class ResumeTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -544,6 +556,20 @@ class ResumeTests(unittest.TestCase):
             after_update=interrupt,
             ledger_path=self.ledger,
         )
+
+    def test_v2_recovery_state_is_rejected_without_mutating_parent(self):
+        parent = self._interrupt()
+        parent_dir = Path(parent["run_dir"])
+        recovery_path = parent_dir / "recovery" / "last.pt"
+        payload = torch.load(recovery_path, map_location="cpu", weights_only=False)
+        payload["scientific_version"] = "P2-effective-training-L6-H3-v2"
+        torch.save(payload, recovery_path)
+        before = fx.tree_digest(parent_dir)
+        with self.assertRaises(recovery.RecoveryError):
+            recovery.load_parent(
+                parent_dir, ledger_path=self.ledger, batch_id="p02-t006"
+            )
+        self.assertEqual(fx.tree_digest(parent_dir), before)
 
     def test_interrupted_and_resumed_trajectory_matches_uninterrupted(self):
         uninterrupted = fx.fit_run(

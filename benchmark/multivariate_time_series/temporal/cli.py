@@ -72,7 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=MODULE,
         description=(
-            "P02 effective GRU/LSTM entry. Stages: preflight, fit (train/validation "
+            "P02 effective v3 entry (formal scope r0/count/GRU). Stages: preflight, fit (train/validation "
             "only), select (frozen learning rate), diagnose (section-5 gates), "
             "report (four rolling test windows), recompute/compare (saved evidence), "
             "resume (parent-linked recovery), budget-debit (ledger-only). "
@@ -456,6 +456,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
     else:
         config_payload = _config_payload(args)
     if args.purpose == "formal":
+        protocol.require_formal_scope(args.data_name, config_payload["model"])
         protocol.require_formal_controls(protocol.FitConfig.from_payload(config_payload))
     lock_path = _lock_path(args)
     preflight_request = _preflight_request(args, operation=operation)

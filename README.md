@@ -657,10 +657,11 @@ they validate those saved records without reading the original sources.
 ### 4.7 P02 effective recurrent entry (`benchmark.multivariate_time_series`)
 
 `benchmark/multivariate_time_series/effective_temporal_training.py` is the
-protocol-isolated CPU GRU/LSTM entry for `P2-effective-training-L6-H3-v2`
-(`research/phases/P02/protocol-v2.md` and its immutable inherited
-`research/phases/P02/protocol.md`, sections 2–7). New evidence binds both
-ordered document identities, including the research-declared inherited v1 hash.
+protocol-isolated CPU recurrent entry for `P2-effective-training-L6-H3-v3`
+(`research/phases/P02/protocol-v3.md`, its immutable v2 ancestor and the
+inherited v1/P01 basis). New evidence binds the ordered v3, v2 and v1 protocol
+identities. Formal v3 scope is r0/count/GRU only, and formal operations reject
+v1/v2 evidence and require the research-owned v3 protocol to be finalized.
 It is intentionally **staged**
 instead of one implicit train-then-test call:
 
@@ -691,7 +692,7 @@ ignored `scratch/effective-temporal/`; `--purpose formal` writes
 `research/runs/`. A development output that resolves inside `research/runs/`
 (including through a symlink alias) is rejected before any directory or worker is
 created. Purpose never changes a scientific calculation. Formal operation
-requires a complete 200-epoch / 3,800-update protocol trajectory and is a research-side
+requires a complete 400-epoch / 7,600-update protocol trajectory and is a research-side
 authorization decision, not an implementation action.
 
 Commands (run from the repository root; one worker at a time, fresh
@@ -769,7 +770,7 @@ python -m benchmark.multivariate_time_series.effective_temporal_training resume 
     --output-root scratch/effective-temporal --data-name r0
 ```
 
-`fit` accepts `--model`, `--seed`, `--learning-rate`, `--epochs` (frozen at 200
+`fit` accepts `--model`, `--seed`, `--learning-rate`, `--epochs` (frozen at 400
 for formal runs), `--hidden-size`, `--layers`, `--node-chunk`, `--grad-clip`,
 `--threads` (only 1), `--candidate-role`, `--repeat-role`, and `--setup-seconds`
 for a conservative development timing injection. Measured setup time is always
@@ -788,14 +789,14 @@ Development RSS overrides are recorded in effective protocol controls and make
 those controls incomplete, including when inherited by a resumed trajectory.
 
 Formal `fit` and `resume` validate the training configuration against the frozen
-protocol, including its 200-epoch target, before starting a worker. The
+protocol, including its 400-epoch target, before starting a worker. The
 configuration comes from the parent for `resume`. Training controls that depart
 from the frozen protocol are labelled development overrides and are ineligible
 for formal reporting. Fixed-parameter score blocks are saved at initialization and
-epochs 10, 50, 100 and 200. The budget-tail gate uses the best validation MSE
-through epoch 160 and through epoch 200, reported as `b160` and `b200`; v1
-`b80`/`b100` evidence is not reinterpreted.
-The conservative full-fit estimate is `1.3*(setup + 2*200*t)`, where `t` is
+epochs 10, 50, 100, 200, 300 and 400. The budget-tail gate uses the best validation MSE
+through epoch 320 and through epoch 400, reported as `b320` and `b400`; v2
+`b160`/`b200` evidence is not reinterpreted.
+The conservative full-fit estimate is `1.3*(setup + 2*400*t)`, where `t` is
 the median complete-epoch duration over epochs 6 through 10.
 
 The explicit `budget-debit` operation registers conservative prior preparation
@@ -851,7 +852,7 @@ need NumPy and the saved artifacts; torch, pandas, Arrow, demand and graph reade
 are not required. Recompute derives sample counts from arrays and canonical keys.
 This current entry rejects v1 evidence rather than inferring a version from
 matching arrays. Historical v1 operations remain tied to runner `3bd9fa4` or its
-run-source baseline `bf5abed8`; v1 checkpoints cannot resume under v2.
+run-source baseline `bf5abed8`; v1/v2 checkpoints cannot resume under v3.
 When saved evidence links to an available active batch ledger, select, diagnose,
 report, recompute and compare enforce its cumulative 12-hour budget before work
 and at cancellation points between saved reads, metric units, seeds and inference

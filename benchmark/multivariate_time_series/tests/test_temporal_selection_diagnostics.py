@@ -130,7 +130,7 @@ class SelectionTests(unittest.TestCase):
 
 
 class LongTrajectoryTests(unittest.TestCase):
-    """One complete 200-epoch development trajectory for the diagnostic nodes."""
+    """One complete v3-length development trajectory for the diagnostic nodes."""
 
     def test_complete_history_and_diagnostic_node_scores(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -163,7 +163,7 @@ class LongTrajectoryTests(unittest.TestCase):
             self.assertEqual(scores["init"]["epoch"], 0)
             self.assertEqual(scores["10"]["updates"], 10 * protocol.UPDATES_PER_EPOCH)
             self.assertEqual(scores["100"]["updates"], 100 * protocol.UPDATES_PER_EPOCH)
-            self.assertEqual(scores["200"]["updates"], protocol.TOTAL_UPDATES)
+            self.assertEqual(scores["400"]["updates"], protocol.TOTAL_UPDATES)
             report = fx.read_json(directory / "report.json")
             self.assertEqual(report["total_updates"], protocol.TOTAL_UPDATES)
             self.assertEqual(report["history_epochs"], protocol.EPOCHS)
@@ -317,7 +317,7 @@ class DiagnosticsGateTests(unittest.TestCase):
         )
 
     def test_budget_tail_boundary_and_both_zero_rule(self):
-        flat = [10.0] * 159 + [5.0] + [4.95] * 40
+        flat = [10.0] * 319 + [5.0] + [4.95] * 80
         a_runs = {
             seed: self._run(
                 f"a{seed}-tail", **self._passing(seed, history_values=flat)
@@ -327,7 +327,9 @@ class DiagnosticsGateTests(unittest.TestCase):
         gate = self._diagnose(a_runs)["gates"]["budget_tail_stability"]
         self.assertEqual(gate["status"], "pass", gate)
         self.assertAlmostEqual(gate["per_seed"][0]["relative"], 0.01, places=12)
-        steeper = [10.0] * 159 + [5.0] + [4.94] * 40
+        self.assertEqual(gate["per_seed"][0]["b320"], 5.0)
+        self.assertEqual(gate["per_seed"][0]["b400"], 4.95)
+        steeper = [10.0] * 319 + [5.0] + [4.94] * 80
         a_runs = {
             seed: self._run(
                 f"a{seed}-steep", **self._passing(seed, history_values=steeper)
@@ -347,32 +349,32 @@ class DiagnosticsGateTests(unittest.TestCase):
         self.assertEqual(gate["status"], "pass")
         self.assertTrue(gate["per_seed"][0]["both_zero"])
 
-    def test_v2_tail_interval_can_disagree_with_v1_interval(self):
-        old_pass_new_fail = [5.0] * 160 + [4.9] * 40
+    def test_v2_tail_interval_can_disagree_with_v3_interval(self):
+        old_pass_new_fail = [5.0] * 320 + [4.9] * 80
         a_runs = {
             seed: self._run(f"old-pass-{seed}", **self._passing(seed, history_values=old_pass_new_fail))
             for seed in protocol.SEEDS
         }
         gate = self._diagnose(a_runs)["gates"]["budget_tail_stability"]
         self.assertEqual(gate["status"], "fail")
-        self.assertEqual(gate["per_seed"][0]["b160"], 5.0)
-        self.assertEqual(gate["per_seed"][0]["b200"], 4.9)
+        self.assertEqual(gate["per_seed"][0]["b320"], 5.0)
+        self.assertEqual(gate["per_seed"][0]["b400"], 4.9)
 
-        old_fail_new_pass = [5.0] * 80 + [4.0] * (protocol.EPOCHS - 80)
+        old_fail_new_pass = [5.0] * 80 + [4.9] * 240 + [4.852] * 80
         a_runs = {
             seed: self._run(f"old-fail-{seed}", **self._passing(seed, history_values=old_fail_new_pass))
             for seed in protocol.SEEDS
         }
         gate = self._diagnose(a_runs)["gates"]["budget_tail_stability"]
         self.assertEqual(gate["status"], "pass")
-        self.assertEqual(gate["per_seed"][0]["b160"], 4.0)
-        self.assertEqual(gate["per_seed"][0]["b200"], 4.0)
+        self.assertEqual(gate["per_seed"][0]["b320"], 4.9)
+        self.assertEqual(gate["per_seed"][0]["b400"], 4.852)
 
-    def test_complete_100_epoch_artifact_is_incomplete_for_v2(self):
+    def test_complete_200_epoch_artifact_is_incomplete_for_v3(self):
         a_runs = {
             seed: self._run(
-                f"v1-length-{seed}", epochs=100,
-                **self._passing(seed, history_values=[8.0] * 100),
+                f"v2-length-{seed}", epochs=200,
+                **self._passing(seed, history_values=[8.0] * 200),
             )
             for seed in protocol.SEEDS
         }
@@ -399,6 +401,30 @@ class DiagnosticsGateTests(unittest.TestCase):
             temporal_selection.load_candidate(run)
         self.assertIn("3bd9fa4", str(raised.exception))
         self.assertIn("bf5abed8", str(raised.exception))
+
+    def test_v2_run_is_rejected_without_mutating_historical_evidence(self):
+        run = fx.synthetic_completed_run(self.root, "historical-v2")
+        config_path = run / "config.json"
+        config = fx.read_json(config_path)
+        config["scientific_version"] = "P2-effective-training-L6-H3-v2"
+        fx.write_json(config_path, config)
+        before = fx.tree_digest(run)
+        with self.assertRaises(diagnostics.DiagnosticsError):
+            diagnostics.load_run_evidence(run)
+        self.assertEqual(fx.tree_digest(run), before)
+
+    def test_v3_protocol_identity_records_ordered_ancestors(self):
+        documents = protocol.protocol_identity_payload()["documents"]
+        self.assertEqual(
+            [document["path"] for document in documents],
+            [
+                "research/phases/P02/protocol-v3.md",
+                "research/phases/P02/protocol-v2.md",
+                "research/phases/P02/protocol.md",
+            ],
+        )
+        self.assertEqual(documents[1]["sha256"], protocol.P02_V2_PROTOCOL_SHA256)
+        self.assertEqual(documents[2]["sha256"], protocol.P02_INHERITED_PROTOCOL_SHA256)
 
     def test_two_of_three_seeds_can_carry_a_gate(self):
         a_runs = {}

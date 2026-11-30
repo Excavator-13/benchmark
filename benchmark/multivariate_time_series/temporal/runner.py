@@ -233,6 +233,9 @@ def run_fit(
         raise RunnerError(f"operation {operation!r} is not a fitting stage")
     config = protocol.FitConfig.from_payload(request["config"])
     if purpose == "formal":
+        protocol.require_formal_scope(
+            str(request["data_name"]), config.model, str(request.get("mode", "count"))
+        )
         protocol.require_formal_controls(config)
     controls = {
         "complete": config.complete_protocol and resource_controls["complete"],
@@ -742,6 +745,13 @@ def run_fit(
 
 @resources.account_stage
 def run_preflight(request: Mapping[str, Any]) -> Dict[str, Any]:
+    if str(request["purpose"]) == "formal":
+        if request.get("data_name") is None:
+            raise protocol.ProtocolError("formal v3 preflight requires --data-name r0")
+        protocol.require_formal_scope(
+            str(request["data_name"]), str(request.get("model", "GRU"))
+        )
+        protocol.require_finalized_v3_protocol()
     return resources.preflight(
         purpose=str(request["purpose"]),
         operation=str(request.get("operation", "preflight")),
@@ -774,6 +784,9 @@ def run_select(request: Mapping[str, Any], *, repo: Optional[Path] = None) -> Di
         for path in request["candidates"]
     ]
     first = candidates[0]
+    if purpose == "formal":
+        protocol.require_finalized_v3_protocol()
+        protocol.require_formal_scope(first.dataset, first.model, first.mode)
     block = artifacts.reserve_block(
         str(request["block_id"]),
         purpose=purpose,
@@ -874,6 +887,12 @@ def run_select(request: Mapping[str, Any], *, repo: Optional[Path] = None) -> Di
 
 
 def run_diagnose(request: Mapping[str, Any]) -> Dict[str, Any]:
+    if str(request["purpose"]) == "formal":
+        protocol.require_finalized_v3_protocol()
+        if request.get("dataset") is not None and request.get("model") is not None:
+            protocol.require_formal_scope(
+                str(request["dataset"]), str(request["model"])
+            )
     return temporal_diagnostics.run_diagnose(request)
 
 
@@ -976,6 +995,11 @@ def run_report(
         "complete": winner_config.complete_protocol, "deviations": winner_config.deviations()}
     winner_complete = winner_config.complete_protocol and winner_controls.get("complete") is True
     if purpose == "formal":
+        protocol.require_formal_scope(
+            str((winner_config_doc.get("dataset") or {}).get("name")),
+            winner_config.model,
+            str((winner_config_doc.get("dataset") or {}).get("mode", "count")),
+        )
         protocol.require_formal_controls(winner_config)
         if not winner_complete:
             raise protocol.ProtocolError("formal report requires complete effective resource controls")

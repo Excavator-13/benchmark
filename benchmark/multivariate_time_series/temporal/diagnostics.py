@@ -482,7 +482,7 @@ def gate_budget_tail(
             )
             continue
         before = min(float(value) for value in values[: protocol.BUDGET_TAIL_EPOCH])
-        full = min(float(value) for value in values)
+        full = min(float(value) for value in values[: protocol.BUDGET_TAIL_FULL_EPOCH])
         if before == 0.0 and full == 0.0:
             relative = 0.0
             both_zero = True
@@ -493,8 +493,8 @@ def gate_budget_tail(
                     "seed": seed,
                     "run_id": evidence["run_id"],
                     "status": FAIL,
-                    "b160": before,
-                    "b200": full,
+                    "b320": before,
+                    "b400": full,
                     "relative": None,
                     "reason": (
                         "the cutoff minimum is zero while the full-budget minimum is positive; that ordering is "
@@ -518,8 +518,8 @@ def gate_budget_tail(
                 "seed": seed,
                 "run_id": evidence["run_id"],
                 "status": status,
-                "b160": before,
-                "b200": full,
+                "b320": before,
+                "b400": full,
                 "cutoff_epoch": protocol.BUDGET_TAIL_EPOCH,
                 "full_budget_epoch": protocol.EPOCHS,
                 "both_zero": both_zero,
@@ -533,6 +533,7 @@ def gate_budget_tail(
         threshold={
             "relative": protocol.BUDGET_TAIL_RELATIVE,
             "best_through_epoch": protocol.BUDGET_TAIL_EPOCH,
+            "full_budget_epoch": protocol.BUDGET_TAIL_FULL_EPOCH,
             "required_seeds": protocol.MIN_PASSING_SEEDS,
         },
         per_seed=rows,
