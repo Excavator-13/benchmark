@@ -342,7 +342,7 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 对象：D041 接受的固定 400 轮 r0/GRU 跟进方向、[v3 科学协议](../phases/P02/protocol-v3.md)及 `extend-effective-training-budget-v3` [归档交付](../../openspec/changes/archive/2026-11-29-extend-effective-training-budget-v3/)。研究侧按[验收与回收报告](../reports/p02-t006-software-closeout-20261129-01/report.md)接受独立软件 PASS 并关闭委托；v3 协议于 2026-11-29 定稿。该软件和协议交付只证明正式研究执行的前置条件就绪，不构成 v3 拟合结果或 T006 研究验收。
 
-存储：OpenSpec 变更已归档并与实现一并提交推送；研究侧软件验收记录和 v3 协议位于本机工作区，未封存或核验异地备份。
+存储：OpenSpec 归档提交 `a7f562f` 当时没有包含 v3 runtime 实现；原研究提交 `3e01f28` 保存了协议与研究记录。实现后来由 `550c5ce` 正常提交，协议身份测试修正由 `ea74341` 提交；提交后完整 recurrent suite 159/159 通过，恢复审计见[报告](../reports/p02-t006-v3-implementation-recovery-20261130-01/report.md)。两个代码提交已于 2026-11-30 推送至 `origin/zzy_p02_t006`，远端目标为 `ea74341`。本次研究记录更新由后续文档提交保存并同步至同一分支。未封存，异地备份与恢复未核验。
 
 ## P02-T006 v3 r0/GRU 执行与测试（2026-11-29）
 
