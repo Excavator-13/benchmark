@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import resources, protocol
+from . import plan as temporal_plan
 
 
 class SelectionError(protocol.ProtocolError):
@@ -43,6 +44,10 @@ class Candidate:
     run_sha256: Optional[str]
     message: Optional[str] = None
     protocol_controls_complete: bool = True
+    scientific_version: str = protocol.SCIENTIFIC_VERSION
+    plan_sha256: Optional[str] = None
+    tier_id: Optional[str] = None
+    tier: Optional[Dict[str, Any]] = None
 
     def payload(self) -> Dict[str, Any]:
         return {
@@ -67,6 +72,10 @@ class Candidate:
             "run_sha256": self.run_sha256,
             "message": self.message,
             "protocol_controls_complete": self.protocol_controls_complete,
+            "scientific_version": self.scientific_version,
+            "plan_sha256": self.plan_sha256,
+            "tier_id": self.tier_id,
+            "tier": self.tier,
         }
 
 
@@ -77,7 +86,12 @@ def _read_json(path: Path) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def load_candidate(run_dir: Path) -> Candidate:
+def load_candidate(
+    run_dir: Path,
+    *,
+    resolved_plan: Optional[temporal_plan.ExperimentPlan] = None,
+    tier_id: Optional[str] = None,
+) -> Candidate:
     """Read one candidate trajectory's frozen identity and validation score."""
     resources.check_stage_budget()
     directory = Path(run_dir)
@@ -91,21 +105,47 @@ def load_candidate(run_dir: Path) -> Candidate:
             f"candidate {directory} is not artifact format "
             f"{protocol.ARTIFACT_FORMAT_VERSION}"
         )
-    if config_doc.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
-        try:
-            protocol.validate_bound_protocol_identity(
-                config_doc.get("scientific_version"), None,
-                artifact=f"candidate {directory}",
-            )
-        except protocol.ProtocolError as exc:
-            raise SelectionError(str(exc)) from exc
+    try:
+        binding = temporal_plan.verify_plan_binding(
+            directory, resolved=resolved_plan, tier_id=tier_id
+        )
+    except protocol.ProtocolError as exc:
+        raise SelectionError(str(exc)) from exc
+    if resolved_plan is not None and binding is None:
+        raise SelectionError(
+            f"candidate {directory} carries no staged configuration binding; the "
+            "resolved configuration cannot consume it"
+        )
+    if binding is None:
+        if config_doc.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
+            try:
+                protocol.validate_bound_protocol_identity(
+                    config_doc.get("scientific_version"),
+                    None,
+                    artifact=f"candidate {directory}",
+                )
+            except protocol.ProtocolError as exc:
+                raise SelectionError(str(exc)) from exc
+        config = protocol.FitConfig.from_payload(config_doc["config"])
+        scientific_version = protocol.SCIENTIFIC_VERSION
+    else:
+        config = protocol.FitConfig.from_payload(
+            config_doc["config"], tier=binding["tier"]
+        )
+        scientific_version = binding["plan"].scientific_version
     status_doc = _read_json(directory / "status.json") or {}
-    config = protocol.FitConfig.from_payload(config_doc["config"])
     dataset = config_doc.get("dataset", {})
     roles = config_doc.get("roles", {})
     provenance = _read_json(directory / "provenance.json") or {}
     try:
-        protocol.validate_protocol_identity(provenance)
+        if binding is None:
+            protocol.validate_protocol_identity(provenance)
+        else:
+            protocol.validate_protocol_identity(
+                provenance,
+                scientific_version=binding["plan"].scientific_version,
+                identity=binding["protocol_identity"],
+            )
     except protocol.ProtocolError as exc:
         raise SelectionError(f"candidate {directory}: {exc}") from exc
     data = provenance.get("data") or {}
@@ -118,50 +158,46 @@ def load_candidate(run_dir: Path) -> Candidate:
         raise SelectionError(
             f"candidate {directory} has unexpected status {state!r}"
         )
+    shared = {
+        "learning_rate": float(config.learning_rate),
+        "run_id": run_id,
+        "run_dir": str(directory.resolve()),
+        "seed": int(config.seed),
+        "model": config.model,
+        "dataset": str(dataset.get("name", "")),
+        "mode": str(dataset.get("mode", "")),
+        "purpose": str(config_doc.get("purpose", "")),
+        "config": config.to_payload(),
+        "roles": dict(roles),
+        "condition_id": (config_doc.get("condition") or {}).get("condition_id"),
+        "data_sha256": data.get("source_sha256"),
+        "keys_sha256": data.get("node_keys_sha256"),
+        "protocol_sha256": protocol_entry.get("sha256"),
+        "protocol_controls_complete": (config_doc.get("protocol_controls") or {}).get(
+            "complete"
+        )
+        is True,
+        "scientific_version": scientific_version,
+        "plan_sha256": binding["plan_sha256"] if binding else None,
+        "tier_id": binding["tier_id"] if binding else None,
+        "tier": binding["tier"].to_payload() if binding else None,
+    }
     if state != "completed" or best is None:
         return Candidate(
-            learning_rate=float(config.learning_rate),
-            run_id=run_id,
-            run_dir=str(directory.resolve()),
+            **shared,
             status="failed" if state == "failed" else "incomplete",
             validation_mse=None,
             validation_mae=None,
             selected_epoch=None,
-            seed=int(config.seed),
-            model=config.model,
-            dataset=str(dataset.get("name", "")),
-            mode=str(dataset.get("mode", "")),
-            purpose=str(config_doc.get("purpose", "")),
-            config=config.to_payload(),
-            roles=dict(roles),
-            condition_id=(config_doc.get("condition") or {}).get("condition_id"),
-            data_sha256=data.get("source_sha256"),
-            keys_sha256=data.get("node_keys_sha256"),
-            protocol_sha256=protocol_entry.get("sha256"),
             run_sha256=None,
             message=str(status_doc.get("detail") or "run did not complete"),
-            protocol_controls_complete=(config_doc.get("protocol_controls") or {}).get("complete") is True,
         )
     return Candidate(
-        learning_rate=float(config.learning_rate),
-        run_id=run_id,
-        run_dir=str(directory.resolve()),
+        **shared,
         status="complete",
-        protocol_controls_complete=(config_doc.get("protocol_controls") or {}).get("complete") is True,
         validation_mse=float(best["MSE"]),
         validation_mae=float(best["MAE"]),
         selected_epoch=int(best.get("epoch", 0)),
-        seed=int(config.seed),
-        model=config.model,
-        dataset=str(dataset.get("name", "")),
-        mode=str(dataset.get("mode", "")),
-        purpose=str(config_doc.get("purpose", "")),
-        config=config.to_payload(),
-        roles=dict(roles),
-        condition_id=(config_doc.get("condition") or {}).get("condition_id"),
-        data_sha256=data.get("source_sha256"),
-        keys_sha256=data.get("node_keys_sha256"),
-        protocol_sha256=protocol_entry.get("sha256"),
         run_sha256=(provenance.get("source") or {}).get("commit"),
     )
 
@@ -183,6 +219,14 @@ def validate_candidates(
         f"candidates must cover exactly {list(protocol.LR_CANDIDATES)}, got {rates}",
     )
     first = candidates[0]
+    staged = {
+        (candidate.plan_sha256, candidate.tier_id) for candidate in candidates
+    }
+    _require(
+        len(staged) == 1,
+        "candidates must share one staged configuration and tier; got "
+        f"{sorted(staged, key=str)}",
+    )
     for candidate in candidates:
         resources.check_stage_budget()
         _require(
@@ -223,6 +267,14 @@ def validate_candidates(
             "candidates must share the same protocol content identity",
         )
         _require(
+            candidate.scientific_version == first.scientific_version,
+            "candidates must share the same scientific version",
+        )
+        _require(
+            candidate.tier == first.tier,
+            "candidates must share the same tier identity",
+        )
+        _require(
             candidate.config.get("epochs") == first.config.get("epochs")
             and candidate.config.get("hidden_size") == first.config.get("hidden_size")
             and candidate.config.get("layers") == first.config.get("layers")
@@ -241,13 +293,14 @@ def validate_candidates(
     if purpose == "formal":
         for candidate in candidates:
             resources.check_stage_budget()
+            tier = _candidate_tier(candidate) if candidate.plan_sha256 is not None else None
             _require(
                 candidate.status == "complete",
                 f"formal selection requires complete candidates; {candidate.run_id} "
                 f"is {candidate.status}",
             )
             _require(
-                protocol.FitConfig.from_payload(candidate.config).complete_protocol
+                not protocol.FitConfig.from_payload(candidate.config, tier=tier).deviations(tier=tier)
                 and candidate.protocol_controls_complete,
                 f"formal selection requires complete protocol controls; "
                 f"{candidate.run_id} is a development override",
@@ -342,9 +395,21 @@ def build_selection(
     model: str,
     dataset: str,
     mode: str,
+    plan: Optional[temporal_plan.ExperimentPlan] = None,
+    tier: Optional[temporal_plan.Tier] = None,
 ) -> Dict[str, Any]:
     resources.check_stage_budget()
     validate_candidates(candidates, purpose=purpose)
+    first = candidates[0]
+    if plan is not None and tier is not None:
+        for candidate in candidates:
+            _require(
+                candidate.plan_sha256 == plan.sha256
+                and candidate.tier_id == tier.id,
+                "candidate "
+                f"{candidate.run_id} is not tier {tier.id!r} evidence of "
+                f"configuration {plan.sha256}",
+            )
     decision = choose(candidates)
     winner = decision["winner"]
     winner_as_a = None
@@ -364,11 +429,20 @@ def build_selection(
         }
     for candidate in candidates:
         resources.check_stage_budget()
-        protocol.FitConfig.from_payload(candidate.config)
+        protocol.FitConfig.from_payload(
+            candidate.config, tier=None if candidate.plan_sha256 is None else _candidate_tier(candidate)
+        )
+    staged = first.plan_sha256 is not None
     payload = {
         "artifact_format_version": protocol.ARTIFACT_FORMAT_VERSION,
-        "scientific_version": protocol.SCIENTIFIC_VERSION,
-        "protocol_identity": protocol.protocol_identity_payload(),
+        "scientific_version": (
+            plan.scientific_version if plan is not None else protocol.SCIENTIFIC_VERSION
+        ),
+        "protocol_identity": (
+            plan.protocol_identity()
+            if plan is not None
+            else protocol.protocol_identity_payload()
+        ),
         "kind": "selection",
         "block_id": block_id,
         "purpose": purpose,
@@ -392,22 +466,88 @@ def build_selection(
         "automatic_matrix_scheduling": False,
         "frozen": decision["status"] == "frozen",
     }
+    if staged:
+        payload["plan"] = {
+            "plan_sha256": first.plan_sha256,
+            "tier_id": first.tier_id,
+            "tier": first.tier,
+            "protocol_sha256": first.protocol_sha256,
+        }
     payload["selection_sha256"] = protocol.content_sha256(
         {key: value for key, value in payload.items() if key != "selection_sha256"}
     )
     return payload
 
 
-def load_selection(path: Path) -> Dict[str, Any]:
+class _TierView:
+    """Minimal tier view reconstructed from a candidate's saved payload."""
+
+    def __init__(self, payload: Mapping[str, Any]):
+        self.id = str(payload["id"])
+        self.epochs = int(payload["epochs"])
+        self.diagnostic_epochs = tuple(int(v) for v in payload["diagnostic_epochs"])
+        self.tail_start_epoch = int(payload["tail_start_epoch"])
+        self.tail_end_epoch = int(payload["tail_end_epoch"])
+
+
+def _candidate_tier(candidate: Candidate) -> Optional[_TierView]:
+    return _TierView(candidate.tier) if candidate.tier else None
+
+
+def load_selection(
+    path: Path,
+    *,
+    resolved_plan: Optional[temporal_plan.ExperimentPlan] = None,
+    tier_id: Optional[str] = None,
+) -> Dict[str, Any]:
     resources.check_stage_budget()
     payload = _read_json(Path(path) / "selection.json" if Path(path).is_dir() else path)
     if not isinstance(payload, dict):
         raise SelectionError(f"selection record not found at {path}")
     if payload.get("kind") != "selection":
         raise SelectionError(f"{path} is not a selection record")
+    staged = payload.get("plan")
+    if staged is not None:
+        if not isinstance(staged, Mapping):
+            raise SelectionError(f"{path} has a malformed staged selection binding")
+        if resolved_plan is not None and staged.get("plan_sha256") != resolved_plan.sha256:
+            raise SelectionError(
+                f"{path} was frozen under configuration {staged.get('plan_sha256')}; "
+                f"the current command resolved {resolved_plan.sha256}"
+            )
+        if tier_id is not None and str(staged.get("tier_id")) != str(tier_id):
+            raise SelectionError(
+                f"{path} selects tier {staged.get('tier_id')!r}; the requested tier is "
+                f"{tier_id!r}"
+            )
+        expected = protocol.protocol_identity_payload(
+            scientific_version=str(payload.get("scientific_version")),
+            documents=(
+                protocol.documents_for(str(payload.get("scientific_version")))
+                if resolved_plan is None
+                else resolved_plan.document_paths()
+            ),
+            pin_inherited=resolved_plan is None,
+        )
+        if payload.get("protocol_identity") != expected:
+            raise SelectionError(
+                f"{path} is missing or has changed ordered protocol identities"
+            )
+        tier_payload = staged.get("tier") or {}
+        try:
+            _TierView(tier_payload)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise SelectionError(f"{path} has a malformed tier identity: {exc}") from exc
+        return payload
+    if resolved_plan is not None:
+        raise SelectionError(
+            f"{path} is an original v3 selection without a staged configuration; a "
+            "configured stage cannot consume it"
+        )
     try:
         protocol.validate_bound_protocol_identity(
-            payload.get("scientific_version"), payload.get("protocol_identity"),
+            payload.get("scientific_version"),
+            payload.get("protocol_identity"),
             artifact=f"{path} selection",
         )
     except protocol.ProtocolError as exc:

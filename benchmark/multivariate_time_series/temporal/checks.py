@@ -210,7 +210,14 @@ def load_npz(path: Path) -> Dict[str, np.ndarray]:
         return {name: np.asarray(handle[name]) for name in handle.files}
 
 
-def run_config(run_dir: Path) -> Dict[str, Any]:
+def run_config(
+    run_dir: Path,
+    *,
+    resolved_plan: Optional[Any] = None,
+    tier_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    from . import plan as temporal_plan
+
     payload = read_json(Path(run_dir) / "config.json")
     if not isinstance(payload, dict):
         raise CheckError(f"{run_dir}: config.json is not an object")
@@ -221,6 +228,19 @@ def run_config(run_dir: Path) -> Dict[str, Any]:
             f"{protocol.ARTIFACT_FORMAT_VERSION}; legacy runs cannot be recomputed "
             "as this format"
         )
+    try:
+        binding = temporal_plan.verify_plan_binding(
+            Path(run_dir), resolved=resolved_plan, tier_id=tier_id
+        )
+    except protocol.ProtocolError as exc:
+        raise CheckError(f"{run_dir}: {exc}") from exc
+    if binding is not None:
+        return payload
+    if resolved_plan is not None:
+        raise CheckError(
+            f"{run_dir} carries no staged configuration binding; a configured "
+            "stage cannot consume it"
+        )
     if payload.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
         raise CheckError(
             f"{run_dir}: scientific version {payload.get('scientific_version')!r} "
@@ -230,15 +250,35 @@ def run_config(run_dir: Path) -> Dict[str, Any]:
     return payload
 
 
-def run_identity(run_dir: Path) -> Dict[str, Any]:
+def run_identity(
+    run_dir: Path,
+    *,
+    resolved_plan: Optional[Any] = None,
+    tier_id: Optional[str] = None,
+) -> Dict[str, Any]:
     """Return the scientific condition identity used before numeric comparison."""
+    from . import plan as temporal_plan
+
     directory = Path(run_dir)
-    config_doc = run_config(directory)
+    binding = temporal_plan.verify_plan_binding(
+        directory, resolved=resolved_plan, tier_id=tier_id
+    )
+    config_doc = run_config(directory, resolved_plan=resolved_plan, tier_id=tier_id)
     provenance = read_json(directory / "provenance.json", required=False) or {}
-    try:
-        protocol.validate_protocol_identity(provenance)
-    except protocol.ProtocolError as exc:
-        raise CheckError(f"{directory}: {exc}") from exc
+    if binding is None:
+        try:
+            protocol.validate_protocol_identity(provenance)
+        except protocol.ProtocolError as exc:
+            raise CheckError(f"{directory}: {exc}") from exc
+    else:
+        try:
+            protocol.validate_protocol_identity(
+                provenance,
+                scientific_version=binding["plan"].scientific_version,
+                identity=binding["protocol_identity"],
+            )
+        except protocol.ProtocolError as exc:
+            raise CheckError(f"{directory}: {exc}") from exc
     data = provenance.get("data") or {}
     environment = provenance.get("environment") or {}
     return {
@@ -256,6 +296,9 @@ def run_identity(run_dir: Path) -> Dict[str, Any]:
         ),
         "roles": config_doc.get("roles"),
         "condition_id": (config_doc.get("condition") or {}).get("condition_id"),
+        "plan_sha256": binding["plan_sha256"] if binding else None,
+        "tier_id": binding["tier_id"] if binding else None,
+        "tier": binding["tier"].to_payload() if binding else None,
         "data": {
             "source_path": data.get("source_path"),
             "source_sha256": data.get("source_sha256"),
@@ -616,6 +659,9 @@ def _identity_mismatches(left: Mapping[str, Any], right: Mapping[str, Any]) -> L
     record("protocol.sha256", (left.get("protocol") or {}).get("sha256"), (right.get("protocol") or {}).get("sha256"))
     record("protocol.identity", (left.get("protocol") or {}).get("identity"), (right.get("protocol") or {}).get("identity"))
     record("split", left.get("split"), right.get("split"))
+    record("plan_sha256", left.get("plan_sha256"), right.get("plan_sha256"))
+    record("tier_id", left.get("tier_id"), right.get("tier_id"))
+    record("tier", left.get("tier"), right.get("tier"))
     left_config = left.get("config") or {}
     right_config = right.get("config") or {}
     for field in (

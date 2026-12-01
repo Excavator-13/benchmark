@@ -72,7 +72,7 @@ Each complete v3 protocol fit SHALL perform exactly 400 epochs and 7,600 updates
 
 ### Requirement: Selection and readiness precede four-window test reporting
 
-V3 learning-rate selection SHALL compare exactly `{1e-3, 3e-3}` on seed 0 by best validation original-unit MSE, prefer the smaller rate on an exact tie, preserve both candidate records and reuse the winning seed-0 trajectory as repetition a. Required a/b evidence for seeds 0/1/2 SHALL use independent same-condition fits, and b SHALL NOT select configurations. No command SHALL automatically schedule data or model blocks outside r0/GRU.
+V3 learning-rate selection SHALL compare exactly `{1e-3, 3e-3}` on seed 0 by best validation original-unit MSE, prefer the smaller rate on an exact tie, preserve both candidate records and reuse the winning seed-0 trajectory as repetition a. Required a/b evidence for seeds 0/1/2 SHALL use independent same-condition fits, and b SHALL NOT select configurations. No v3 command SHALL automatically schedule data or model blocks outside r0/GRU.
 
 Final testing SHALL remain explicit and occur only after v3 selection and all required validation diagnostic and repetition gates pass. It SHALL preserve the inherited windows, horizons, labels and aggregation definitions. Test observations SHALL NOT select a configuration, checkpoint or readiness result.
 
@@ -223,3 +223,136 @@ The entry SHALL retain explicit development/formal purpose and keep synthetic/sh
 #### Scenario: Independent software verification completes
 - **WHEN** the regression, fixture integration, saved-only checks and resource/recovery failure tests pass
 - **THEN** software readiness can be reported without real-data execution, new scientific conclusions or research-task acceptance
+
+### Requirement: Validated and frozen recurrent experiment configuration
+
+The staged entry SHALL accept a structured experiment configuration declaring the scientific protocol, supported dataset granularity, mode, model, and an ordered list of tiers with unique IDs, epoch budgets, fixed diagnostic epochs and tail endpoints. It SHALL validate the schema and supported scope, increasing tier budgets, sufficient epochs for cost sampling, strictly ordered in-range diagnostic epochs including the final epoch, and tail endpoints with `0 < start < end = epochs`. Invalid or incomplete configuration SHALL fail before worker launch or test access.
+
+Training, selection, cost estimation, diagnosis, recovery, reporting and saved-only checks SHALL consume the same validated configuration for the selected tier. The entry SHALL preserve an immutable normalized configuration snapshot and bind its SHA-256, the frozen protocol content and ordered lineage hashes, and the tier ID to the affected evidence. Equivalent formatting SHALL produce the same configuration hash. Before consuming evidence, the entry SHALL verify its saved bindings and reject missing, tampered or incompatible snapshots, even when the supplied path, run scores or epoch counts match. Existing r0 v3 commands and historical artifacts SHALL remain usable with their original fixed settings, identity fields and stage behavior without a new configuration or hash.
+
+#### Scenario: Malformed tier is supplied
+- **WHEN** a tier configuration repeats an ID, has invalid diagnostic epochs, or declares a tail interval outside its budget
+- **THEN** validation rejects it before reserving execution output, starting a worker or reading test observations
+
+#### Scenario: Configuration changes while the protocol stays the same
+- **WHEN** a stage is given a configuration that changes the bound diagnostics, tail endpoints or another effective field of the saved plan, including when the file path is unchanged
+- **THEN** the entry rejects the mismatched configuration hash before consuming the evidence or reading test observations
+
+#### Scenario: Original r0 v3 input has no configuration hash
+- **WHEN** the entry receives an existing v3 command or a compatible historical r0 v3 artifact in its original format
+- **THEN** it applies the original v3 controls and reads the historical fields without rewriting the artifact
+
+### Requirement: Reusable validation and follow-up stage rules
+
+For a configured staged experiment, the entry SHALL determine admissible next operations from the selected tier, the verified same-tier selection and a-stage evidence, and the continuing ledger. A pass of every a-stage gate SHALL admit independent same-tier b under the frozen conditions. Full readiness SHALL require all required a/b pairs to pass. A complete a-stage with only the tail gate failed SHALL admit an explicitly requested next tier only when it is the next configured tier and current remaining budget covers its complete matrix using predecessor measurements. Each transition SHALL bind to the saved predecessor, configuration and ledger and SHALL be usable once. The follow-up SHALL start fresh and pass its own preflight and cost sample gate. Other failed or incomplete a-stage evidence, a tail failure in the final tier, and a failed repetition SHALL retain evidence and stop. Shared execution SHALL derive the applicable epoch budget, diagnostics and tail interval from the resolved configuration at each tier.
+
+#### Scenario: A configured next tier is blocked
+- **WHEN** the same-tier a-stage is incomplete, there is a second failing gate, the tail gate fails in the final tier, or the projected next matrix exceeds the remaining budget
+- **THEN** the stage rules decline follow-up and retain the gate and budget evidence without accessing test labels
+
+#### Scenario: Another supported combination runs from configuration alone
+- **WHEN** a synthetic acceptance run provides a new configuration for an already supported granularity distinct from region and different tier budgets, with synthetic data and a temporary ledger
+- **THEN** the same public entry points and stage rules support training and selection, the a-stage gate, cost-gated follow-up, same-tier recovery and a/b readiness, the explicit four-window report, and saved-only recomputation without changes to Python code or a code-level registration
+- **AND** the formal entry rejects that acceptance configuration
+
+### Requirement: Region protocol and tier identity
+
+The staged entry SHALL support `P2-effective-training-L6-H3-v4-region` for formal `region/count/GRU` only. It SHALL require the D045 configuration with 400 as its initial tier and 600 as its only follow-up and a frozen binding between the configuration and the region protocol with ordered region, v3, v2 and v1/P01 ancestry. Preflight, effective conditions, provenance, checkpoints, selection, diagnostics, reports and saved-only checks SHALL bind the protocol and configuration hashes, tier, data and canonical region node/split identities and the relevant run or block identities. Fits, resumes and reports SHALL use fresh, non-overwriting identities and preserve failed and incomplete evidence. The same-tier a/b condition SHALL also bind the same seed, selected learning rate, effective settings and machine and software environment.
+
+The entry SHALL reject evidence with missing or incompatible bindings before using it for region selection, a-stage admission, readiness, reporting, comparison or recovery. The 600-epoch entry SHALL use 400-epoch evidence solely for follow-up eligibility and cost projection. Compatible same-tier recovery SHALL resume only an interrupted parent at the last complete epoch with its current model/optimizer and random state, complete history, best snapshot and continuing ledger references. It SHALL record replay costs and retain the original parent. Existing r0/count/GRU v3 commands and saved evidence SHALL remain valid under their v3 contract.
+
+#### Scenario: Scores are equal across protocols or tiers
+- **WHEN** r0 v3 or region 400-epoch evidence is provided to a region 600-epoch selection, readiness, report, same-condition comparison or resume operation
+- **THEN** the operation rejects the identity mismatch before training or test access and preserves the supplied evidence
+
+#### Scenario: A tier has different effective conditions
+- **WHEN** same-tier evidence carries different region data, canonical keys, split, protocol content or same-seed execution conditions
+- **THEN** the operation rejects the incompatible evidence even if its predictions match
+
+#### Scenario: Formal region scope or protocol is invalid
+- **WHEN** formal preflight or fit requests another dataset, mode or model, a non-D045 configuration or tier, or a missing, unfrozen or mismatched protocol or configuration binding
+- **THEN** it fails explicitly before launching a fit
+
+#### Scenario: An interrupted region fit resumes
+- **WHEN** a compatible same-tier run resumes after interruption within an epoch
+- **THEN** the new run links the parent and resumes from the last complete epoch, with matching final selection and validation outputs within the inherited tolerance and with replay costs retained
+
+### Requirement: Fixed region trajectories and validation-only selection
+
+Each region tier SHALL reuse the inherited L6/H3 split, deterministic single-thread CPU GRU/Adam setup, full-window updates and immutable checkpoint selection. It SHALL compute the inherited scalar RMS from the 27 training observation months over the region nodes and preserve canonical context-qualified keys. The D045 configuration SHALL require exactly 400 epochs and 7,600 updates or exactly 600 epochs and 11,400 updates, with 19 updates per epoch over training starts `0..18`. For each trajectory it SHALL select the minimum original-unit validation MSE from epoch 1 through the configured tier endpoint, with the earlier epoch winning an exact tie. It SHALL save complete ordered validation history, the corresponding immutable best model/optimizer states and fixed-parameter original-unit train/validation diagnostics at initialization, the configured epochs, and the selected checkpoint. The 400-epoch configuration SHALL specify 10/50/100/200/300/400 and the 600-epoch configuration SHALL include those points plus 600.
+
+Each tier SHALL begin both seed-0 candidates at the seed's default initialization and compare exactly `1e-3` and `3e-3` by their best validation original-unit MSE, resolving exact ties in favor of the smaller rate. It SHALL retain both candidate records and link the winner as seed-0 a. It SHALL fit seed 1 and 2 a independently from default initialization at that rate. The tier SHALL keep the region node and validation split identities fixed and report compatible Zero, LastValue and Ridge validation metrics. Only the inherited Zero improvement threshold determines the baseline-performance gate.
+
+#### Scenario: Selection has exact ties
+- **WHEN** a complete same-tier fixture ties across checkpoints and between candidate learning rates
+- **THEN** it selects the earliest tied checkpoint and the smaller learning rate and links the winning candidate as seed-0 a without another fit
+
+#### Scenario: A region 600-epoch trajectory stops at epoch 400
+- **WHEN** region 600-epoch evidence has only 400 completed epochs or lacks the required epoch-600 diagnostic
+- **THEN** it remains incomplete for selection and readiness regardless of its validation scores
+
+#### Scenario: Held-out region observations change
+- **WHEN** held-out observations change with training observations and seed fixed
+- **THEN** the training-only scale, initialization and training updates remain the same and predictions stay aligned to canonical region keys
+
+### Requirement: Region a-stage admission and one bounded follow-up
+
+The region entry SHALL evaluate the frozen selection and all three a runs before permitting any b fit. The a-stage SHALL verify matching identities, complete ordered trajectories and diagnostics, finite losses, gradients, parameters and predictions, and compatible baselines. At least two of three a seeds SHALL show both a training MSE reduction of at least 10% and a validation MSE reduction of at least 5% from initialization at the selected checkpoint. At least two of three SHALL show validation MAE improvement of at least 5% over Zero. A zero Zero MAE SHALL be reported as a diagnostic condition and SHALL prevent gate passage.
+
+For each a seed let `bK` be the minimum validation MSE from epoch 1 through epoch K. The tail gate SHALL use the configured endpoints, `b320` and `b400` in the 400-epoch tier and `b480` and `b600` in the 600-epoch tier. It SHALL record the minima and compute `(b_start-b_end)/max(1e-12,b_start)`, with both minima zero yielding zero. At least two of three a seeds SHALL be at or below 1%.
+
+Only a pass of every a-stage gate SHALL admit independent same-tier b fits for seeds 0, 1 and 2 at the frozen rate and from their default initializations. Full readiness SHALL require three complete, finite, identity-compatible a/b pairs satisfying `abs(a-b)/max(1,a,b) <= 1e-6` on validation MAE for all pairs and SHALL report maximum prediction differences. The entry SHALL retain failed or incomplete diagnostics and SHALL stop the tier when a required repetition fails. It SHALL keep `learning_ready` false before full readiness. The b fits SHALL have no role in selection.
+
+Under D045, the shared stage rules SHALL allow one explicitly requested 600-epoch tier only after 400-epoch evidence records four completed fits, the tail gate failed, every other a-stage gate passed, and measured cost evidence shows that the remaining original balance covers a complete 600-epoch matrix. The entry SHALL preserve the 400-epoch evidence and skip its b fits on that route. The new tier SHALL restart both learning-rate candidates and required confirmations from default initialization and generate its own selection and diagnostic evidence. A tier SHALL have at most seven complete fits, and the follow-up route at most eleven complete fits overall.
+
+#### Scenario: Three a runs pass but b is absent
+- **WHEN** all region a-stage gates pass and one or more same-tier b runs are missing
+- **THEN** b fits are eligible, full readiness stays incomplete and 600-epoch follow-up is ineligible from a passed 400-epoch a-stage
+
+#### Scenario: Only the 400-epoch tail gate fails
+- **WHEN** the four required 400-epoch fits and compatible baselines are complete, the tail gate alone fails, and current remaining budget covers the full 600-epoch tier using the 400-epoch measurements
+- **THEN** the entry saves the 400-epoch decision, refuses 400-epoch b fits, and permits one fresh 600-epoch follow-up subject to its own fresh preflight and sample gate
+
+#### Scenario: A tail failure coexists with missing or failed evidence
+- **WHEN** the 400-epoch tail gate fails and the a-stage identity, completeness, numerics, learning or baseline evidence is failed or incomplete
+- **THEN** the entry records each gate outcome and permits neither b nor a new tier
+
+#### Scenario: The two tail intervals disagree
+- **WHEN** an ordered 600-epoch trajectory produces different outcomes for 320-to-400 and 480-to-600
+- **THEN** the 600-epoch decision uses only 480-to-600 and retains the 1% and two-of-three thresholds
+
+#### Scenario: The follow-up fails or is requested again
+- **WHEN** the 600-epoch a-stage fails, a required a/b repetition fails in either tier, or a second 600-epoch block is requested
+- **THEN** the entry preserves all available evidence and declines further tier escalation
+
+### Requirement: Region tiers enforce continuing ledger and resource gates
+
+Formal region stages SHALL use the original T006 batch and ledger and enforce the cumulative 12-hour active execution limit with historical spending, measured/replayed time, registered debits, cost samples, failed/interrupted work, recovery and verification. Each tier SHALL require fresh preflight for the first candidate and a first-ten-epoch sample on that same trajectory. For resolved tier endpoint `E`, the upper fit estimate SHALL be `1.3*(setup+2*E*t)` where `t` is the median wall time of complete epochs 6 through 10. The cost gate SHALL project the tier's full outstanding matrix, accounting for already billed sample cost once. Entry to a 600-epoch tier SHALL first use 400-epoch measurements to check the entire 600-epoch matrix against the current remaining balance. Continuation past the 600-epoch sample SHALL also require a passing projection from that new candidate's own measurements.
+
+The entry SHALL retain a 15-minute sample limit, a 60-minute single-fit limit, one worker and one thread, startup available memory of at least 6 GiB, free output disk of at least 5 GiB, and an 8 GiB process-tree RSS stopping line sampled at intervals no longer than five seconds. Budget, resource or monitoring failure SHALL halt further training or test access at the last complete recovery point, preserving available artifacts and cost evidence. Measured/replayed, debited and estimated amounts SHALL be distinguishable. A passing sample gate SHALL continue the existing candidate trajectory.
+
+#### Scenario: Historical spending prevents the follow-up
+- **WHEN** an eligible tail-only failure has a full 600-epoch projection exceeding the remaining balance after historical charges and debits
+- **THEN** the entry refuses the follow-up before its first candidate starts and retains all ledger entries
+
+#### Scenario: Fresh measurements invalidate the preliminary estimate
+- **WHEN** 400-epoch timings allow the follow-up but the first 600-epoch candidate's ten-epoch measurements make its outstanding matrix unaffordable
+- **THEN** it stops at the complete recovery point, bills the sample once and launches no further fit or test
+
+#### Scenario: A resource watchdog stops a fit
+- **WHEN** monitoring fails or a memory, elapsed-time or cumulative budget limit is breached
+- **THEN** the entry saves the stop reason, elapsed cost and last complete recovery state and leaves testing blocked
+
+### Requirement: Region testing follows full same-tier readiness
+
+The region entry SHALL keep test labels inaccessible to fitting, selection, a-stage checks, tier switching and readiness. An explicit test report SHALL require the frozen same-tier winning checkpoint, matching full a/b diagnostics with `learning_ready=true`, compatible inputs and passing resource and budget gates before accessing test observations. It SHALL preserve the inherited four rolling test starts `24..27`, H3 targets, labels and aggregation. It SHALL save the predictions, targets, canonical keys, masks, window and month metadata needed to recompute reported scores and group counts from saved artifacts. Saved-only recompute and compare SHALL neither retrain nor read the original source data, and same-seed comparison after reporting SHALL apply the inherited normalized test MAE tolerance and report test prediction differences.
+
+Implementation and independent software verification SHALL use synthetic data and temporary ledgers and keep outputs outside formal research namespaces. Software PASS SHALL establish software readiness only. Formal region execution SHALL require the frozen region protocol and configuration binding, independent software verification, research acceptance of the software, execution authorization, and fresh preflight.
+
+#### Scenario: Early or incompatible report is requested
+- **WHEN** a report is attempted after only the a-stage pass, or readiness is failed, incomplete, stale or from a different tier
+- **THEN** it refuses to produce a formal report and leaves the test-access sentinel untouched
+
+#### Scenario: Four test windows have unequal errors
+- **WHEN** a report is requested after passing full same-tier readiness and the synthetic test windows have unequal errors
+- **THEN** it saves all four windows and H3 targets, computes MAE and MSE over all `4*N*3` values and RMSE as the square root of aggregate MSE, and saved-only recomputation reproduces the report with source data unavailable

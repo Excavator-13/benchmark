@@ -20,6 +20,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from benchmark.nograph_baseline import protocol as p01
 
 SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v3"
+REGION_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v4-region"
+SCIENTIFIC_VERSIONS: Tuple[str, ...] = (SCIENTIFIC_VERSION, REGION_SCIENTIFIC_VERSION)
 ARTIFACT_FORMAT_VERSION = 2
 REPORT_VERSION = 1
 
@@ -27,6 +29,10 @@ REPORT_VERSION = 1
 P02_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v3.md"
 P02_V2_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v2.md"
 P02_INHERITED_PROTOCOL_PATH = p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol.md"
+P02_REGION_PROTOCOL_PATH = (
+    p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v4-region.md"
+)
+P02_REGION_BINDING_PATH = P02_REGION_PROTOCOL_PATH.with_suffix(".binding.json")
 P02_INHERITED_PROTOCOL_SHA256 = "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
 P02_V2_PROTOCOL_SHA256 = "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
 P02_PROTOCOL_DOCUMENTS = (
@@ -34,6 +40,19 @@ P02_PROTOCOL_DOCUMENTS = (
     ("research/phases/P02/protocol-v2.md", P02_V2_PROTOCOL_PATH),
     ("research/phases/P02/protocol.md", P02_INHERITED_PROTOCOL_PATH),
 )
+#: The region profile extends the same ancestry with its own v4 document.
+P02_REGION_PROTOCOL_DOCUMENTS = (
+    ("research/phases/P02/protocol-v4-region.md", P02_REGION_PROTOCOL_PATH),
+    ("research/phases/P02/protocol-v3.md", P02_PROTOCOL_PATH),
+    ("research/phases/P02/protocol-v2.md", P02_V2_PROTOCOL_PATH),
+    ("research/phases/P02/protocol.md", P02_INHERITED_PROTOCOL_PATH),
+)
+#: Default ordered document lists per scientific version.  A staged experiment
+#: configuration may declare its own ordered list; nothing else registers one.
+PROFILE_DOCUMENTS: Mapping[str, Tuple[Tuple[str, Path], ...]] = {
+    SCIENTIFIC_VERSION: P02_PROTOCOL_DOCUMENTS,
+    REGION_SCIENTIFIC_VERSION: P02_REGION_PROTOCOL_DOCUMENTS,
+}
 
 MODELS: Tuple[str, ...] = ("GRU", "LSTM")
 DATASETS: Tuple[str, ...] = ("r0", "region", "r2")
@@ -46,6 +65,7 @@ OPERATIONS: Tuple[str, ...] = (
     "fit",
     "select",
     "diagnose",
+    "stage",
     "report",
     "recompute",
     "compare",
@@ -191,35 +211,69 @@ def protocol_content_sha256() -> Optional[str]:
     return content_sha256(protocol_identity_payload())
 
 
-def protocol_document_identities(*, require_v3: bool = False) -> List[Dict[str, str]]:
-    """Return the ordered v3 -> v2 -> v1 identities used by this entry."""
+def documents_for(scientific_version: str) -> Tuple[Tuple[str, Path], ...]:
+    """Return the default ordered document list of one scientific version."""
+    documents = PROFILE_DOCUMENTS.get(str(scientific_version))
+    if documents is None:
+        raise ProtocolError(
+            f"unknown scientific version {scientific_version!r}; a staged "
+            "configuration must declare its ordered protocol documents"
+        )
+    return documents
+
+
+def resolve_document(relative_or_absolute: str, *, base: Optional[Path] = None) -> Path:
+    """Resolve a declared document path: relative paths are repository-relative."""
+    path = Path(relative_or_absolute)
+    if path.is_absolute():
+        return path
+    root = Path(base) if base is not None else p01.REPO_ROOT
+    return root / path
+
+
+def protocol_document_identities(
+    *,
+    require_v3: bool = False,
+    documents: Optional[Sequence[Tuple[str, Path]]] = None,
+    pin_inherited: bool = True,
+) -> List[Dict[str, str]]:
+    """Return the ordered document identities used by this entry."""
+    selected = list(documents if documents is not None else P02_PROTOCOL_DOCUMENTS)
     identities: List[Dict[str, str]] = []
-    for index, (relative_path, path) in enumerate(P02_PROTOCOL_DOCUMENTS):
+    for index, (relative_path, path) in enumerate(selected):
         if not path.is_file():
             if index == 0 and not require_v3:
                 identities.append({"path": relative_path, "sha256": "unfinalized"})
                 continue
             raise ProtocolError(f"required protocol document is missing: {relative_path}")
         identities.append({"path": relative_path, "sha256": protocol_document_sha256(path)})
-    v2 = identities[1]["sha256"]
-    if v2 != P02_V2_PROTOCOL_SHA256:
-        raise ProtocolError(
-            "inherited v2 protocol identity differs from its frozen SHA256: "
-            f"expected {P02_V2_PROTOCOL_SHA256}, got {v2}"
-        )
-    inherited = identities[2]["sha256"]
-    if inherited != P02_INHERITED_PROTOCOL_SHA256:
-        raise ProtocolError(
-            "inherited v1 protocol identity differs from the research-declared "
-            f"SHA256 {P02_INHERITED_PROTOCOL_SHA256}: got {inherited}"
-        )
+    if pin_inherited and documents is None:
+        v2 = identities[1]["sha256"]
+        if v2 != P02_V2_PROTOCOL_SHA256:
+            raise ProtocolError(
+                "inherited v2 protocol identity differs from its frozen SHA256: "
+                f"expected {P02_V2_PROTOCOL_SHA256}, got {v2}"
+            )
+        inherited = identities[-1]["sha256"]
+        if inherited != P02_INHERITED_PROTOCOL_SHA256:
+            raise ProtocolError(
+                "inherited v1 protocol identity differs from the research-declared "
+                f"SHA256 {P02_INHERITED_PROTOCOL_SHA256}: got {inherited}"
+            )
     return identities
 
 
-def protocol_identity_payload() -> Dict[str, Any]:
+def protocol_identity_payload(
+    *,
+    scientific_version: str = SCIENTIFIC_VERSION,
+    documents: Optional[Sequence[Tuple[str, Path]]] = None,
+    pin_inherited: bool = True,
+) -> Dict[str, Any]:
     return {
-        "scientific_version": SCIENTIFIC_VERSION,
-        "documents": protocol_document_identities(),
+        "scientific_version": scientific_version,
+        "documents": protocol_document_identities(
+            documents=documents, pin_inherited=pin_inherited
+        ),
     }
 
 
@@ -230,36 +284,83 @@ def require_finalized_v3_protocol() -> None:
         raise ProtocolError("formal v3 work requires a finalized protocol-v3.md")
 
 
-def validate_protocol_identity(provenance: Mapping[str, Any]) -> None:
+def require_finalized_region_protocol(plan_sha256: str, identity: Mapping[str, Any]) -> None:
+    """Check the research-owned freeze of the plan and ordered document hashes."""
+    if not P02_REGION_PROTOCOL_PATH.is_file():
+        raise ProtocolError("formal region work requires a frozen protocol-v4-region.md")
+    with P02_REGION_PROTOCOL_PATH.open(encoding="utf-8") as handle:
+        heading = next((line.strip() for line in handle if line.strip()), "")
+    if not heading or "草案" in heading or "draft" in heading.casefold():
+        raise ProtocolError("formal region work refuses a draft or empty region protocol")
+    try:
+        binding = json.loads(P02_REGION_BINDING_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ProtocolError(
+            f"formal region work requires a frozen binding at {P02_REGION_BINDING_PATH}"
+        ) from exc
+    expected = {
+        "version": 1,
+        "plan_sha256": plan_sha256,
+        "protocol_identity": {
+            "scientific_version": REGION_SCIENTIFIC_VERSION,
+            "documents": protocol_document_identities(
+                require_v3=True, documents=P02_REGION_PROTOCOL_DOCUMENTS
+            ),
+        },
+    }
+    require_finalized_v3_protocol()
+    if binding != expected or identity != expected["protocol_identity"]:
+        raise ProtocolError("the frozen region protocol binding differs from the plan or its ancestry")
+
+
+def validate_protocol_identity(
+    provenance: Mapping[str, Any],
+    *,
+    scientific_version: Optional[str] = None,
+    identity: Optional[Mapping[str, Any]] = None,
+) -> None:
     """Reject historical or incomplete provenance before saved evidence is used."""
     version = provenance.get("scientific_version")
-    if version != SCIENTIFIC_VERSION:
+    expected_version = scientific_version or SCIENTIFIC_VERSION
+    if version != expected_version:
         raise ProtocolError(
             f"saved evidence uses scientific version {version!r}; current entry "
-            f"requires {SCIENTIFIC_VERSION}. For v1 use runner `3bd9fa4` "
+            f"requires {expected_version}. For v1 use runner `3bd9fa4` "
             "(run-source baseline `bf5abed8`); v1 evidence cannot be upgraded."
         )
-    expected = protocol_identity_payload()
+    expected = dict(identity) if identity is not None else protocol_identity_payload()
     actual = (provenance.get("protocol") or {}).get("identity")
     if actual != expected:
         raise ProtocolError(
-            "saved evidence is missing or has different v3/v2/v1 protocol "
-            "document identities"
+            "saved evidence is missing or has different ordered protocol document "
+            "identities"
         )
 
 
 def validate_bound_protocol_identity(
-    scientific_version: Any, identity: Any, *, artifact: str
+    scientific_version: Any,
+    identity: Any,
+    *,
+    artifact: str,
+    expected_versions: Optional[Sequence[str]] = None,
 ) -> None:
-    if scientific_version != SCIENTIFIC_VERSION:
+    allowed = tuple(expected_versions) if expected_versions is not None else (SCIENTIFIC_VERSION,)
+    if scientific_version not in allowed:
+        required = (
+            list(allowed) if expected_versions is not None else SCIENTIFIC_VERSION
+        )
         raise ProtocolError(
             f"{artifact} uses scientific version {scientific_version!r}; current "
-            f"entry requires {SCIENTIFIC_VERSION}. For v1 use runner `3bd9fa4` "
+            f"entry requires {required}. For v1 use runner `3bd9fa4` "
             "(run-source baseline `bf5abed8`); v1 evidence cannot be upgraded."
         )
-    if identity != protocol_identity_payload():
+    if expected_versions is not None:
+        expected = protocol_identity_payload(scientific_version=str(scientific_version))
+    else:
+        expected = protocol_identity_payload()
+    if identity != expected:
         raise ProtocolError(
-            f"{artifact} is missing or has changed v3/v2/v1 protocol identities"
+            f"{artifact} is missing or has changed ordered protocol document identities"
         )
 
 
@@ -376,17 +477,13 @@ class FitConfig:
     threads: int = 1
     diagnostic_epochs: Tuple[int, ...] = DIAGNOSTIC_EPOCHS
 
-    def validate(self) -> "FitConfig":
+    def validate(self, tier: Optional[Any] = None) -> "FitConfig":
         validate_model(self.model)
         if not isinstance(self.seed, int) or self.seed < 0:
             raise ProtocolError(f"seed must be a nonnegative integer, got {self.seed!r}")
         validate_learning_rate(self.learning_rate)
         if not isinstance(self.epochs, int) or self.epochs <= 0:
             raise ProtocolError(f"epochs must be a positive integer, got {self.epochs!r}")
-        if self.epochs > EPOCHS:
-            raise ProtocolError(
-                f"epochs {self.epochs} exceeds the frozen budget of {EPOCHS}"
-            )
         if not isinstance(self.hidden_size, int) or self.hidden_size <= 0:
             raise ProtocolError("hidden_size must be a positive integer")
         if not isinstance(self.layers, int) or self.layers <= 0:
@@ -399,10 +496,28 @@ class FitConfig:
             raise ProtocolError(
                 "this protocol is CPU single-thread only; threads must be 1"
             )
-        if tuple(self.diagnostic_epochs) != DIAGNOSTIC_EPOCHS:
-            raise ProtocolError(
-                f"diagnostic epochs are frozen at {list(DIAGNOSTIC_EPOCHS)}"
-            )
+        if tier is None:
+            if self.epochs > EPOCHS:
+                raise ProtocolError(
+                    f"epochs {self.epochs} exceeds the frozen budget of {EPOCHS}"
+                )
+            if tuple(self.diagnostic_epochs) != DIAGNOSTIC_EPOCHS:
+                raise ProtocolError(
+                    f"diagnostic epochs are frozen at {list(DIAGNOSTIC_EPOCHS)}"
+                )
+        else:
+            expected_epochs = int(getattr(tier, "epochs"))
+            expected_diagnostics = tuple(int(v) for v in getattr(tier, "diagnostic_epochs"))
+            if self.epochs != expected_epochs:
+                raise ProtocolError(
+                    f"epochs {self.epochs} does not match the resolved tier budget "
+                    f"{expected_epochs}"
+                )
+            if tuple(self.diagnostic_epochs) != expected_diagnostics:
+                raise ProtocolError(
+                    f"diagnostic epochs {list(self.diagnostic_epochs)} do not match the "
+                    f"resolved tier diagnostics {list(expected_diagnostics)}"
+                )
         return self
 
     def to_payload(self) -> Dict[str, Any]:
@@ -420,7 +535,9 @@ class FitConfig:
         }
 
     @classmethod
-    def from_payload(cls, payload: Mapping[str, Any]) -> "FitConfig":
+    def from_payload(
+        cls, payload: Mapping[str, Any], *, tier: Optional[Any] = None
+    ) -> "FitConfig":
         return cls(
             model=str(payload["model"]),
             seed=int(payload["seed"]),
@@ -432,13 +549,14 @@ class FitConfig:
             grad_clip=float(payload["grad_clip"]),
             threads=int(payload["threads"]),
             diagnostic_epochs=tuple(int(v) for v in payload["diagnostic_epochs"]),
-        ).validate()
+        ).validate(tier=tier)
 
-    def deviations(self) -> List[str]:
-        """Return every way this request differs from the frozen controls."""
+    def deviations(self, tier: Optional[Any] = None) -> List[str]:
+        """Return every way this request differs from the resolved controls."""
         found: List[str] = []
-        if self.epochs != EPOCHS:
-            found.append(f"epochs={self.epochs} (protocol {EPOCHS})")
+        expected_epochs = int(getattr(tier, "epochs")) if tier is not None else EPOCHS
+        if self.epochs != expected_epochs:
+            found.append(f"epochs={self.epochs} (protocol {expected_epochs})")
         if self.hidden_size != HIDDEN_SIZE:
             found.append(f"hidden_size={self.hidden_size} (protocol {HIDDEN_SIZE})")
         if self.layers != LAYERS:
@@ -452,8 +570,8 @@ class FitConfig:
         return not self.deviations()
 
 
-def require_formal_controls(config: FitConfig) -> None:
-    deviations = config.deviations()
+def require_formal_controls(config: FitConfig, *, tier: Optional[Any] = None) -> None:
+    deviations = config.deviations(tier=tier)
     if deviations:
         raise ProtocolError(
             "formal purpose requires complete protocol controls; deviations: "
@@ -462,7 +580,16 @@ def require_formal_controls(config: FitConfig) -> None:
     require_finalized_v3_protocol()
 
 
-def require_formal_scope(dataset: str, model: str, mode: str = "count") -> None:
+def require_formal_scope(
+    dataset: str, model: str, mode: str = "count", *, region: bool = False
+) -> None:
+    if region:
+        if (dataset, model, mode) != ("region", "GRU", "count"):
+            raise ProtocolError(
+                "formal region scope is restricted to dataset region, mode count and "
+                "model GRU"
+            )
+        return
     if (dataset, model, mode) != ("r0", "GRU", "count"):
         raise ProtocolError(
             "formal v3 scope is restricted to dataset r0, mode count and model GRU"
@@ -522,24 +649,49 @@ def condition_identity(
     keys_sha256: Optional[str],
     protocol_sha256: Optional[str],
     protocol_documents: Optional[Sequence[Mapping[str, Any]]] = None,
+    plan_sha256: Optional[str] = None,
+    tier_id: Optional[str] = None,
+    tier: Optional[Any] = None,
+    scientific_version: Optional[str] = None,
+    document_identities: Optional[Sequence[Mapping[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Return the shared condition identity of an a/b repetition pair.
 
     ``purpose``, output paths, run IDs and the repetition role are excluded so a
     same-condition a/b pair shares one identity while different seeds, data
-    contents, model settings or protocol contents never do.
+    contents, model settings, tiers or protocol contents never do.
     """
-    payload = {
-        "scientific_version": SCIENTIFIC_VERSION,
+    payload: Dict[str, Any] = {
+        "scientific_version": scientific_version or SCIENTIFIC_VERSION,
         "dataset": dataset,
         "mode": mode,
         "config": config.to_payload(),
         "data_sha256": data_sha256,
         "keys_sha256": keys_sha256,
         "protocol_sha256": protocol_sha256,
-        "protocol_documents": [dict(item) for item in (protocol_documents or protocol_document_identities())],
+        "protocol_documents": [
+            dict(item)
+            for item in (
+                document_identities
+                if document_identities is not None
+                else (protocol_documents or protocol_document_identities())
+            )
+        ],
         "split": split_payload(),
     }
+    if plan_sha256 is not None:
+        payload["plan_sha256"] = plan_sha256
+        payload["tier_id"] = tier_id
+        if tier is not None:
+            payload["tier"] = {
+                "id": str(getattr(tier, "id")),
+                "epochs": int(getattr(tier, "epochs")),
+                "diagnostic_epochs": [
+                    int(value) for value in getattr(tier, "diagnostic_epochs")
+                ],
+                "tail_start_epoch": int(getattr(tier, "tail_start_epoch")),
+                "tail_end_epoch": int(getattr(tier, "tail_end_epoch")),
+            }
     return {
         "condition_id": content_sha256(payload),
         "payload": payload,

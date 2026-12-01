@@ -238,13 +238,14 @@ def formal_report_blockers(
     b_states: Mapping[int, str],
     winner_run_dir: Optional[Path],
     run_evidence_sha256: Optional[str] = None,
+    tier: Optional[Any] = None,
 ) -> List[str]:
     """Return every reason a *formal* test report must be refused."""
     resources.check_stage_budget()
     blockers: List[str] = []
     if purpose != "formal":
         return blockers
-    deviations = config.deviations()
+    deviations = config.deviations(tier=tier)
     if deviations:
         blockers.append(
             "formal reporting requires complete protocol controls: "
@@ -259,6 +260,10 @@ def formal_report_blockers(
         blockers.append("selection has no winning candidate")
     elif winner.get("learning_rate") != config.learning_rate:
         blockers.append("trajectory learning rate differs from the frozen winner")
+    if tier is not None and (
+        winner_run_dir is None or winner_run_dir.resolve() != run_dir.resolve()
+    ):
+        blockers.append("configured reporting requires the frozen winning trajectory")
     if selection.get("model") != config.model:
         blockers.append("trajectory encoder differs from the frozen selection")
     members = []
