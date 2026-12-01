@@ -39,13 +39,8 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `closed` |
-| 变更名 | `extend-effective-training-budget-v3` |
+| Status | `open` |
+| 变更名 | `extend-effective-training-region-gru` |
 | 研究任务 | P02-T006 |
-| 登记时间 | 2026-11-29 |
-| 登记说明 | 用户接受 D041；现存本机记录日期为 2026-11-29，但当时指针没有随 OpenSpec propose/archive 提交；历史 Git 无法证明委托在 propose 前登记 |
-| 委派给 | E13/spec-driven-compatible `extend-effective-training-budget-v3` propose → apply → verify → 必要时 fix → archive 流程 |
 | 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
-| 研究侧收尾 | 保留原 OpenSpec verification 作为当时脏工作树的历史记录；以已提交实现、协议身份和提交后回归测试为当前软件复核依据。真实成本、学习/重复门、测试期结论及完整 T006 研究验收仍属研究侧，不以软件 PASS 代替；不介入 T009 |
-| 上次核对 | 2026-11-30：活跃变更目录已移除；27/27 运行 manifest 源文件均由当前 Git 历史跟踪且哈希一致；提交后 recurrent suite 159 项通过。原 verification 的基准限制及核对方法见恢复审计 |
-| 回收记录 | [v3 实现恢复与提交后复核审计](research/reports/p02-t006-v3-implementation-recovery-20261130-01/report.md)；原软件 closeout 报告保留为历史记录，其“工作区代码与 verification snapshot 一致”不再作为可恢复/已入库的依据 |
+| 研究侧收尾 | 对照 [D045 region 协议](research/phases/P02/protocol-v4-region.md)核对归档软件及协议身份，记录软件就绪的研究侧验收和证据，更新下一步为 region 新预检与实测成本门，再关闭委托。正式拟合、学习与重复检查、四窗口结果及 T006 整体研究验收仍由研究侧负责。 |
