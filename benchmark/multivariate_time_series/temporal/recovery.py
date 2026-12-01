@@ -45,13 +45,27 @@ def load_parent(
     *,
     ledger_path: Optional[Path] = None,
     batch_id: Optional[str] = None,
+    resolved_plan: Optional[Any] = None,
+    tier_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Validate a parent run and return its recovery payload plus identity."""
+    from . import plan as temporal_plan
+
     directory = Path(parent_dir)
     config_doc = _read_json(directory / "config.json")
     provenance = _read_json(directory / "provenance.json")
+    binding = temporal_plan.verify_plan_binding(
+        directory, resolved=resolved_plan, tier_id=tier_id
+    )
     try:
-        protocol.validate_protocol_identity(provenance)
+        if binding is None:
+            protocol.validate_protocol_identity(provenance)
+        else:
+            protocol.validate_protocol_identity(
+                provenance,
+                scientific_version=binding["plan"].scientific_version,
+                identity=binding["protocol_identity"],
+            )
     except protocol.ProtocolError as exc:
         raise RecoveryError(f"{directory}: {exc} Start v2 from fresh initialization.") from exc
     status_doc = _read_json(directory / "status.json")
@@ -64,8 +78,16 @@ def load_parent(
         payload = checkpoints.load_last(directory / protocol.RUN_DIRECTORY_FILES["last_recovery"])
     except protocol.ProtocolError as exc:
         raise RecoveryError(str(exc)) from exc
-    stored_config = protocol.FitConfig.from_payload(payload["config"])
-    parent_config = protocol.FitConfig.from_payload(config_doc["config"])
+    tier = binding["tier"] if binding is not None else None
+    stored_config = protocol.FitConfig.from_payload(payload["config"], tier=tier)
+    parent_config = protocol.FitConfig.from_payload(config_doc["config"], tier=tier)
+    if binding is not None:
+        checkpoint_plan = (payload.get("plan") or {}).get("plan_sha256")
+        if checkpoint_plan != binding["plan_sha256"]:
+            raise RecoveryError(
+                f"{directory}: the recovery checkpoint is not bound to the saved "
+                "configuration"
+            )
     if stored_config.to_payload() != parent_config.to_payload():
         raise RecoveryError(
             f"{directory}: recovery configuration {stored_config.to_payload()} does "
@@ -103,7 +125,11 @@ def load_parent(
     environment = artifacts.capture_environment()
     if any(environment.get(field) != execution["environment"].get(field) for field in checks.ENVIRONMENT_FIELDS):
         raise RecoveryError("current execution environment differs from parent")
-    if (provenance.get("protocol") or {}).get("sha256") != protocol.protocol_content_sha256():
+    expected_protocol_sha = (
+        binding["protocol_sha256"] if binding is not None
+        else protocol.protocol_content_sha256()
+    )
+    if (provenance.get("protocol") or {}).get("sha256") != expected_protocol_sha:
         raise RecoveryError("current protocol differs from parent")
     bound = payload.get("ledger") or {}
     bound_path = bound.get("path")

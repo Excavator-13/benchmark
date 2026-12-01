@@ -22,14 +22,58 @@ BEST_KIND = "best"
 LAST_KIND = "last"
 
 
-def _base(kind: str, config: protocol.FitConfig, scientific_version: str = protocol.SCIENTIFIC_VERSION) -> Dict[str, Any]:
-    return {
+def _base(
+    kind: str,
+    config: protocol.FitConfig,
+    scientific_version: str = protocol.SCIENTIFIC_VERSION,
+    plan: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    payload = {
         "artifact_format_version": protocol.ARTIFACT_FORMAT_VERSION,
         "scientific_version": scientific_version,
         "protocol_identity": protocol.protocol_identity_payload(),
         "kind": kind,
         "config": config.to_payload(),
     }
+    if plan is not None:
+        payload["scientific_version"] = plan["scientific_version"]
+        payload["protocol_identity"] = plan["protocol"]["identity"]
+        payload["plan"] = dict(plan)
+    return payload
+
+
+def _validate_identity(payload: Mapping[str, Any], *, artifact: str) -> None:
+    plan = payload.get("plan")
+    if plan:
+        expected = (plan.get("protocol") or {}).get("identity")
+        if payload.get("scientific_version") != plan.get("scientific_version"):
+            raise protocol.ProtocolError(
+                f"{artifact} claims a scientific version that differs from its "
+                "staged configuration"
+            )
+        if payload.get("protocol_identity") != expected:
+            raise protocol.ProtocolError(
+                f"{artifact} is missing or has changed ordered protocol identities"
+            )
+        return
+    protocol.validate_bound_protocol_identity(
+        payload.get("scientific_version"),
+        payload.get("protocol_identity"),
+        artifact=artifact,
+    )
+
+
+def _saved_config_bounds(config: protocol.FitConfig) -> Any:
+    """Return the saved configuration's own epoch/diagnostic bounds."""
+
+    class _Bounds:
+        id = "saved"
+        epochs = int(config.epochs)
+        diagnostic_epochs = tuple(int(value) for value in config.diagnostic_epochs)
+        tail_start_epoch = 1
+        tail_end_epoch = int(config.epochs)
+
+    return _Bounds()
 
 
 def best_payload(
@@ -41,8 +85,9 @@ def best_payload(
     scale: float,
     condition: Optional[Mapping[str, Any]] = None,
     parameter_report: Optional[Mapping[str, Any]] = None,
+    plan: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
-    payload = _base(BEST_KIND, config)
+    payload = _base(BEST_KIND, config, plan=plan)
     payload.update(
         {
             "manifest": dict(best),
@@ -66,7 +111,12 @@ def save_best(path: Path, payload: Mapping[str, Any]) -> Path:
     return path
 
 
-def load_best(path: Path, *, expected_config: Optional[protocol.FitConfig] = None) -> Dict[str, Any]:
+def load_best(
+    path: Path,
+    *,
+    expected_config: Optional[protocol.FitConfig] = None,
+    expected_plan: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
     path = Path(path)
     if not path.exists():
         raise protocol.ProtocolError(f"best checkpoint is missing: {path}")
@@ -82,17 +132,18 @@ def load_best(path: Path, *, expected_config: Optional[protocol.FitConfig] = Non
         )
     if payload.get("kind") != BEST_KIND:
         raise protocol.ProtocolError(f"{path}: checkpoint kind is not 'best'")
-    if payload.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
-        raise protocol.ProtocolError(
-            f"{path}: scientific version {payload.get('scientific_version')!r} is "
-            f"not {protocol.SCIENTIFIC_VERSION}"
-        )
-    protocol.validate_bound_protocol_identity(
-        payload.get("scientific_version"), payload.get("protocol_identity"),
-        artifact=f"{path} checkpoint",
-    )
+    _validate_identity(payload, artifact=f"{path} checkpoint")
+    if expected_plan is not None:
+        recorded = (payload.get("plan") or {}).get("plan_sha256")
+        if recorded != expected_plan.get("plan_sha256"):
+            raise protocol.ProtocolError(
+                f"{path}: checkpoint configuration {recorded!r} does not match the "
+                "provided {expected_plan.get('plan_sha256')!r}"
+            )
     if expected_config is not None:
-        stored = protocol.FitConfig.from_payload(payload["config"])
+        stored = protocol.FitConfig.from_payload(
+            payload["config"], tier=_saved_config_bounds(expected_config)
+        )
         if stored.to_payload() != expected_config.to_payload():
             raise protocol.ProtocolError(
                 f"{path}: checkpoint configuration {stored.to_payload()} does not "
@@ -113,9 +164,10 @@ def last_payload(
     scale: float,
     ledger: Optional[Mapping[str, Any]] = None,
     execution: Optional[Mapping[str, Any]] = None,
+    plan: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Build the complete epoch-boundary recovery state for one trajectory."""
-    payload = _base(LAST_KIND, config)
+    payload = _base(LAST_KIND, config, plan=plan)
     payload.update(
         {
             "completed_epoch": int(trajectory.completed_epoch),
@@ -187,7 +239,9 @@ def publish_last(path: Path, payload: Mapping[str, Any]) -> str:
     return sha256_file(path)
 
 
-def load_last(path: Path) -> Dict[str, Any]:
+def load_last(
+    path: Path, *, expected_plan: Optional[Mapping[str, Any]] = None
+) -> Dict[str, Any]:
     path = Path(path)
     if not path.exists():
         raise protocol.ProtocolError(
@@ -219,10 +273,13 @@ def load_last(path: Path) -> Dict[str, Any]:
             f"{path}: checkpoint kind is {payload.get('kind')!r}, not 'last'; the "
             "best snapshot is not a recoverable last state"
         )
-    protocol.validate_bound_protocol_identity(
-        payload.get("scientific_version"), payload.get("protocol_identity"),
-        artifact=f"{path} recovery checkpoint",
-    )
+    _validate_identity(payload, artifact=f"{path} recovery checkpoint")
+    if expected_plan is not None:
+        recorded = (payload.get("plan") or {}).get("plan_sha256")
+        if recorded != expected_plan.get("plan_sha256"):
+            raise protocol.ProtocolError(
+                f"{path}: recovery checkpoint is bound to a different configuration"
+            )
     required = (
         "completed_epoch",
         "updates",

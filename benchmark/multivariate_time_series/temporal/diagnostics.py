@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -26,6 +26,23 @@ INCOMPLETE = "incomplete"
 
 class DiagnosticsError(protocol.ProtocolError):
     """Raised when diagnostics inputs are malformed beyond repair."""
+
+
+def _document_identities(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return value.get("documents")
+    return value
+
+
+class _TierPayload:
+    """Minimal tier view reconstructed from one saved tier payload."""
+
+    def __init__(self, payload: Mapping[str, Any]):
+        self.id = str(payload["id"])
+        self.epochs = int(payload["epochs"])
+        self.diagnostic_epochs = tuple(int(v) for v in payload["diagnostic_epochs"])
+        self.tail_start_epoch = int(payload["tail_start_epoch"])
+        self.tail_end_epoch = int(payload["tail_end_epoch"])
 
 
 def _read_json(path: Path) -> Any:
@@ -54,8 +71,15 @@ def evidence_sha256(directory: Path) -> str:
                                    for name in paths})
 
 
-def load_run_evidence(run_dir: Path) -> Dict[str, Any]:
+def load_run_evidence(
+    run_dir: Path,
+    *,
+    resolved_plan: Optional[Any] = None,
+    tier_id: Optional[str] = None,
+) -> Dict[str, Any]:
     """Load one completed (or failed) run's saved diagnostics evidence."""
+    from . import plan as temporal_plan
+
     resources.check_stage_budget()
     directory = Path(run_dir)
     config_doc = _read_json(directory / "config.json")
@@ -63,21 +87,42 @@ def load_run_evidence(run_dir: Path) -> Dict[str, Any]:
         raise DiagnosticsError(
             f"{directory} is not a format-v2 run: config.json is missing"
         )
-    if config_doc.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
+    try:
+        binding = temporal_plan.verify_plan_binding(
+            directory, resolved=resolved_plan, tier_id=tier_id
+        )
+    except protocol.ProtocolError as exc:
+        raise DiagnosticsError(str(exc)) from exc
+    provenance = _read_json(directory / "provenance.json") or {}
+    if binding is None:
+        if config_doc.get("scientific_version") != protocol.SCIENTIFIC_VERSION:
+            try:
+                protocol.validate_bound_protocol_identity(
+                    config_doc.get("scientific_version"), None,
+                    artifact=f"run {directory}",
+                )
+            except protocol.ProtocolError as exc:
+                raise DiagnosticsError(str(exc)) from exc
+        config = protocol.FitConfig.from_payload(config_doc["config"])
         try:
-            protocol.validate_bound_protocol_identity(
-                config_doc.get("scientific_version"), None,
-                artifact=f"run {directory}",
+            protocol.validate_protocol_identity(provenance)
+        except protocol.ProtocolError as exc:
+            raise DiagnosticsError(f"{directory}: {exc}") from exc
+        scientific_version = protocol.SCIENTIFIC_VERSION
+    else:
+        config = protocol.FitConfig.from_payload(
+            config_doc["config"], tier=binding["tier"]
+        )
+        try:
+            protocol.validate_protocol_identity(
+                provenance,
+                scientific_version=binding["plan"].scientific_version,
+                identity=binding["protocol_identity"],
             )
         except protocol.ProtocolError as exc:
-            raise DiagnosticsError(str(exc)) from exc
+            raise DiagnosticsError(f"{directory}: {exc}") from exc
+        scientific_version = binding["plan"].scientific_version
     status_doc = _read_json(directory / "status.json") or {}
-    config = protocol.FitConfig.from_payload(config_doc["config"])
-    provenance = _read_json(directory / "provenance.json") or {}
-    try:
-        protocol.validate_protocol_identity(provenance)
-    except protocol.ProtocolError as exc:
-        raise DiagnosticsError(f"{directory}: {exc}") from exc
     data = provenance.get("data") or {}
     return {
         "evidence_sha256": evidence_sha256(directory),
@@ -95,6 +140,11 @@ def load_run_evidence(run_dir: Path) -> Dict[str, Any]:
         "data_sha256": data.get("source_sha256"),
         "keys_sha256": data.get("node_keys_sha256"),
         "protocol_sha256": (provenance.get("protocol") or {}).get("sha256"),
+        "scientific_version": scientific_version,
+        "plan_sha256": binding["plan_sha256"] if binding else None,
+        "tier_id": binding["tier_id"] if binding else None,
+        "tier": binding["tier"].to_payload() if binding else None,
+        "protocol_identity": binding["protocol_identity"] if binding else None,
         "environment": {field: (provenance.get("environment") or {}).get(field)
                         for field in ("python_version_info", "platform", "machine", "device", "threads",
                                       "packages", "thread_environment", "determinism")},
@@ -159,17 +209,34 @@ def _aggregate_status(
     return PASS if passed >= required_seeds else FAIL
 
 
+def _tier_epochs(tier: Optional[Any]) -> int:
+    return int(getattr(tier, "epochs", protocol.EPOCHS))
+
+
+def _tier_diagnostics(tier: Optional[Any]) -> Tuple[int, ...]:
+    return tuple(
+        int(value)
+        for value in getattr(tier, "diagnostic_epochs", protocol.DIAGNOSTIC_EPOCHS)
+    )
+
+
 def gate_completeness(
     a_runs: Mapping[int, Mapping[str, Any]],
     b_runs: Mapping[int, Mapping[str, Any]],
+    *,
+    tier: Optional[Any] = None,
+    roles: Sequence[str] = ("a", "b"),
 ) -> Dict[str, Any]:
     """Gate 1: complete, finite trajectories with protocol controls and identity."""
     resources.check_stage_budget()
+    required_epoch_count = _tier_epochs(tier)
+    diagnostics = _tier_diagnostics(tier)
+    table = {"a": a_runs, "b": b_runs}
     rows: List[Dict[str, Any]] = []
     reasons: List[str] = []
     for seed, role, evidence in (
-        (seed, role, runs.get(seed)) for seed in protocol.SEEDS
-        for role, runs in (("a", a_runs), ("b", b_runs))
+        (seed, role, table[role].get(seed)) for seed in protocol.SEEDS
+        for role in roles
     ):
         resources.check_stage_budget()
         if evidence is None:
@@ -182,7 +249,9 @@ def gate_completeness(
         if evidence["state"] != "completed":
             incomplete.append(f"run state is {evidence['state']!r}")
         controls = evidence.get("protocol_controls") or {}
-        if controls.get("complete") is not True or not evidence["config"].complete_protocol:
+        if controls.get("complete") is not True or evidence["config"].deviations(
+            tier=tier
+        ):
             incomplete.append(
                 "development override, not a complete protocol trajectory "
                 f"({controls.get('deviations')})"
@@ -192,10 +261,10 @@ def gate_completeness(
         if not records:
             incomplete.append("per-epoch validation history is missing")
         else:
-            if len(records) != protocol.EPOCHS:
+            if len(records) != required_epoch_count:
                 incomplete.append(
                     f"history has {len(records)} epochs, protocol requires "
-                    f"{protocol.EPOCHS}"
+                    f"{required_epoch_count}"
                 )
             epochs = [int(record.get("epoch", -1)) for record in records]
             if epochs != list(range(1, len(records) + 1)):
@@ -222,7 +291,7 @@ def gate_completeness(
                         break
         scores = evidence.get("scores") or {}
         expected_epochs = {"init": 0, "best": None}
-        expected_epochs.update({str(epoch): epoch for epoch in protocol.DIAGNOSTIC_EPOCHS})
+        expected_epochs.update({str(epoch): epoch for epoch in diagnostics})
         for name, expected_epoch in expected_epochs.items():
             resources.check_stage_budget()
             block = scores.get(name)
@@ -271,15 +340,26 @@ def gate_completeness(
         rows.append(row)
         reasons.extend(f"seed {seed}: {item}" for item in incomplete)
         reasons.extend(f"seed {seed}: {item}" for item in problems)
-    status = _aggregate_status(rows, required_seeds=2 * len(protocol.SEEDS))
+    required = len(roles) * len(protocol.SEEDS)
+    status = _aggregate_status(rows, required_seeds=required)
     return _gate_result(
         "complete_and_finite_trajectories",
         status=status,
-        threshold=f"every required a/b run covers all {protocol.EPOCHS} epochs finitely",
+        threshold=(
+            f"every required {'/'.join(roles)} run covers all "
+            f"{required_epoch_count} epochs finitely"
+        ),
         per_seed=rows,
         reasons=reasons,
-        required_seeds=2 * len(protocol.SEEDS),
+        required_seeds=required,
     )
+
+
+def gate_a_completeness(
+    a_runs: Mapping[int, Mapping[str, Any]], *, tier: Optional[Any] = None
+) -> Dict[str, Any]:
+    """Gate 1 of the a stage: the three a trajectories alone."""
+    return gate_completeness(a_runs, {}, tier=tier, roles=("a",))
 
 
 def gate_learning(
@@ -448,9 +528,14 @@ def gate_beyond_zero(
 
 def gate_budget_tail(
     a_runs: Mapping[int, Mapping[str, Any]],
+    *,
+    tier: Optional[Any] = None,
 ) -> Dict[str, Any]:
-    """Gate 4: compare best validation MSE through the cutoff and full budget."""
+    """Gate 4: compare best validation MSE through the tier tail endpoints."""
     resources.check_stage_budget()
+    total_epochs = _tier_epochs(tier)
+    cutoff_epoch = int(getattr(tier, "tail_start_epoch", protocol.BUDGET_TAIL_EPOCH))
+    full_epoch = int(getattr(tier, "tail_end_epoch", protocol.EPOCHS))
     rows: List[Dict[str, Any]] = []
     reasons: List[str] = []
     for seed in protocol.SEEDS:
@@ -463,7 +548,7 @@ def gate_budget_tail(
         history = (evidence.get("history") or {}).get("epochs") or []
         epochs = [int(record.get("epoch", -1)) for record in history]
         values = [record.get("validation_MSE") for record in history]
-        complete = len(history) == protocol.EPOCHS and epochs == list(range(1, protocol.EPOCHS + 1)) and all(_finite(value) for value in values)
+        complete = len(history) == total_epochs and epochs == list(range(1, total_epochs + 1)) and all(_finite(value) for value in values)
         if not complete:
             rows.append(
                 {
@@ -472,17 +557,17 @@ def gate_budget_tail(
                     "status": INCOMPLETE,
                     "epochs": len(history),
                     "reason": (
-                        f"complete validation history needs {protocol.EPOCHS} "
+                        f"complete validation history needs {total_epochs} "
                         f"epochs, found {len(values)}"
                     ),
                 }
             )
             reasons.append(
-                f"seed {seed}: budget-tail check needs exactly the ordered 1..{protocol.EPOCHS} history"
+                f"seed {seed}: budget-tail check needs exactly the ordered 1..{total_epochs} history"
             )
             continue
-        before = min(float(value) for value in values[: protocol.BUDGET_TAIL_EPOCH])
-        full = min(float(value) for value in values[: protocol.BUDGET_TAIL_FULL_EPOCH])
+        before = min(float(value) for value in values[:cutoff_epoch])
+        full = min(float(value) for value in values[:full_epoch])
         if before == 0.0 and full == 0.0:
             relative = 0.0
             both_zero = True
@@ -520,8 +605,8 @@ def gate_budget_tail(
                 "status": status,
                 "b320": before,
                 "b400": full,
-                "cutoff_epoch": protocol.BUDGET_TAIL_EPOCH,
-                "full_budget_epoch": protocol.EPOCHS,
+                "cutoff_epoch": cutoff_epoch,
+                "full_budget_epoch": full_epoch,
                 "both_zero": both_zero,
                 "relative": relative,
             }
@@ -532,8 +617,8 @@ def gate_budget_tail(
         status=status,
         threshold={
             "relative": protocol.BUDGET_TAIL_RELATIVE,
-            "best_through_epoch": protocol.BUDGET_TAIL_EPOCH,
-            "full_budget_epoch": protocol.BUDGET_TAIL_FULL_EPOCH,
+            "best_through_epoch": cutoff_epoch,
+            "full_budget_epoch": full_epoch,
             "required_seeds": protocol.MIN_PASSING_SEEDS,
         },
         per_seed=rows,
@@ -838,11 +923,30 @@ def summarize_per_seed(
     }
 
 
-def gate_evidence_identity(selection, a_runs, b_runs):
+def gate_evidence_identity(
+    selection, a_runs, b_runs, *, tier: Optional[Any] = None
+):
     """Bind all trajectories to the frozen winner and effective execution identity."""
+    from . import plan as temporal_plan
+
     resources.check_stage_budget()
     problems, missing = [], []
     winner = selection.get("winner") or {}
+    staged = selection.get("plan") or {}
+    saved_plan_sha = staged.get("plan_sha256")
+    if saved_plan_sha is not None:
+        for label, runs in (("a", a_runs), ("b", b_runs)):
+            for seed, run in runs.items():
+                resources.check_stage_budget()
+                if run.get("plan_sha256") != saved_plan_sha:
+                    problems.append(
+                        f"seed {seed} {label}: staged configuration differs from the "
+                        "frozen selection"
+                    )
+                if str(run.get("tier_id")) != str(staged.get("tier_id")):
+                    problems.append(
+                        f"seed {seed} {label}: tier differs from the frozen selection"
+                    )
     if selection.get("status") != "frozen" or selection.get("frozen") is not True:
         missing.append("selection is not frozen")
     expected_hash = protocol.content_sha256({k: v for k, v in selection.items() if k != "selection_sha256"})
@@ -876,9 +980,32 @@ def gate_evidence_identity(selection, a_runs, b_runs):
                 problems.append(f"{label}: model/dataset/mode differs from selection")
             if cfg.seed != seed or (run.get("roles") or {}).get("repeat_role") != role:
                 problems.append(f"{label}: seed/repetition identity differs")
-            expected = protocol.condition_identity(cfg, dataset=run.get("dataset"), mode=run.get("mode"),
-                        data_sha256=run.get("data_sha256"), keys_sha256=run.get("keys_sha256"),
-                        protocol_sha256=run.get("protocol_sha256"))["condition_id"]
+            if run.get("plan_sha256") is not None:
+                run_tier = tier
+                if run.get("tier") is not None and (
+                    run_tier is None
+                    or int(getattr(run_tier, "epochs")) != int(run["tier"]["epochs"])
+                ):
+                    run_tier = _TierPayload(run["tier"])
+                expected = protocol.condition_identity(
+                    cfg,
+                    dataset=run.get("dataset"),
+                    mode=run.get("mode"),
+                    data_sha256=run.get("data_sha256"),
+                    keys_sha256=run.get("keys_sha256"),
+                    protocol_sha256=run.get("protocol_sha256"),
+                    plan_sha256=run.get("plan_sha256"),
+                    tier_id=run.get("tier_id"),
+                    tier=run_tier,
+                    scientific_version=run.get("scientific_version"),
+                    document_identities=_document_identities(
+                        run.get("protocol_identity")
+                    ),
+                )["condition_id"]
+            else:
+                expected = protocol.condition_identity(cfg, dataset=run.get("dataset"), mode=run.get("mode"),
+                            data_sha256=run.get("data_sha256"), keys_sha256=run.get("keys_sha256"),
+                            protocol_sha256=run.get("protocol_sha256"))["condition_id"]
             if run.get("condition_id") != expected:
                 problems.append(f"{label}: effective condition identity is invalid")
             for field in ("data_sha256", "keys_sha256", "protocol_sha256", "source", "environment", "split"):
@@ -890,6 +1017,13 @@ def gate_evidence_identity(selection, a_runs, b_runs):
                     problems.append(f"{label}: {field} differs across required trajectories")
             if run.get("split") != protocol.split_payload():
                 problems.append(f"{label}: split differs from protocol")
+            if run.get("plan_sha256") is not None:
+                for field in ("scientific_version", "plan_sha256", "tier_id", "tier", "protocol_identity"):
+                    resources.check_stage_budget()
+                    if reference and run.get(field) != reference.get(field):
+                        problems.append(
+                            f"{label}: {field} differs across required trajectories"
+                        )
             if reference:
                 left, right = cfg.to_payload(), reference["config"].to_payload()
                 left.pop("seed"); right.pop("seed")
@@ -906,14 +1040,17 @@ def build_diagnostics(
     a_runs: Mapping[int, Mapping[str, Any]],
     b_runs: Mapping[int, Mapping[str, Any]],
     ridge: Optional[Mapping[str, Any]] = None,
-    required_epochs: int = protocol.EPOCHS,
+    required_epochs: Optional[int] = None,
+    tier: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Run every section-5 gate and assemble the saved diagnostics record."""
     resources.check_stage_budget()
-    completeness = gate_completeness(a_runs, b_runs)
+    if required_epochs is None:
+        required_epochs = _tier_epochs(tier)
+    completeness = gate_completeness(a_runs, b_runs, tier=tier)
     learning = gate_learning(a_runs)
     beyond_zero = gate_beyond_zero(a_runs)
-    budget_tail = gate_budget_tail(a_runs)
+    budget_tail = gate_budget_tail(a_runs, tier=tier)
     repetition = gate_repetition(
         a_runs,
         b_runs,
@@ -921,7 +1058,9 @@ def build_diagnostics(
         dataset=selection.get("dataset"),
     )
     gates = {
-        "frozen_evidence_identity": gate_evidence_identity(selection, a_runs, b_runs),
+        "frozen_evidence_identity": gate_evidence_identity(
+            selection, a_runs, b_runs, tier=tier
+        ),
         "complete_and_finite_trajectories": completeness,
         "definite_learning": learning,
         "beyond_zero_baseline": beyond_zero,
@@ -957,9 +1096,14 @@ def build_diagnostics(
         status = FAIL
     else:
         status = INCOMPLETE
+    staged = (selection or {}).get("plan") or {}
+    reference_evidence = a_runs.get(0) or next(iter(a_runs.values()), None)
     payload = {
         "artifact_format_version": protocol.ARTIFACT_FORMAT_VERSION,
-        "scientific_version": protocol.SCIENTIFIC_VERSION,
+        "scientific_version": (
+            (reference_evidence or {}).get("scientific_version")
+            or protocol.SCIENTIFIC_VERSION
+        ),
         "kind": "diagnostics",
         "block_id": block_id,
         "status": status,
@@ -979,6 +1123,9 @@ def build_diagnostics(
                     "config": run["config"].to_payload(),
                     "evidence_sha256": run.get("evidence_sha256"),
                     "validation": (run.get("validation_metrics") or {}).get("best"),
+                    "plan_sha256": run.get("plan_sha256"),
+                    "tier_id": run.get("tier_id"),
+                    "tier": run.get("tier"),
                 }
                 for seed, run in a_runs.items()
             },
@@ -990,6 +1137,9 @@ def build_diagnostics(
                     "condition_id": run.get("condition_id"),
                     "config": run["config"].to_payload(),
                     "evidence_sha256": run.get("evidence_sha256"),
+                    "plan_sha256": run.get("plan_sha256"),
+                    "tier_id": run.get("tier_id"),
+                    "tier": run.get("tier"),
                 }
                 for seed, run in b_runs.items()
             },
@@ -998,6 +1148,20 @@ def build_diagnostics(
         "test_scores_used": False,
         "declares_research_acceptance": False,
         "required_epochs": required_epochs,
+        "tier": (
+            (reference_evidence or {}).get("tier")
+            if staged and reference_evidence
+            else None
+        ),
+        "plan": (
+            {
+                "plan_sha256": staged.get("plan_sha256"),
+                "tier_id": staged.get("tier_id"),
+                "tier": staged.get("tier"),
+            }
+            if staged
+            else None
+        ),
         "note": (
             "learning_ready states only that the frozen section-5 software gates "
             "all evaluated true; it is not research acceptance, graph benefit or a "
@@ -1036,19 +1200,57 @@ def run_diagnose(request: Mapping[str, Any]) -> Dict[str, Any]:
                   "zero_mae_improvement": protocol.ZERO_MAE_IMPROVEMENT,
                   "budget_tail_relative": protocol.BUDGET_TAIL_RELATIVE}
     try:
-        selection = saved_selection.load_selection(block)
+        from . import plan as temporal_plan
+
+        resolved = temporal_plan.resolve_request(request)
+        plan, tier = (
+            (resolved[0], resolved[1]) if resolved is not None else (None, None)
+        )
+        selection = saved_selection.load_selection(
+            block,
+            resolved_plan=plan,
+            tier_id=tier.id if tier is not None else None,
+        )
         # Selection may link a winner omitted from the explicit run arguments.
         winner_path = (selection.get("winner") or {}).get("run_dir")
         if winner_path:
             consumed.append(("winner", winner_path, "dir"))
             checks.reject_destination(destination, consumed)
-        a_runs = {int(seed): load_run_evidence(Path(path))
-                  for seed, path in (request.get("a_runs") or {}).items()}
-        b_runs = {int(seed): load_run_evidence(Path(path))
-                  for seed, path in (request.get("b_runs") or {}).items()}
+        a_runs = {
+            int(seed): load_run_evidence(
+                Path(path), resolved_plan=plan,
+                tier_id=tier.id if tier is not None else None,
+            )
+            for seed, path in (request.get("a_runs") or {}).items()
+        }
+        b_runs = {
+            int(seed): load_run_evidence(
+                Path(path), resolved_plan=plan,
+                tier_id=tier.id if tier is not None else None,
+            )
+            for seed, path in (request.get("b_runs") or {}).items()
+        }
         ridge = checks.read_json(Path(request["ridge_path"])) if request.get("ridge_path") else None
         result = build_diagnostics(selection=selection, block_id=block.name,
-                                   a_runs=a_runs, b_runs=b_runs, ridge=ridge)
+                                   a_runs=a_runs, b_runs=b_runs, ridge=ridge, tier=tier)
+        if plan is not None and tier is not None:
+            from . import stages
+
+            result["stage"] = stages.evaluate_stage(
+                plan=plan,
+                tier=tier,
+                selection=selection,
+                a_runs=a_runs,
+                b_runs=b_runs,
+                ridge=ridge,
+                diagnostics=result,
+                ledger_path=(
+                    Path(request["ledger_path"])
+                    if request.get("ledger_path")
+                    else None
+                ),
+                batch_id=str(request.get("batch_id", "p02-t006")),
+            )
         status = "failed" if result["status"] == FAIL else result["status"]
         payload = checks.envelope("diagnose", argv=request.get("argv") or [],
                                   inputs=inputs, tolerances=tolerances, status=status,

@@ -376,7 +376,7 @@ class Ledger:
                     or item["seconds"] <= 0
                 ):
                     raise ResourceError(f"{self.path}: debit registry contains a malformed record")
-            allowed = {"measured", "estimated", "replayed", "budget-debit"}
+            allowed = {"measured", "estimated", "replayed", "budget-debit", "transition"}
             execution_ids = set()
             for entry in payload["entries"]:
                 if not isinstance(entry, dict) or entry.get("kind") not in allowed:
@@ -520,6 +520,7 @@ class Ledger:
         status: str = "completed",
         note: Optional[str] = None,
         replace_existing: bool = True,
+        matrix_fit: Optional[Mapping[str, Any]] = None,
     ) -> Dict[str, Any]:
         if kind not in {"measured", "estimated", "replayed"}:
             raise ResourceError(f"unsupported ledger entry kind {kind!r}")
@@ -547,6 +548,17 @@ class Ledger:
                     raise ResourceError(f"execution identity {execution_id!r} is already recorded")
                 # A late heartbeat cannot reduce an execution's cumulative bill.
                 entry["seconds"] = max(existing["seconds"], seconds)
+                if existing.get("matrix_fit"):
+                    entry["matrix_fit"] = existing["matrix_fit"]
+            if matrix_fit is not None:
+                key = ("plan_sha256", "tier_id", "slot")
+                if any(
+                    old is not existing and old.get("matrix_fit")
+                    and all(old["matrix_fit"][field] == matrix_fit[field] for field in key)
+                    for old in self.payload["entries"]
+                ):
+                    raise ResourceError("this configured fit matrix slot is already complete")
+                entry["matrix_fit"] = dict(matrix_fit)
             entries = [old for old in self.payload["entries"] if old is not existing]
             self._write({**self.payload, "entries": [*entries, entry], "updated": entry["recorded"]})
         return entry
@@ -584,6 +596,42 @@ class Ledger:
                 "debit_registry": [*self.payload["debit_registry"], registry_entry],
                 "updated": entry["recorded"],
             })
+        return entry
+
+    def record_transition(
+        self,
+        *,
+        execution_id: str,
+        note: str,
+        payload: Mapping[str, Any],
+    ) -> Dict[str, Any]:
+        """Record one single-use tier transition under the ledger's own lock."""
+        if not isinstance(execution_id, str) or not execution_id.strip():
+            raise ResourceError("transition execution_id must be nonempty")
+        entry = {
+            "execution_id": execution_id,
+            "run_id": None,
+            "seconds": 0.0,
+            "kind": "transition",
+            "status": "registered",
+            "note": note,
+            "recorded": iso_now(),
+            "transition": dict(payload),
+        }
+        with self._mutation():
+            for existing in self.payload["entries"]:
+                if existing.get("execution_id") == execution_id:
+                    raise ResourceError(
+                        "the tier transition is already used; a fresh run or block "
+                        "identity cannot reopen it"
+                    )
+            self._write(
+                {
+                    **self.payload,
+                    "entries": [*self.payload["entries"], entry],
+                    "updated": entry["recorded"],
+                }
+            )
         return entry
 
     def active_seconds(self, *, excluding: Optional[str] = None) -> float:
@@ -788,11 +836,22 @@ def cost_gate(
     spent_seconds: float = 0.0,
     sample_seconds: Optional[float] = None,
     remaining_fits: int = 1,
+    outstanding_fits: Optional[int] = None,
+    tier_fits_completed: Optional[int] = None,
+    tier_fit_limit: Optional[int] = None,
+    deduct_seconds: float = 0.0,
     batch_active_seconds: float = 0.0,
     batch_measured_seconds: Optional[float] = None,
     batch_debited_seconds: float = 0.0,
 ) -> Dict[str, Any]:
-    """Evaluate the 10-epoch sample, single-fit and cumulative batch limits."""
+    """Evaluate the 10-epoch sample, single-fit and cumulative batch limits.
+
+    ``outstanding_fits`` is the planner's own remaining matrix for the resolved
+    tier.  The projection always uses the larger of it and the caller's
+    ``remaining_fits``, so a caller cannot shrink the required estimate.
+    ``deduct_seconds`` removes the part of the current trajectory that is already
+    charged in the batch ledger, so an already-billed sample is counted once.
+    """
     sample_epochs = [
         record for record in history if int(record.get("epoch", -1)) <= protocol.COST_SAMPLE_EPOCHS
     ]
@@ -806,6 +865,10 @@ def cost_gate(
         estimate_fit_seconds(steady, setup_seconds=setup_seconds, epochs=epochs)
         if steady is not None
         else None
+    )
+    projected_fits = max(
+        int(remaining_fits),
+        int(outstanding_fits) if outstanding_fits is not None else int(remaining_fits),
     )
     checks: Dict[str, Any] = {}
     reasons: List[str] = []
@@ -863,13 +926,21 @@ def cost_gate(
                 f"estimated single-fit cost {spent_seconds + estimate:.1f}s exceeds "
                 f"{protocol.FIT_SECONDS}s"
             )
-        projected = batch_active_seconds + remaining_fits * estimate
+        projected = (
+            batch_active_seconds
+            + projected_fits * estimate
+            - max(0.0, min(float(deduct_seconds), estimate))
+        )
         checks["batch"] = {
             "projected_seconds": projected,
             "effective_used_seconds": batch_active_seconds,
             "measured_replayed_seconds": batch_measured_seconds,
             "debited_seconds": batch_debited_seconds,
             "remaining_fits": int(remaining_fits),
+            "projected_fits": projected_fits,
+            "tier_fits_completed": tier_fits_completed,
+            "tier_fit_limit": tier_fit_limit,
+            "deducted_seconds": max(0.0, min(float(deduct_seconds), estimate)),
             "estimated_seconds": estimate,
             "limit": protocol.BATCH_SECONDS,
             "status": "pass" if projected <= protocol.BATCH_SECONDS else "fail",
@@ -900,6 +971,14 @@ def cost_gate(
         ),
         "spent_seconds": spent_seconds,
         "remaining_fits": int(remaining_fits),
+        "projected_fits": projected_fits,
+        "tier_fits_completed": tier_fits_completed,
+        "tier_fit_limit": tier_fit_limit,
+        "deducted_seconds": (
+            max(0.0, min(float(deduct_seconds), estimate))
+            if estimate is not None
+            else 0.0
+        ),
         "batch_active_seconds": batch_active_seconds,
         "batch_measured_replayed_seconds": batch_measured_seconds,
         "batch_debited_seconds": batch_debited_seconds,
@@ -914,6 +993,104 @@ def cost_gate(
             if steady is not None
             else ["steady-state cost is unknown until epochs 6..10 are measured"]
         ),
+        "reasons": reasons,
+    }
+
+
+def next_tier_projection(
+    predecessor_history: Sequence[Mapping[str, Any]],
+    *,
+    predecessor_epochs: int,
+    successor_epochs: int,
+    setup_seconds: float,
+    remaining_seconds: float,
+    outstanding_fits: int,
+    tier_fit_limit: int,
+    predecessor_measured_seconds: float = 0.0,
+) -> Dict[str, Any]:
+    """Project a whole successor-tier matrix from predecessor measurements.
+
+    Entering a 600-epoch tier first requires that 400-epoch measurements cover the
+    complete 600-epoch matrix against the current remaining balance.
+    """
+    history = list(predecessor_history)
+    complete = (
+        len(history) == int(predecessor_epochs)
+        and [int(record.get("epoch", -1)) for record in history]
+        == list(range(1, int(predecessor_epochs) + 1))
+        and all(isinstance(record.get("validation_MSE"), (int, float)) for record in history)
+    )
+    steady = steady_state_seconds(history)
+    estimate = (
+        estimate_fit_seconds(steady, setup_seconds=setup_seconds, epochs=successor_epochs)
+        if steady is not None
+        else None
+    )
+    projected = (
+        outstanding_fits * estimate if estimate is not None else None
+    )
+    checks = {
+        "predecessor_complete": {
+            "value": len(history),
+            "required": int(predecessor_epochs),
+            "status": "pass" if complete else "incomplete",
+        },
+        "steady_state": {
+            "status": "pass" if steady is not None else "incomplete",
+            "median_epoch_seconds": steady,
+            "epochs": list(protocol.STEADY_STATE_EPOCHS),
+        },
+        "projection": {
+            "status": (
+                "incomplete"
+                if projected is None
+                else ("pass" if projected <= remaining_seconds else "fail")
+            ),
+            "projected_seconds": projected,
+            "remaining_seconds": float(remaining_seconds),
+            "outstanding_fits": int(outstanding_fits),
+            "tier_fit_limit": int(tier_fit_limit),
+            "epochs": int(successor_epochs),
+        },
+    }
+    reasons: List[str] = []
+    if not complete:
+        reasons.append(
+            f"the predecessor tier needs the ordered 1..{predecessor_epochs} history, "
+            f"found {len(history)}"
+        )
+    if steady is None:
+        reasons.append("the predecessor steady-state epoch timing is unavailable")
+    if projected is not None and projected > remaining_seconds:
+        reasons.append(
+            f"the projected complete {successor_epochs}-epoch matrix {projected:.1f}s "
+            f"exceeds the remaining balance {remaining_seconds:.1f}s"
+        )
+    statuses = [check["status"] for check in checks.values()]
+    status = (
+        "fail"
+        if any(value == "fail" for value in statuses)
+        else ("incomplete" if any(value == "incomplete" for value in statuses) else "ok")
+    )
+    return {
+        "status": status,
+        "predecessor_epochs": int(predecessor_epochs),
+        "successor_epochs": int(successor_epochs),
+        "predecessor_steady_state_median_seconds": steady,
+        "predecessor_measured_seconds": float(predecessor_measured_seconds),
+        "setup_seconds": max(0.0, float(setup_seconds)),
+        "estimate_seconds": estimate,
+        "estimate_definition": (
+            "1.3 * (setup + 2*E_successor*t), t = predecessor median complete-epoch "
+            "wall time over epochs 6..10"
+        ),
+        "outstanding_fits": int(outstanding_fits),
+        "tier_fit_limit": int(tier_fit_limit),
+        "projected_seconds": projected,
+        "remaining_seconds": float(remaining_seconds),
+        "checks": checks,
+        "measured": {"epoch_median_seconds": steady},
+        "estimated": {"fit_seconds": estimate},
         "reasons": reasons,
     }
 
@@ -1285,6 +1462,30 @@ def _pause_stage(function, request, directories, guard, exc, repo=None):
             "report_path": str(run.path / "report.json"), "selection": None}
 
 
+T006_BATCH_ID = "p02-t006-effective-20261108-01"
+T006_LEDGER_ID = "f93290f346bc47e9914be45203c5edc3"
+T006_LEDGER_PATH = (
+    protocol.p01.REPO_ROOT / "research" / "reports"
+    / "p02-t006-execution-20261108-01" / "ledger.json"
+)
+
+
+def require_t006_ledger(path: Path, batch_id: str) -> Ledger:
+    if Path(path).resolve() != T006_LEDGER_PATH.resolve() or batch_id != T006_BATCH_ID:
+        raise ResourceError("formal region work requires the original T006 ledger path and batch")
+    ledger = Ledger(path, batch_id=batch_id, require_existing=True)
+    if ledger.payload["ledger_id"] != T006_LEDGER_ID:
+        raise ResourceError("formal region work requires the original T006 ledger identity")
+    return ledger
+
+
+def require_t006_budget(budget: Mapping[str, Any]) -> None:
+    if (not budget.get("path") or Path(budget["path"]).resolve() != T006_LEDGER_PATH.resolve()
+            or budget.get("batch_id") != T006_BATCH_ID
+            or budget.get("ledger_id") != T006_LEDGER_ID):
+        raise ResourceError("saved evidence does not belong to the original T006 ledger")
+
+
 def account_stage(function):
     """Enforce and bill live stages; absent original ledgers mean offline checks."""
     import functools
@@ -1294,6 +1495,24 @@ def account_stage(function):
     def wrapped(*args, **kwargs):
         arguments = inspect.signature(function).bind(*args, **kwargs).arguments
         request = arguments.get("request") or arguments
+        formal_region = (
+            request.get("purpose") == "formal" and bool(request.get("plan"))
+        )
+        if formal_region:
+            from . import plan as temporal_plan
+
+            plan, _ = temporal_plan.resolve_request(request)
+            temporal_plan.require_formal_region_plan(plan)
+            official = require_t006_ledger(
+                Path(request.get("ledger_path") or T006_LEDGER_PATH),
+                request.get("batch_id", T006_BATCH_ID),
+            )
+            request = {
+                **request, "ledger_path": str(official.path),
+                "batch_id": official.batch_id, "ledger_explicit": True,
+            }
+            arguments["request"] = request
+            args, kwargs = (), arguments
         if function.__name__ == "run_preflight" and request.get("internal_preflight"):
             return function(*args, **kwargs)
         clock = request.get("accounting_clock") or time.monotonic
@@ -1322,6 +1541,8 @@ def account_stage(function):
                     document = json.loads(config.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     continue
+                if formal_region and (document.get("operation") in {"fit", "resume", "report"}):
+                    require_t006_budget(document.get("budget") or {})
                 if document.get("budget"):
                     budgets.append(document["budget"])
         explicit = request.get("ledger_path")

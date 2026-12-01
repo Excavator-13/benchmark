@@ -202,10 +202,12 @@ class Trajectory:
         *,
         hooks: Optional[Hooks] = None,
         restore: Optional[RestoreState] = None,
+        tier: Optional[Any] = None,
     ):
         arrays.assert_no_test_labels()
         self.arrays = arrays
-        self.config = config.validate()
+        self.tier = tier
+        self.config = config.validate(tier=tier)
         self.hooks = hooks or Hooks()
         self.clock: Callable[[], float] = self.hooks.clock or time.perf_counter
         self.model = temporal_model.build_model(self.config)
@@ -636,5 +638,6 @@ def run_trajectory(
     *,
     hooks: Optional[Hooks] = None,
     restore: Optional[RestoreState] = None,
+    tier: Optional[Any] = None,
 ) -> FitResult:
-    return Trajectory(arrays, config, hooks=hooks, restore=restore).run()
+    return Trajectory(arrays, config, hooks=hooks, restore=restore, tier=tier).run()

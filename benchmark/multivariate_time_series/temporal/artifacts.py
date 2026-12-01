@@ -217,13 +217,22 @@ def runtime_source_paths(repo: Optional[Path] = None) -> List[str]:
     return sorted(found)
 
 
-def capture_source(run: nb_artifacts.RunDirectory, repo: Optional[Path] = None) -> Dict[str, Any]:
+def capture_source(
+    run: nb_artifacts.RunDirectory,
+    repo: Optional[Path] = None,
+    *,
+    extra_paths: Sequence[str] = (),
+) -> Dict[str, Any]:
     root = Path(repo or repo_root())
+    paths = runtime_source_paths(root)
+    for extra in extra_paths:
+        if extra and extra not in paths:
+            paths.append(extra)
     return nb_artifacts.capture_source(
         run,
         root,
         protocol_path=protocol.P02_PROTOCOL_PATH,
-        runtime_paths=runtime_source_paths(root),
+        runtime_paths=sorted(paths),
     )
 
 
@@ -343,6 +352,7 @@ def provenance_payload(
     source_record: Mapping[str, Any],
     environment: Mapping[str, Any],
     extra: Optional[Mapping[str, Any]] = None,
+    plan: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     protocol_sha = protocol.protocol_content_sha256()
     payload: Dict[str, Any] = {
@@ -363,6 +373,17 @@ def provenance_payload(
         "source": dict(source_record),
         "environment": dict(environment),
     }
+    if plan is not None:
+        # A configured run replaces the fixed v3 protocol block with the frozen
+        # configuration lineage; the rest of the payload keeps its shape.
+        payload["scientific_version"] = plan["scientific_version"]
+        payload["protocol"] = {
+            "path": ", ".join(plan["snapshot"]["protocol_documents"]),
+            "sha256": plan["protocol"]["sha256"],
+            "version": plan["scientific_version"],
+            "identity": plan["protocol"]["identity"],
+        }
+        payload["plan"] = dict(plan)
     if extra:
         payload.update(extra)
     return payload
