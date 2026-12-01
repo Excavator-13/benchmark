@@ -1,9 +1,9 @@
 # 第二阶段计划：图是否带来额外预测价值
 
 所属阶段：P02。生效日期：2026-10-18（P01-T008 完成时建立）。
-更新时间：2026-11-08，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
-当前安排：按 [D037](../../decisions.md#d037-中期后图收益检验融合强度与跨粒度关系的路线候选) 推进后续路线；T006 首块停止后已按 [D040](../../decisions.md#d040-t006-r0gru-预算末段失败与固定预算修订候选)采用固定 200 轮 v2 条件，等待相应软件就绪；完整实验与研究验收仍未完成。中期报告截点仍按 D035 保留。
-科学协议：既有实验沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 及 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围) 条件。T006 首块沿用 [v1](protocol.md) `P2-effective-training-L6-H3-v1`，后续固定预算采用 [v2](protocol-v2.md) `P2-effective-training-L6-H3-v2`（继承 v1）；两者身份分别保留。评价边界与适用范围见 §4。
+更新时间：2026-11-29，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
+当前安排：按 [D037](../../decisions.md#d037-中期后图收益检验融合强度与跨粒度关系的路线候选) 推进后续路线；T006 的 v2 r0/GRU 首块 section-5 预算末段门失败后，依据 [D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选) 完成 v3 固定 400 轮 r0/count/GRU 有界块，section-5 readiness 与四窗口报告均通过。T006 → `in_progress`；其余范围候选见待决定的 [D042](../../decisions.md#d042-v3-r0gru-readiness-后的-t006-后续范围候选)。中期报告截点仍按 D035 保留。
+科学协议：既有实验沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 及 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围) 条件。T006 历史首块沿用 [v1](protocol.md) `P2-effective-training-L6-H3-v1`；预算修订依次记录于 [v2](protocol-v2.md) `P2-effective-training-L6-H3-v2` 和已定稿的 [v3](protocol-v3.md) `P2-effective-training-L6-H3-v3`。各版本身份分别保留，v2 失败证据不由 v3 覆盖。评价边界与适用范围见 §4。
 
 ## 1. 本阶段回答什么
 
@@ -41,7 +41,7 @@ D037 将后续范围扩展为：先建立有效的时序学习，再检验发布
 | ID | 任务 | 状态 | 依赖 | 验收 | 证据 |
 | --- | --- | --- | --- | --- | --- |
 | P02-T005 | 新训练条件与成本方案 | done | T004 | 明确 GRU/LSTM 的训练有效性检查、尺度／优化／更新预算候选、统一选模与搜索边界、三数据组开发顺序、设备／时间／内存上限及异常停止条件；给出协议兼容性和所需实现范围，形成后续可执行的条件方案 | [方案报告](../../reports/p02-t005-20261107-01/report.md)、[新协议](protocol.md)、[D038](../../decisions.md#d038-t005-新训练条件与成本方案) |
-| P02-T006 | 有效 GRU 自身基线与 LSTM 参照 | blocked | T005 | 按 P02 新协议逐块完成三数据组 GRU/LSTM 的有限选择、学习有效性判定、同条件 a/b 重复和适用的四窗口测试／可重算证据，经研究侧验收；未通过块按协议停止并保留诊断，不以软件 PASS 代替任务完成 | [首块执行与停止依据](../../reports/p02-t006-execution-20261108-01/report.md)、[D040：待预算修订](../../decisions.md#d040-t006-r0gru-预算末段失败与固定预算修订候选)、[软件收尾与旧结果限制](../../reports/p02-t006-software-closeout-20261108-01/report.md)、[D039](../../decisions.md#d039-t006-软件修复研究侧验收与完成状态纠正) |
+| P02-T006 | 有效 GRU 自身基线与 LSTM 参照 | in_progress | T005 | 按接受的版本化协议逐块完成三数据组 GRU/LSTM 的有限选择、学习有效性判定、同条件 a/b 重复和适用的四窗口测试／可重算证据，经研究侧验收；未通过块按协议停止并保留诊断，不以软件 PASS 代替任务完成 | [v1 首块执行](../../reports/p02-t006-execution-20261108-01/report.md)、[v1 软件收尾](../../reports/p02-t006-software-closeout-20261108-01/report.md)、[v2 readiness 诊断](../../reports/p02-t006-v2-diagnosis-20261128-01/report.md)、[D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)、[v3 软件验收与独立验证](../../reports/p02-t006-software-closeout-20261129-01/report.md)、[v3 r0/GRU 执行与测试报告](../../reports/p02-t006-v3-r0-gru-20261129-01/report.md) |
 | P02-T007 | 发布图对照与固定融合强度 | todo | T006 | 在有效 GRU 条件下完成自身／真实／保度打乱对照及少量预定 alpha（含 0、1）；同条件独立训练、配对 seeds、验证选配置，按 §5 报告总体和固定分组收益，判断是否有进入自适应融合的依据 | 待执行 |
 | P02-T008 | EvolveGCN-H 粒度扩展与架构比较 | todo | T006 | 补充市场 r0 与职业子类 r2，核对既有地区证据的可比性；统一协议比较 LastValue、Ridge、GRU、LSTM、EvolveGCN-H，公开各模型训练／搜索成本；任何架构图增益主张须有其内部去图／打乱等受控证据 | 待执行 |
 | P02-T009 | 跨粒度技能关系构造与审计 | todo | T005 | 明确职业／地区训练期分布到目标预测粒度的映射、候选分数与构图规则；审计时间边界、全零处理、覆盖、度／权重与计算成本，冻结少量待比较图；不以表中有行或跨场景行计数代替需求／共现证据 | 待执行 |
@@ -121,3 +121,33 @@ D037 后续比较继续遵守该边界：固定融合强度、架构比较和新
 - 2026-11-08（真实执行）：用户授权启动首个 r0/GRU 块；按协议预算末段失败分支停止，T006 → `blocked`。解除需先明确版本化预算修订并重新取得适用的成本／有效性证据；候选见 D040，尚未接受。保留完整任务范围及旧证据，未生成新测试或展开其他块，T009 不变。
 
 - 2026-11-08（D040 接受）：用户授权提交后继续，采用单独的固定 200 轮 v2 协议；v1 不覆盖。T006 保持 `blocked`，当前解除条件为相应软件归档独立 PASS、研究侧接受就绪，再重新预检与测量成本；没有启动新训练，T009 不变。
+
+- 2026-11-28：`extend-effective-training-budget-v2` 归档独立 PASS，研究侧接受软件就绪并关闭委托。T006 仍为 `blocked`，等待按 v2 登记保守准备成本扣除、完成真实环境新预检与首候选成本门；没有启动训练，T009 不变。[研究侧验收](../../reports/p02-t006-software-closeout-20261128-01/report.md)
+
+- 2026-11-28：按 v2 协议在原 batch/ledger 登记 900 秒保守准备成本扣除。T006 仍为 `blocked`，待选定正式执行环境完成 fresh preflight 与首候选成本门；无训练启动。[预算登记报告](../../reports/p02-t006-v2-budget-debit-20261128-01/report.md)
+
+- 2026-11-28：用户选择当前 Windows 本机作为 v2 执行环境。fresh preflight 的协议、数据、依赖、磁盘和预算检查通过，可用内存未达 6 GiB 门槛，T006 继续 `blocked`；无拟合启动。[预检报告](../../reports/p02-t006-preflight-20261128-01/report.md)
+
+- 2026-11-28：Windows 可用内存恢复后重跑 fresh preflight 并全部通过。T006 仍 `blocked`，下一步为首个 v2 r0/GRU 候选的第 10 轮真实成本门；训练尚未启动。[通过报告](../../reports/p02-t006-preflight-20261128-02/report.md)
+
+- 2026-11-28：v2 r0/GRU seed 0、学习率 `1e-3` screening/a 候选完成 200 epoch，10 轮成本门通过；T006 → `in_progress`。第一候选不构成冻结选择或研究验收，下一步运行 `3e-3` 候选。[执行报告](../../reports/p02-t006-v2-execution-20261128-01/report.md)
+
+- 2026-11-28：seed 0 的 `1e-3` 与 `3e-3` screening 候选均完成 200 epoch，按验证原始单位 MSE 冻结 `1e-3`；胜者链接复用为 repetition a。T006 继续 `in_progress`，下一步为 seed 1/a confirmation。[执行报告](../../reports/p02-t006-v2-execution-20261128-01/report.md)
+
+- 2026-11-28：seed 1/a confirmation 因账本原子替换 WinError 5 在 epoch 144 暂停，保留父 run 和 checkpoint；以新的同版本 recovery 身份完成 epoch 145–200，得到 200 epoch 轨迹。T006 继续 `in_progress`，下一步为 seed 2/a。[执行与恢复报告](../../reports/p02-t006-v2-execution-20261128-02/report.md)
+
+- 2026-11-28：seed 2/a confirmation 完成 200 epoch，成本门通过，reproduction 差异为 0。T006 继续 `in_progress`；三个 a 齐全，下一步按矩阵运行 seed 0/b，随后补 seed 1/2 b。[执行报告](../../reports/p02-t006-v2-execution-20261128-03/report.md)
+
+- 2026-11-28：seed 0/b confirmation 完成 200 epoch，成本门通过；seed 0/a 与 b 的验证摘要指标相同，完整配对判定留待诊断流程。T006 继续 `in_progress`，下一步为 seed 1/b。[执行报告](../../reports/p02-t006-v2-execution-20261128-04/report.md)
+
+- 2026-11-28：seed 1/b confirmation 完成 200 epoch，成本门通过；seed 1/a 与 b 的验证摘要指标相同，配对判定留待诊断流程。T006 继续 `in_progress`，下一步为 seed 2/b。[执行报告](../../reports/p02-t006-v2-execution-20261128-05/report.md)
+
+- 2026-11-28：seed 2/b confirmation 完成 200 epoch，三个 a/b 对均通过重复门；section-5 诊断因三个 seed 的预算末段变化均超过 1% 而失败，`learning_ready=false`。T006 → `blocked`，不生成测试或自动加轮。[诊断报告](../../reports/p02-t006-v2-diagnosis-20261128-01/report.md)
+
+- 2026-11-28：研究侧复核后提出 [D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)：固定 400 轮 r0/GRU 有界跟进块，等待决定；T006 保持 `blocked`。[预算复核](../../reports/p02-t006-budget-review-20261128-01/report.md)
+
+- 2026-11-29：`extend-effective-training-budget-v3` 归档独立 PASS，研究侧接受软件就绪并关闭委托。[v3 协议](protocol-v3.md) 已按 D041 定稿；实现 guard 读取该文件并校验冻结的 v2/v1 身份。当前 Windows 上 seed-0、`1e-3`、r0/GRU 首 screening/a 首次尝试在 epoch 0 前因系统 Temp 清理权限失败，11.67 秒已计入账本；失败 run 保留。新身份 `p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02` 的 fresh preflight 通过，epoch 6–10 中位数 0.26594 秒、10-epoch 样本 11.93 秒，成本门状态 `ok`，单 fit 估算 288.60 秒、七 fit 投影 3,730.66 秒；同一轨迹完成 400 epochs，验证 MSE/MAE 为 193,911.81/110.153，验证最优 epoch 240，saved reproduction PASS。T006 → `in_progress`，尚未选择学习率或完成 readiness；下一步对 seed-0、`3e-3` 第二候选 fresh preflight 并按同一预算规则执行。[研究侧验收](../../reports/p02-t006-software-closeout-20261129-01/report.md)；[失败 run](../../runs/p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-01/report.json)；[完成 run](../../runs/p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02/report.json)
+
+- 2026-11-29：D041 的 v3 r0/count/GRU 有界块完成两候选 selection、三 seed a/b、saved-evidence section-5、四窗口 formal report 及 saved-only recompute。所有 readiness gates 通过，`learning_ready=true`；T006 整体仍 `in_progress`。下一步由研究侧决定其余 region/r2/LSTM 范围及适用版本条件，不自动扩展 v3。[执行与诊断报告](../../reports/p02-t006-v3-r0-gru-20261129-01/report.md)
+
+- 2026-11-29：根据 v3 r0/GRU readiness PASS，提出 [D042](../../decisions.md#d042-v3-r0gru-readiness-后的-t006-后续范围候选)，候选为先制定 region/count/GRU 独立版本化协议与软件 formal scope；尚未接受或启动软件/实验。T006 保持 `in_progress`。

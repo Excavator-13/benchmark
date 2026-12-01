@@ -1,0 +1,77 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "epochs": 400,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 2,
+    "threads": 1
+  },
+  "cost": {
+    "reason": "cost sample does not apply to this short development trajectory",
+    "status": "not_measured"
+  },
+  "history_epochs": 400,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "preprocessing_scale": 3505.721244333227,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "1e3ec2576ee6996a500b3afbf854ca4e5acd34c19d5af3eb4155c4cb2e87b7e1",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097
+    },
+    "saved": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v3",
+  "selected_epoch": 268,
+  "selected_updates": 5092,
+  "status": "completed",
+  "total_updates": 7600,
+  "validation": {
+    "best": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097,
+      "epoch": 268
+    },
+    "initial": {
+      "MAE": 1175.2702278905047,
+      "MSE": 16856030.255436182
+    }
+  },
+  "warnings": []
+}

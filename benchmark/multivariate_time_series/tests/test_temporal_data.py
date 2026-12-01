@@ -16,6 +16,13 @@ from benchmark.multivariate_time_series.temporal import protocol, runner
 
 
 class CanonicalIdentityTests(unittest.TestCase):
+    def test_formal_scope_is_limited_to_v3_r0_gru(self):
+        protocol.require_formal_scope("r0", "GRU")
+        for dataset, model, mode in (("region", "GRU", "count"), ("r0", "LSTM", "count"), ("r0", "GRU", "share")):
+            with self.subTest(dataset=dataset, model=model, mode=mode):
+                with self.assertRaisesRegex(protocol.ProtocolError, "r0.*GRU"):
+                    protocol.require_formal_scope(dataset, model, mode)
+
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
@@ -103,7 +110,7 @@ class CanonicalIdentityTests(unittest.TestCase):
         with self.assertRaises(protocol.ProtocolError):
             protocol.FitConfig(learning_rate=0.5).validate()
         with self.assertRaises(protocol.ProtocolError):
-            protocol.FitConfig(epochs=101).validate()
+            protocol.FitConfig(epochs=401).validate()
         with self.assertRaises(protocol.ProtocolError):
             protocol.FitConfig(threads=2).validate()
         with self.assertRaises(protocol.ProtocolError):

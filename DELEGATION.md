@@ -39,13 +39,13 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `open` |
-| 变更名 | `extend-effective-training-budget-v2` |
+| Status | `closed` |
+| 变更名 | `extend-effective-training-budget-v3` |
 | 研究任务 | P02-T006 |
-| 登记时间 | 2026-11-08 |
-| 登记说明 | 首块停止后用户授权提交并继续；研究侧按 D040 冻结 v2 条件，在启动 propose 前登记本委托 |
-| 委派给 | E13/spec-driven-compatible 变更流程；本轮先完成 propose |
-| 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，验证基准与当前实现一致 |
-| 研究侧收尾 | 核对 v2 软件身份与独立 PASS，接受或拒绝软件就绪；保留 v1 失败结论和历史预算，确认 v2 继承文档／累计扣除／新身份的执行前置条件，更新研究状态后关闭指针。真实成本、完整学习／重复／测试证据与 T006 研究验收仍属研究侧，不以软件 PASS 代替；不介入 T009 |
-| 上次核对 | 2026-11-08：委托刚登记，软件尚未实现／独立验证 |
-| 回收记录 | 尚未回收 |
+| 登记时间 | 2026-11-29 |
+| 登记说明 | 用户接受 D041；现存本机记录日期为 2026-11-29，但当时指针没有随 OpenSpec propose/archive 提交；历史 Git 无法证明委托在 propose 前登记 |
+| 委派给 | E13/spec-driven-compatible `extend-effective-training-budget-v3` propose → apply → verify → 必要时 fix → archive 流程 |
+| 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
+| 研究侧收尾 | 保留原 OpenSpec verification 作为当时脏工作树的历史记录；以已提交实现、协议身份和提交后回归测试为当前软件复核依据。真实成本、学习/重复门、测试期结论及完整 T006 研究验收仍属研究侧，不以软件 PASS 代替；不介入 T009 |
+| 上次核对 | 2026-11-30：活跃变更目录已移除；27/27 运行 manifest 源文件均由当前 Git 历史跟踪且哈希一致；提交后 recurrent suite 159 项通过。原 verification 的基准限制及核对方法见恢复审计 |
+| 回收记录 | [v3 实现恢复与提交后复核审计](research/reports/p02-t006-v3-implementation-recovery-20261130-01/report.md)；原软件 closeout 报告保留为历史记录，其“工作区代码与 verification snapshot 一致”不再作为可恢复/已入库的依据 |

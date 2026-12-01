@@ -1,0 +1,140 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "epochs": 400,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 2,
+    "threads": 1
+  },
+  "cost": {
+    "batch_active_seconds": 3069.200451190971,
+    "batch_debited_seconds": 900.0,
+    "batch_effective_used_seconds": 3069.200451190971,
+    "batch_limit_seconds": 43200,
+    "batch_measured_replayed_seconds": 2169.200451190971,
+    "checks": {
+      "batch": {
+        "debited_seconds": 900.0,
+        "effective_used_seconds": 3069.200451190971,
+        "estimated_seconds": 593.3979898600446,
+        "limit": 43200,
+        "measured_replayed_seconds": 2169.200451190971,
+        "projected_seconds": 3662.5984410510155,
+        "remaining_fits": 1,
+        "status": "pass"
+      },
+      "sample_complete": {
+        "required": 10,
+        "status": "pass",
+        "value": 10
+      },
+      "sample_duration": {
+        "limit": 900,
+        "status": "pass",
+        "value": 15.338858399998571
+      },
+      "single_fit": {
+        "estimated_seconds": 593.3979898600446,
+        "limit": 3600,
+        "spent_seconds": 15.338858399998571,
+        "status": "pass",
+        "value": 608.7368482600432
+      },
+      "steady_state": {
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "median_epoch_seconds": 0.5586014000000432,
+        "status": "pass"
+      }
+    },
+    "epochs": 400,
+    "estimate_definition": "1.3 * (setup + 2*epochs*t), t = median complete-epoch wall time over epochs 6..10",
+    "estimate_seconds": 593.3979898600446,
+    "estimated": {
+      "fit_seconds": 593.3979898600446
+    },
+    "fit_limit_seconds": 3600,
+    "measured": {
+      "epoch_median_seconds": 0.5586014000000432,
+      "sample_seconds": 15.338858399998571
+    },
+    "reasons": [],
+    "remaining_fits": 1,
+    "sample_epochs": 10,
+    "sample_measured_seconds": 15.338858399998571,
+    "setup_seconds": 9.57887219999975,
+    "spent_seconds": 15.338858399998571,
+    "status": "ok",
+    "steady_state_median_seconds": 0.5586014000000432,
+    "unknown": []
+  },
+  "history_epochs": 400,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "preprocessing_scale": 3505.721244333227,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "813922ef179d27222d2eb65050c100723d9367de827428f2721d74b101c1f12e",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097
+    },
+    "saved": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v3",
+  "selected_epoch": 268,
+  "selected_updates": 5092,
+  "status": "completed",
+  "total_updates": 7600,
+  "validation": {
+    "best": {
+      "MAE": 111.18193378761613,
+      "MSE": 185161.09742517097,
+      "epoch": 268
+    },
+    "initial": {
+      "MAE": 1175.2702278905047,
+      "MSE": 16856030.255436182
+    }
+  },
+  "warnings": []
+}

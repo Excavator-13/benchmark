@@ -1,6 +1,6 @@
 # 实验与归档索引
 
-更新日期：2026-10-18。研究交接见[当前状态](../state.md)，任务验收见[阶段计划](../phases/P01/plan.md)。运行成功、已封存、已入库和已备份分别记录。
+更新日期：2026-11-29。研究交接见[当前状态](../state.md)，任务验收见[阶段计划](../phases/P01/plan.md)。运行成功、已封存、已入库和已备份分别记录。
 
 ## 已有运行
 
@@ -332,8 +332,20 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 存储：五个 run 的完整预测／标签、权重、recovery、历史、监测、成本及数组校验仍在本机 `research/runs/` 对应目录；通用忽略规则仅放行 summary/provenance/command/report，大型与补充机器记录不会因此自动入 Git。选择、诊断、Ridge 来源派生、ledger、预检和终端日志位于上述执行报告目录。上述可读交付随本次用户授权的文档提交入库，提交身份从 Git 历史追溯；完整 run 数组／权重未入库。未 push、未封存，未核验异地备份或恢复；现有 run 内的文件校验不是封存包或异地备份证明。恢复不得覆盖这批证据，未来沿用累计预算身份，不凭新目录重置成本。
 
-## P02-T006 v2 条件与软件提案（2026-11-08）
+## P02-T006 v2 条件与软件验收（2026-11-28）
 
-对象：[v2 科学条件](../phases/P02/protocol-v2.md)与 `extend-effective-training-budget-v2` 的[软件提案](../../openspec/changes/extend-effective-training-budget-v2/proposal.md)、design、specs 和 tasks。研究决定见 D040，软件委托尚在途；没有新的训练产物或软件独立验收结果。
+对象：[v2 科学条件](../phases/P02/protocol-v2.md)、`extend-effective-training-budget-v2` 的[软件归档交付](../../openspec/changes/archive/2026-11-28-extend-effective-training-budget-v2/)与原 T006 batch/ledger 的 v2 预算扣除、Windows fresh preflight、seed 0 学习率筛选、seeds 1/2 a confirmation 和全部 b 重复及 readiness 诊断。软件验收见[研究侧收尾报告](../reports/p02-t006-software-closeout-20261128-01/report.md)，预算记账见[扣除登记报告](../reports/p02-t006-v2-budget-debit-20261128-01/report.md)，预检见[失败记录](../reports/p02-t006-preflight-20261128-01/report.md)和[通过记录](../reports/p02-t006-preflight-20261128-02/report.md)，seed 0 筛选见[执行报告](../reports/p02-t006-v2-execution-20261128-01/report.md)，seed 1/a 执行与恢复见[第二份报告](../reports/p02-t006-v2-execution-20261128-02/report.md)，seed 2/a 见[第三份报告](../reports/p02-t006-v2-execution-20261128-03/report.md)，seed 0/b 见[第四份报告](../reports/p02-t006-v2-execution-20261128-04/report.md)，seed 1/b 见[第五份报告](../reports/p02-t006-v2-execution-20261128-05/report.md)，完整 readiness 门见[诊断报告](../reports/p02-t006-v2-diagnosis-20261128-01/report.md)。T006 因预算末段门失败停止；learning_ready=false，未运行测试。后续候选由已接受的 [D041](../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)限定为 v3 r0/GRU 固定 400 轮有界跟进；v3 软件已验收，但研究协议尚待定稿。
 
-存储：本机仓库工作区已生成，尚未追加提交或 push；未封存，异地备份／恢复未核验。本条与首块结果提交为不同产物范围，不把现有实验提交当作 v2 实现或验收的入库证明。
+存储：软件实现、归档验证、研究侧验收记录及指定的 T006 证据已提交并推送，身份从 Git 历史追溯；大型 run 数组按提交边界保留于本机。封存、异地备份与恢复未核验。ledger 在原执行报告目录，v2 预算扣除见对应登记报告。
+
+## P02-T006 v3 软件与协议定稿（2026-11-29）
+
+对象：D041 接受的固定 400 轮 r0/GRU 跟进方向、[v3 科学协议](../phases/P02/protocol-v3.md)及 `extend-effective-training-budget-v3` [归档交付](../../openspec/changes/archive/2026-11-29-extend-effective-training-budget-v3/)。研究侧按[验收与回收报告](../reports/p02-t006-software-closeout-20261129-01/report.md)接受独立软件 PASS 并关闭委托；v3 协议于 2026-11-29 定稿。该软件和协议交付只证明正式研究执行的前置条件就绪，不构成 v3 拟合结果或 T006 研究验收。
+
+存储：OpenSpec 归档提交 `a7f562f` 当时没有包含 v3 runtime 实现；原研究提交 `3e01f28` 保存了协议与研究记录。实现后来由 `550c5ce` 正常提交，协议身份测试修正由 `ea74341` 提交；提交后完整 recurrent suite 159/159 通过，恢复审计见[报告](../reports/p02-t006-v3-implementation-recovery-20261130-01/report.md)。两个代码提交已于 2026-11-30 推送至 `origin/zzy_p02_t006`，远端目标为 `ea74341`。本次研究记录更新由后续文档提交保存并同步至同一分支。未封存，异地备份与恢复未核验。
+
+## P02-T006 v3 r0/GRU 执行与测试（2026-11-29）
+
+对象：D041 限定的 v3 r0/count/GRU 有界块，包含七条 400-epoch 矩阵轨迹、暂停/恢复、冻结 selection、section-5 readiness、四窗口 formal test report 和 saved-only recompute。单一权威结果与适用边界见[执行与诊断报告](../reports/p02-t006-v3-r0-gru-20261129-01/report.md)；机器证据分别位于原执行目录下的 v3 preflight/diagnosis/recompute JSON、选择 block、各 run 目录及 ledger。`diagnosis-r0-gru-v3-20261129-01.json` 是漏传既有 Ridge 证据时的 incomplete 尝试，保留不覆盖；带 Ridge 的 `-02.json` 为 section-5 PASS。测试报告中的 neighbor coverage 不可用，其他限制以执行报告为准。
+
+存储：本轮研究报告及仓库规则放行的可读 run 记录随本次 research/ 文档提交保存，提交身份从 Git 历史追溯。大型拟合/测试数组与权重仍在本机且未封存，异地备份与恢复未核验。原 v1/v2 账目及 900 秒预算扣除均保留在原 batch/ledger，未重置。

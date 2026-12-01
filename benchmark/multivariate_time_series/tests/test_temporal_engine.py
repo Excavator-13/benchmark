@@ -113,7 +113,7 @@ class WindowOptimizationTests(unittest.TestCase):
 
     def test_configuration_violations_are_rejected(self):
         for override in (
-            {"epochs": 101},
+            {"epochs": 401},
             {"threads": 2},
             {"learning_rate": 0.01},
             {"node_chunk": 0},
@@ -127,6 +127,16 @@ class WindowOptimizationTests(unittest.TestCase):
         protocol.require_formal_controls(
             protocol.FitConfig(hidden_size=protocol.HIDDEN_SIZE)
         )
+        identities = protocol.protocol_document_identities(require_v3=True)
+        self.assertEqual(
+            [item["path"] for item in identities],
+            [
+                "research/phases/P02/protocol-v3.md",
+                "research/phases/P02/protocol-v2.md",
+                "research/phases/P02/protocol.md",
+            ],
+        )
+        self.assertEqual(identities[0]["sha256"], protocol.protocol_content_sha256())
         with self.assertRaises(protocol.ProtocolError):
             protocol.require_formal_controls(protocol.FitConfig(epochs=2))
 

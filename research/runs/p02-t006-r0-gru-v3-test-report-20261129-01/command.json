@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "C:\\Users\\zhuzhenyu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-m",
+    "benchmark.multivariate_time_series.effective_temporal_training",
+    "report",
+    "--purpose",
+    "formal",
+    "--data-name",
+    "r0",
+    "--data",
+    "dataset/demand/r0.parquet",
+    "--output-root",
+    "research/runs",
+    "--block",
+    "research/runs/p02-t006-r0-gru-v3-20261129-01",
+    "--run",
+    "research/runs/p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+    "--run-id",
+    "p02-t006-r0-gru-v3-test-report-20261129-01",
+    "--diagnostics",
+    "research/reports/p02-t006-execution-20261108-01/diagnosis-r0-gru-v3-20261129-02.json"
+  ],
+  "created": "2026-11-29T21:06:30+08:00",
+  "cwd": "E:\\大创\\benchmark",
+  "module": "benchmark.multivariate_time_series.effective_temporal_training",
+  "operation": "report",
+  "python": "C:\\Users\\zhuzhenyu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+}
