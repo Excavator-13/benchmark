@@ -1,6 +1,6 @@
-# P02-T006 地区 GRU 协议草案
+# P02-T006 地区 GRU 协议
 
-拟用科学版本为 `P2-effective-training-L6-H3-v4-region`，适用于 `region/count/GRU` 自身历史基线。预算路线依据 [D045](../../decisions.md#d045-region-gru-的分档训练预算)。本文为 OpenSpec 提案的研究依据，正式执行前须冻结协议身份并完成适用的软件独立验证。
+科学版本为 `P2-effective-training-L6-H3-v4-region`，适用于 `region/count/GRU` 自身历史基线。预算路线依据 [D045](../../decisions.md#d045-region-gru-的分档训练预算)。本协议已冻结，协议谱系和配置哈希见[绑定文件](protocol-v4-region.binding.json)。
 
 ## 1. 对照条件
 
@@ -33,4 +33,4 @@
 
 ## 4. 软件与正式运行
 
-[现有正式入口规格](../../../openspec/specs/recurrent-forecasting-entry/spec.md) 将 v3 限定为 `r0/count/GRU` 和 400 轮。新的 OpenSpec 变更需支持独立的 region 协议及两个固定档位，绑定协议、数据、档位和运行身份，验证 a 阶段门、跨档资格、a/b 完整验收、成本停止和测试门禁。正式拟合以对应软件独立验证、研究侧接收、授权和新预检为前置条件。软件验证使用合成或临时数据和账本。
+正式入口读取 [D045 配置](../../../benchmark/multivariate_time_series/temporal/plans/d045-region-v1.json)和本协议的冻结绑定。实现及独立验证见 [OpenSpec 归档](../../../openspec/changes/archive/2026-12-01-extend-effective-training-region-gru/verification.md)，验证使用合成数据和临时账本。正式拟合需取得执行授权、完成新预检并通过实测成本门。

@@ -2,7 +2,7 @@
 
 所属阶段：P02。生效日期：2026-10-18（P01-T008 完成时建立）。
 更新时间：2026-12-01，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
-当前安排：按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 推进 T006 多粒度 GRU 自身历史基线。r0 块已完成，region 块的 400／600 轮安排见[协议草案](protocol-v4-region.md)，随后评估 r1 成本。
+当前安排：按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 推进 T006 多粒度 GRU 自身历史基线。r0 块已完成，region 块的 400／600 轮安排见[冻结协议](protocol-v4-region.md)，随后评估 r1 成本。
 科学协议：既有实验沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 及 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围) 条件。T006 历史首块沿用 [v1](protocol.md) `P2-effective-training-L6-H3-v1`；预算修订依次记录于 [v2](protocol-v2.md) `P2-effective-training-L6-H3-v2` 和已定稿的 [v3](protocol-v3.md) `P2-effective-training-L6-H3-v3`。各版本身份分别保留，v2 失败证据不由 v3 覆盖。评价边界与适用范围见 §4。
 
 ## 1. 本阶段回答什么
@@ -155,3 +155,5 @@ D037 后续比较继续遵守该边界：固定融合强度、架构比较和新
 - 2026-12-01（[D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照)）：因 r2 预算压力调整 T006 职业粒度，将 LSTM 参照移至 T008。T006 仍在进行，T007 继续依赖 T006。
 
 - 2026-12-01（D044）：将三粒度范围用于本阶段全部后续实验，T008 的职业粒度改为 r1，其他粒度留待研究后期评估。
+
+- `extend-effective-training-region-gru` 归档后，研究侧核对了[独立验证报告](../../../openspec/changes/archive/2026-12-01-extend-effective-training-region-gru/verification.md)记录的快照哈希。实现与测试内容匹配 `86e1b8e`，工件哈希匹配归档前路径，主规格差异与归档 delta 一致。研究侧接受 region 软件就绪，使用正式入口的配置校验函数核对[冻结绑定](protocol-v4-region.binding.json)，并回收委托。T006 保持 `in_progress`，下一步见[当前状态](../../state.md)。
