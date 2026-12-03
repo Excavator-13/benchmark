@@ -156,8 +156,10 @@ class CostProjectionTests(unittest.TestCase):
                 },
                 data=data,
                 sampler=lambda: {"rss_bytes": 0},
+                clock=lambda: 0.0,
             )
             self.assertEqual(result["status"], "paused")
+            self.assertEqual(result["completed_epoch"], protocol.COST_SAMPLE_EPOCHS)
             directory = Path(result["run_dir"])
             self.assertEqual(
                 fx.read_json(directory / "report.json")["paused"]["reason"],
@@ -179,40 +181,50 @@ class CostProjectionTests(unittest.TestCase):
             plan = pfx.make_plan()
             tier = plan.tier("20")
             data = fx.in_memory("region", 2, seed=3)
-            calls = {"count": 0}
+            monitoring = {}
 
             def sampler():
-                calls["count"] += 1
-                if calls["count"] > 2:
+                if monitoring.get("fail"):
                     raise RuntimeError("probe failed")
                 return {"rss_bytes": 0}
 
-            result = runner.run_fit(
-                {
-                    "run_id": "monitor-stop",
-                    "purpose": "development",
-                    "operation": "fit",
-                    "data_name": "region",
-                    "output_root": str(root / "runs"),
-                    "config": protocol.FitConfig(
-                        model="GRU", seed=0, learning_rate=1e-3, epochs=tier.epochs,
-                        hidden_size=4, layers=1, node_chunk=3, grad_clip=1.0,
-                        threads=1, diagnostic_epochs=tier.diagnostic_epochs,
-                    ).to_payload(),
-                    "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
-                    "monitor_interval": 0.05,
-                    "argv": ["fixture"],
-                    "plan": plan.snapshot(),
-                    "tier_id": tier.id,
-                },
-                data=data,
-                sampler=sampler,
-            )
+            # Drive the watchdog after one published checkpoint, independently of
+            # how quickly the host starts PyTorch or writes the scratch files.
+            class ControlledWatchdog(resources.Watchdog):
+                def start(self):
+                    monitoring["watchdog"] = self
+
+            def fail_after_checkpoint(_trajectory, epoch, window):
+                if epoch == 2 and window == 0:
+                    monitoring["fail"] = True
+                    monitoring["watchdog"].sample_once()
+
+            with patch.object(resources, "Watchdog", ControlledWatchdog):
+                result = runner.run_fit(
+                    {
+                        "run_id": "monitor-stop",
+                        "purpose": "development",
+                        "operation": "fit",
+                        "data_name": "region",
+                        "output_root": str(root / "runs"),
+                        "config": protocol.FitConfig(
+                            model="GRU", seed=0, learning_rate=1e-3, epochs=tier.epochs,
+                            hidden_size=4, layers=1, node_chunk=3, grad_clip=1.0,
+                            threads=1, diagnostic_epochs=tier.diagnostic_epochs,
+                        ).to_payload(),
+                        "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
+                        "argv": ["fixture"],
+                        "plan": plan.snapshot(),
+                        "tier_id": tier.id,
+                    },
+                    data=data,
+                    sampler=sampler,
+                    after_update=fail_after_checkpoint,
+                )
             self.assertEqual(result["status"], "paused")
             directory = Path(result["run_dir"])
             history_doc = fx.read_json(directory / "history.json")
-            self.assertGreaterEqual(len(history_doc["epochs"]), 1)
-            self.assertLessEqual(len(history_doc["epochs"]), tier.epochs)
+            self.assertEqual(len(history_doc["epochs"]), 1)
             monitor = fx.read_json(directory / "monitor.json")
             self.assertIsNotNone(monitor["monitor_failure"])
 
@@ -539,10 +551,13 @@ class RegionFlowTests(unittest.TestCase):
             "preflight", "--plan", str(temporal_plan.D045_REGION_PLAN_PATH), "--tier", "400",
             "--purpose", "formal", "--data-name", "region", "--data", str(data),
         )
-        code, message = invoke_cli(*args)
-        self.assertNotEqual(code, 0)
-        self.assertIn("draft", message)
         with pfx.formal_region_policy(self.root, history_seconds=31) as (_, ledger, binding, paths):
+            draft = self.root / "draft-region.md"
+            draft.write_text("# Draft synthetic region protocol\n", encoding="utf-8")
+            with patch.object(protocol, "P02_REGION_PROTOCOL_PATH", draft):
+                code, message = invoke_cli(*args)
+                self.assertNotEqual(code, 0)
+                self.assertIn("draft", message)
             with patch.object(resources, "resource_availability", return_value={"status": "pass"}):
                 code, message = invoke_cli(*args)
                 self.assertEqual(code, 0, message)

@@ -843,6 +843,7 @@ def cost_gate(
     batch_active_seconds: float = 0.0,
     batch_measured_seconds: Optional[float] = None,
     batch_debited_seconds: float = 0.0,
+    projection_fit_seconds: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Evaluate the 10-epoch sample, single-fit and cumulative batch limits.
 
@@ -926,10 +927,11 @@ def cost_gate(
                 f"estimated single-fit cost {spent_seconds + estimate:.1f}s exceeds "
                 f"{protocol.FIT_SECONDS}s"
             )
+        projection_estimate = estimate if projection_fit_seconds is None else float(projection_fit_seconds)
         projected = (
             batch_active_seconds
-            + projected_fits * estimate
-            - max(0.0, min(float(deduct_seconds), estimate))
+            + projected_fits * projection_estimate
+            - max(0.0, min(float(deduct_seconds), projection_estimate))
         )
         checks["batch"] = {
             "projected_seconds": projected,
@@ -942,6 +944,7 @@ def cost_gate(
             "tier_fit_limit": tier_fit_limit,
             "deducted_seconds": max(0.0, min(float(deduct_seconds), estimate)),
             "estimated_seconds": estimate,
+            "projection_fit_seconds": projection_estimate,
             "limit": protocol.BATCH_SECONDS,
             "status": "pass" if projected <= protocol.BATCH_SECONDS else "fail",
         }
@@ -1102,6 +1105,7 @@ def preflight(
     operation: str = "fit",
     data_name: Optional[str] = None,
     model: str = "GRU",
+    device: str = "cpu",
     seed: int = 0,
     data_path: Optional[Path] = None,
     run_id: Optional[str] = None,
@@ -1152,7 +1156,7 @@ def preflight(
         "dirty": None,
         "reason": commit_error,
     }
-    environment = artifacts.capture_environment()
+    environment = artifacts.capture_environment(device)
     checks["environment"] = {
         "status": "pass",
         "packages": environment["packages"],
@@ -1168,6 +1172,19 @@ def preflight(
         "detail": dependencies,
         "missing": failed_dependencies,
     }
+    if device == "cuda":
+        cuda = environment.get("cuda")
+        checks["environment"]["cuda"] = cuda
+        if cuda is None:
+            checks["environment"].update(status="fail", reason="CUDA requested but no CUDA device is available")
+        else:
+            import torch
+            try:
+                torch.empty(1, device="cuda").fill_(1).item()
+                free_bytes, _ = torch.cuda.mem_get_info()
+                checks["environment"]["cuda_free_bytes"] = free_bytes
+            except RuntimeError as exc:
+                checks["environment"].update(status="fail", reason=f"CUDA kernel check failed: {exc}")
     env_threads = dict(thread_environment or {name: os.environ.get(name) for name in THREAD_VARIABLES})
     bad_threads = {
         name: value for name, value in env_threads.items() if str(value) != "1"

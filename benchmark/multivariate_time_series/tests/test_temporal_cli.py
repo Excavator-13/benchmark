@@ -18,7 +18,8 @@ from unittest import mock
 import numpy as np
 
 import temporal_fixtures as fx
-from benchmark.multivariate_time_series.temporal import cli, protocol, resources
+from benchmark.multivariate_time_series.temporal import plan as temporal_plan
+from benchmark.multivariate_time_series.temporal import artifacts, cli, protocol, resources, recovery, runner
 
 MODULE = "benchmark.multivariate_time_series.effective_temporal_training"
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -40,6 +41,130 @@ def run_cli(*arguments: str, cwd: Path = REPO_ROOT) -> subprocess.CompletedProce
 
 
 class CliContractTests(unittest.TestCase):
+    def test_standalone_preflight_forwards_cuda_device(self):
+        with mock.patch.object(runner, "run_preflight", return_value={"status": "pass"}) as preflight:
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = cli.main(["preflight", "--device", "cuda"])
+        self.assertEqual(code, cli.EXIT_OK)
+        self.assertEqual(preflight.call_args.args[0]["device"], "cuda")
+
+    def test_cuda_preflight_requires_v5_plan(self):
+        with mock.patch.object(resources, "preflight") as preflight:
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                code = cli.main(["preflight", "--device", "cuda"])
+        self.assertEqual(code, cli.EXIT_USAGE)
+        self.assertIn("resolved v5 parametric GRU plan", output.getvalue())
+        preflight.assert_not_called()
+
+    def test_cuda_preflight_pass_requires_a_working_kernel(self):
+        import torch
+
+        environment = {
+            "packages": {"torch": "fixture+cu128"},
+            "python_version_info": (3, 13, 0),
+            "device": "cuda",
+            "cuda": {"name": "fixture GPU", "total_memory_bytes": 8 * protocol.GIB},
+        }
+        with mock.patch.object(artifacts, "capture_environment", return_value=environment), \
+             mock.patch.object(torch, "empty") as allocate, \
+             mock.patch.object(torch.cuda, "mem_get_info", return_value=(4 * protocol.GIB, 8 * protocol.GIB)):
+            report = resources.preflight(purpose="development", device="cuda")
+            allocate.assert_called_once_with(1, device="cuda")
+            self.assertEqual(report["checks"]["environment"]["status"], "pass")
+            self.assertEqual(report["checks"]["environment"]["cuda_free_bytes"], 4 * protocol.GIB)
+            allocate.side_effect = RuntimeError("synthetic kernel failure")
+            report = resources.preflight(purpose="development", device="cuda")
+            self.assertEqual(report["checks"]["environment"]["status"], "fail")
+            self.assertIn("synthetic kernel failure", report["checks"]["environment"]["reason"])
+
+    def test_resume_inherits_cuda_device_and_refuses_explicit_cpu(self):
+        config = protocol.FitConfig(device="cuda")
+        parent = {
+            "parent_config": config,
+            "parent_config_doc": {"dataset": {"name": "region"}, "config": config.to_payload()},
+            "ledger_path": "scratch/mock-ledger.json",
+            "batch_id": "mock-batch",
+            "parent_provenance": {},
+            "recovery_path": "scratch/mock-last.pt",
+        }
+        command = [
+            "resume", "--data-name", "region", "--parent", "synthetic-parent",
+            "--run-id", "synthetic-child",
+        ]
+        with mock.patch.object(recovery, "load_parent", return_value=parent), \
+             mock.patch.object(runner, "run_preflight", return_value={"status": "fail"}) as preflight:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(cli.main(command), cli.EXIT_FAIL)
+            self.assertEqual(preflight.call_args.args[0]["device"], "cuda")
+            preflight.reset_mock()
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(cli.main([*command, "--device", "cpu"]), cli.EXIT_USAGE)
+            self.assertIn("resume device must match", output.getvalue())
+            preflight.assert_not_called()
+
+    def test_resume_parser_allows_model_to_be_inherited_from_parent(self):
+        arguments = cli.build_parser().parse_args([
+            "resume", "--purpose", "formal", "--data-name", "region",
+            "--data", "dataset/demand/region.parquet", "--parent", "parent-run",
+            "--run-id", "child-run",
+        ])
+        self.assertIsNone(arguments.model)
+
+    def test_v5_resume_rejects_changed_data_before_registering_a_worker(self):
+        plan = temporal_plan.ExperimentPlan.from_payload({
+            "schema_version": 1, "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            "dataset": "region", "mode": "count", "model": "GRU", "learning_rates": [1e-3, 3e-3],
+            "tiers": [{"id": "400", "epochs": 400, "diagnostic_epochs": [10, 320, 400],
+                       "tail_start_epoch": 320, "tail_end_epoch": 400}],
+        })
+        config = protocol.FitConfig()
+        data = {"source_sha256": "original", "node_keys_sha256": "keys",
+                "dataset": "region", "mode": "count"}
+        parent = {
+            "parent_config": config,
+            "parent_config_doc": {"dataset": {"name": "region"}, "config": config.to_payload()},
+            "ledger_path": "scratch/mock-ledger.json",
+            "batch_id": "mock-batch",
+            "parent_provenance": {"data": data},
+            "recovery_path": "scratch/mock-last.pt",
+            "fit_spent_seconds": 0.0,
+        }
+        command = ["resume", "--data-name", "region", "--parent", "synthetic-parent",
+                   "--run-id", "synthetic-child"]
+        preflight_result = {
+            "status": "pass", "checks": {"data": {"identity": {**data, "source_sha256": "changed"}}},
+        }
+        with mock.patch.object(cli, "resolve_plan", return_value=(plan, plan.tier("400"))), \
+             mock.patch.object(recovery, "load_parent", return_value=parent), \
+             mock.patch.object(runner, "run_preflight", return_value=preflight_result), \
+             mock.patch.object(resources, "Ledger") as ledger, \
+             mock.patch.object(resources, "WorkerLock") as lock:
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(cli.main(command), cli.EXIT_USAGE)
+            self.assertIn("resume data/protocol identity", output.getvalue())
+            ledger.assert_not_called()
+            lock.assert_not_called()
+
+    def test_formal_region_resume_resolves_model_before_parent_validation(self):
+        with mock.patch.object(cli, "_formal_region_ledger_args", return_value=None), \
+             mock.patch.object(recovery, "load_parent",
+                               side_effect=protocol.ProtocolError("synthetic parent sentinel")):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = cli.main([
+                    "resume", "--purpose", "formal", "--data-name", "region",
+                    "--data", str(REPO_ROOT / "dataset/demand/region.parquet"),
+                    "--parent", str(REPO_ROOT / "scratch/no-such-region-parent"),
+                    "--run-id", "region-resume-model-inheritance-test",
+                    "--batch-id", "p02-t006-effective-20261108-01",
+                    "--ledger", str(REPO_ROOT / "research/reports/p02-t006-execution-20261108-01/ledger.json"),
+                    "--plan", str(REPO_ROOT / "benchmark/multivariate_time_series/temporal/plans/d045-region-v1.json"),
+                    "--tier", "400",
+                ])
+        self.assertEqual(code, cli.EXIT_USAGE)
+        self.assertIn("synthetic parent sentinel", output.getvalue())
+        self.assertNotIn("args.model", output.getvalue())
+
     def test_version_flag_prints_current_scientific_version(self):
         completed = run_cli("--version")
         self.assertEqual(completed.returncode, 0, completed.stderr)

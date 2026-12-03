@@ -175,8 +175,10 @@ def month_columns() -> List[str]:
     return list(MONTHS)
 
 
-def context_columns(data_name: str) -> Tuple[str, ...]:
+def context_columns(data_name: str, *, allow_r1: bool = False) -> Tuple[str, ...]:
     """Return the context id columns for a supported dataset."""
+    if allow_r1 and data_name == "r1":
+        return ("r1_id",)
     try:
         return SUPPORTED_DATASETS[data_name]
     except KeyError as exc:
@@ -185,17 +187,14 @@ def context_columns(data_name: str) -> Tuple[str, ...]:
         ) from exc
 
 
-def node_key_columns(data_name: str) -> Tuple[str, ...]:
+def node_key_columns(data_name: str, *, allow_r1: bool = False) -> Tuple[str, ...]:
     """Return the canonical node key columns (context ids then ``skill_id``)."""
-    return context_columns(data_name) + ("skill_id",)
+    return context_columns(data_name, allow_r1=allow_r1) + ("skill_id",)
 
 
-def validate_dataset_mode(data_name: str, mode: str) -> None:
+def validate_dataset_mode(data_name: str, mode: str, *, allow_r1: bool = False) -> None:
     """Reject any dataset/mode outside this protocol before fitting."""
-    if data_name not in SUPPORTED_DATASETS:
-        raise ProtocolError(
-            f"unsupported dataset {data_name!r}; supported: {sorted(SUPPORTED_DATASETS)}"
-        )
+    context_columns(data_name, allow_r1=allow_r1)
     if mode not in SUPPORTED_MODES:
         raise ProtocolError(
             f"unsupported mode {mode!r}; supported: {list(SUPPORTED_MODES)}"
@@ -809,9 +808,9 @@ def validate_split_assertions(
     validate_split_definition((MAIN_SPLIT if definition is None else definition))
 
 
-def demand_path(data_name: str) -> Path:
+def demand_path(data_name: str, *, allow_r1: bool = False) -> Path:
     """Default demand Parquet path for a dataset."""
-    validate_dataset_mode(data_name, "count")
+    validate_dataset_mode(data_name, "count", allow_r1=allow_r1)
     return DEMAND_DIR / f"{data_name}.parquet"
 
 

@@ -256,7 +256,7 @@ def load_temporal_data(
     protocol.validate_dataset(data_name)
     protocol.validate_mode(mode)
     demand = p01_data.load_demand(
-        data_name, mode=mode, demand_path=demand_path, months=months
+        data_name, mode=mode, demand_path=demand_path, months=months, allow_r1=True
     )
     return TemporalData(demand)
 
@@ -280,6 +280,7 @@ def from_arrays(
         mode=mode,
         source_path=source_path,
         source_sha256=source_sha256,
+        allow_r1=True,
     )
     return TemporalData(demand)
 

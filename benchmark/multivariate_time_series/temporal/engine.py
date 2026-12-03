@@ -167,6 +167,7 @@ def squared_error_sum(
     denominator: int,
     contexts: Optional[np.ndarray] = None,
     check_stop: Optional[Callable[[], None]] = None,
+    device: str = "cpu",
 ) -> torch.Tensor:
     """Accumulate one complete window's scaled squared error and pre-clip norms.
 
@@ -174,15 +175,16 @@ def squared_error_sum(
     window, independent of how many chunks the nodes were split into.
     """
     total: Optional[torch.Tensor] = None
+    target_device = temporal_model.resolve_device(device)
     for begin, end in chunk_ranges(inputs.shape[0], chunk, contexts):
         if check_stop is not None:
             check_stop()
         x = torch.from_numpy(
             (inputs[begin:end] / float(scale)).astype(np.float32)
-        ).unsqueeze(-1)
+        ).unsqueeze(-1).to(target_device)
         y = torch.from_numpy(
             (targets[begin:end] / float(scale)).astype(np.float32)
-        )
+        ).to(target_device)
         prediction = model(x)
         error = prediction - y
         contribution = (error * error).sum() / float(denominator)
@@ -254,7 +256,7 @@ class Trajectory:
             self.optimizer.load_state_dict(
                 temporal_model.deepcopy_state(restore.optimizer_state)
             )
-        temporal_model.restore_random_states(restore.random_states)
+        temporal_model.restore_random_states(restore.random_states, self.config.device)
         self.history = [dict(record) for record in restore.history]
         self.scores = {key: value for key, value in restore.scores.items()}
         self.update_records = [dict(record) for record in restore.update_records]
@@ -287,6 +289,7 @@ class Trajectory:
             self.scale,
             self.config.node_chunk,
             check_stop=self.hooks.check_stop,
+            device=self.config.device,
         )
         record = p01_metrics.error_metrics(
             prediction, self.arrays.validation_targets
@@ -300,6 +303,7 @@ class Trajectory:
             self.scale,
             self.config.node_chunk,
             check_stop=self.hooks.check_stop,
+            device=self.config.device,
         )
         return prediction
 
@@ -311,6 +315,7 @@ class Trajectory:
             self.scale,
             self.config.node_chunk,
             check_stop=self.hooks.check_stop,
+            device=self.config.device,
         )
         validation_prediction = self.validation_prediction()
         train = p01_metrics.error_metrics(
@@ -350,6 +355,7 @@ class Trajectory:
                 denominator,
                 contexts=self.arrays.node_keys[:, 0],
                 check_stop=self.hooks.check_stop,
+                device=self.config.device,
             )
             self._check_stop()
             contribution.backward()
@@ -541,6 +547,7 @@ class Trajectory:
             self.scale,
             self.config.node_chunk,
             check_stop=self.hooks.check_stop,
+            device=self.config.device,
         )
         _, saturation = temporal_model.predict(
             self.model,
@@ -549,6 +556,7 @@ class Trajectory:
             self.config.node_chunk,
             collect_hidden_stats=True,
             check_stop=self.hooks.check_stop,
+            device=self.config.device,
         )
         baseline = p01_metrics.error_metrics(
             validation_prediction, self.arrays.validation_targets

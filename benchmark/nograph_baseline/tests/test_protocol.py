@@ -95,8 +95,9 @@ class CliSurfaceTests(unittest.TestCase):
                 )
                 self.assertEqual(parsed.data_name, data_name)
                 self.assertEqual(parsed.mode, "count")
-        with self.assertRaises(SystemExit):
-            parser.parse_args(["run", "--data-name", "r3", "--run-id", "x"])
+        for unsupported in ("r1", "r3"):
+            with self.assertRaises(SystemExit):
+                parser.parse_args(["run", "--data-name", unsupported, "--run-id", "x"])
         with self.assertRaises(SystemExit):
             parser.parse_args(
                 ["run", "--data-name", "r0", "--mode", "rate", "--run-id", "x"]
@@ -117,8 +118,10 @@ class CliSurfaceTests(unittest.TestCase):
         self.assertEqual(
             protocol.node_key_columns("region"), ("region_id", "skill_id")
         )
-        with self.assertRaises(protocol.ProtocolError):
-            protocol.node_key_columns("r3")
+        self.assertEqual(protocol.node_key_columns("r1", allow_r1=True), ("r1_id", "skill_id"))
+        for unsupported in ("r1", "r3"):
+            with self.assertRaises(protocol.ProtocolError):
+                protocol.node_key_columns(unsupported)
 
     def test_scientific_and_record_versions_are_unchanged(self) -> None:
         self.assertEqual(protocol.PROTOCOL_VERSION, "P1-count-L6-H3-v3")

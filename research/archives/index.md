@@ -349,3 +349,9 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：D041 限定的 v3 r0/count/GRU 有界块，包含七条 400-epoch 矩阵轨迹、暂停/恢复、冻结 selection、section-5 readiness、四窗口 formal test report 和 saved-only recompute。单一权威结果与适用边界见[执行与诊断报告](../reports/p02-t006-v3-r0-gru-20261129-01/report.md)；机器证据分别位于原执行目录下的 v3 preflight/diagnosis/recompute JSON、选择 block、各 run 目录及 ledger。`diagnosis-r0-gru-v3-20261129-01.json` 是漏传既有 Ridge 证据时的 incomplete 尝试，保留不覆盖；带 Ridge 的 `-02.json` 为 section-5 PASS。测试报告中的 neighbor coverage 不可用，其他限制以执行报告为准。
 
 存储：本轮研究报告及仓库规则放行的可读 run 记录随本次 research/ 文档提交保存，提交身份从 Git 历史追溯。大型拟合/测试数组与权重仍在本机且未封存，异地备份与恢复未核验。原 v1/v2 账目及 900 秒预算扣除均保留在原 batch/ledger，未重置。
+
+## P02-T006 v5 参数化 GRU 软件交付（2026-12-03）
+
+对象：[D046/D047 的 v5 协议](../phases/P02/protocol-v5-parametric-gru.md)、[同步的主规格](../../openspec/specs/recurrent-forecasting-entry/spec.md)和[归档验证](../../openspec/changes/archive/2026-12-03-parameterize-effective-temporal-gru/verification.md)。独立验证及研究侧接受依据见归档和[委托回收](../../DELEGATION.md)。
+
+存储：软件、协议和归档随本次交付提交保存，提交身份从 Git 历史追溯。CUDA 安装包和本机 Python 依赖位于忽略的 `scratch/`，安装包来自 PyTorch 官方索引。正式拟合证据单独登记。

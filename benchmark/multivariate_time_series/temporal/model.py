@@ -10,6 +10,7 @@ diagnostic is computed on the output hidden sequence, not ``c_n``.
 from __future__ import annotations
 
 import copy
+import os
 import random
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
@@ -53,15 +54,33 @@ class RecurrentForecaster(nn.Module):
         return output
 
 
-def set_determinism(seed: int, threads: int = 1) -> None:
-    """Fix every random source and the CPU thread/determinism settings."""
+def resolve_device(device: str) -> torch.device:
+    if device == "cuda":
+        if not torch.cuda.is_available():
+            raise protocol.ProtocolError("CUDA device requested but CUDA is unavailable")
+        return torch.device("cuda")
+    if device != "cpu":
+        raise protocol.ProtocolError(f"unsupported device {device!r}")
+    return torch.device("cpu")
+
+
+def set_determinism(seed: int, threads: int = 1, device: str = "cpu") -> None:
+    """Fix random sources and configure deterministic arithmetic."""
     if int(threads) != 1:
         raise protocol.ProtocolError(
             "the frozen protocol runs CPU single-thread; threads must be 1"
         )
+    if device == "cuda":
+        workspace = os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        if workspace not in {":4096:8", ":16:8"}:
+            raise protocol.ProtocolError("CUDA needs a deterministic CUBLAS_WORKSPACE_CONFIG")
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     random.seed(int(seed))
     np.random.seed(int(seed))
     torch.manual_seed(int(seed))
+    if device == "cuda":
+        torch.cuda.manual_seed_all(int(seed))
     torch.set_num_threads(1)
     try:
         if torch.get_num_interop_threads() != 1:
@@ -75,9 +94,10 @@ def set_determinism(seed: int, threads: int = 1) -> None:
 
 def build_model(config: protocol.FitConfig) -> RecurrentForecaster:
     """Build the model with default PyTorch initialization under the seed."""
-    set_determinism(config.seed, config.threads)
+    set_determinism(config.seed, config.threads, config.device)
+    target = resolve_device(config.device)
     return RecurrentForecaster(config.model, config.hidden_size, config.layers).to(
-        dtype=torch.float32
+        device=target, dtype=torch.float32
     )
 
 
@@ -140,19 +160,27 @@ def deepcopy_state(value: Any) -> Any:
     return copy.deepcopy(value)
 
 
-def random_states() -> Dict[str, Any]:
+def random_states(device: str = "cpu") -> Dict[str, Any]:
     """Capture Python, NumPy and torch RNG states for recovery."""
-    return {
+    payload = {
         "python": random.getstate(),
         "numpy": np.random.get_state(),
         "torch": torch.get_rng_state().clone(),
     }
+    if device == "cuda":
+        payload["cuda"] = torch.cuda.get_rng_state().clone()
+    return payload
 
 
-def restore_random_states(states: Mapping[str, Any]) -> None:
+def restore_random_states(states: Mapping[str, Any], device: str = "cpu") -> None:
     random.setstate(states["python"])
     np.random.set_state(states["numpy"])
     torch.set_rng_state(states["torch"])
+    if device == "cuda":
+        cuda_state = states.get("cuda")
+        if not torch.is_tensor(cuda_state):
+            raise protocol.ProtocolError("CUDA checkpoint is missing the device RNG state")
+        torch.cuda.set_rng_state(cuda_state)
 
 
 def predict(
@@ -163,6 +191,7 @@ def predict(
     *,
     collect_hidden_stats: bool = False,
     check_stop: Optional[Callable[[], None]] = None,
+    device: str = "cpu",
 ) -> Tuple[np.ndarray, Optional[float]]:
     """Predict original-unit values for ``[windows, nodes, 6]`` inputs.
 
@@ -182,6 +211,7 @@ def predict(
     saturated = 0
     hidden_elements = 0
     model.eval()
+    target = resolve_device(device)
     with torch.no_grad():
         for window in range(windows):
             for begin in range(0, nodes, int(node_chunk)):
@@ -190,9 +220,9 @@ def predict(
                 if check_stop is not None:
                     check_stop()
                 end = min(nodes, begin + int(node_chunk))
-                tensor = torch.from_numpy(scaled[window, begin:end]).unsqueeze(-1)
+                tensor = torch.from_numpy(scaled[window, begin:end]).unsqueeze(-1).to(target)
                 prediction = model(tensor) * float(scale)
-                result[window, begin:end] = prediction.to(torch.float64).numpy()
+                result[window, begin:end] = prediction.to("cpu", dtype=torch.float64).numpy()
                 if collect_hidden_stats:
                     hidden = model.hidden_sequence(tensor)
                     saturated += int((hidden.abs() > 0.99).sum().item())

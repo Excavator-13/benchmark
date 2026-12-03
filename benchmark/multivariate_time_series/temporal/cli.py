@@ -74,6 +74,7 @@ def _add_config(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--node-chunk", type=int, default=2048)
     parser.add_argument("--grad-clip", type=float, default=protocol.GRAD_CLIP_NORM)
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
 
 
 def _add_plan(parser: argparse.ArgumentParser, *, required: bool = False) -> None:
@@ -127,6 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_common(preflight)
     _add_data(preflight)
     preflight.add_argument("--model", choices=list(protocol.MODELS), default="GRU")
+    preflight.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     preflight.add_argument("--seed", type=int, default=0)
     preflight.add_argument("--run-id", default=None)
     preflight.add_argument("--block-id", default=None)
@@ -217,6 +219,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_common(resume)
     _add_data(resume, required=True)
+    resume.add_argument("--model", choices=list(protocol.MODELS), default=None)
+    resume.add_argument("--device", choices=("cpu", "cuda"), default=None)
     resume.add_argument("--parent", type=Path, required=True)
     resume.add_argument("--run-id", required=True)
     resume.add_argument("--ledger", type=Path, default=None)
@@ -444,6 +448,7 @@ def _config_payload(
         node_chunk=args.node_chunk,
         grad_clip=args.grad_clip,
         threads=args.threads,
+        device=getattr(args, "device", "cpu"),
         diagnostic_epochs=diagnostic_epochs,
     ).validate(tier=tier).to_payload()
 
@@ -556,6 +561,7 @@ def _preflight_request(
         "data_name": getattr(args, "data_name", None),
         "model": getattr(args, "model", "GRU"),
         "seed": getattr(args, "seed", 0),
+        "device": getattr(args, "device", None) or "cpu",
         "data_path": str(_data_path(args)) if _data_path(args) else None,
         "run_id": getattr(args, "run_id", None),
         "output_root": str(args.output_root) if args.output_root else None,
@@ -667,15 +673,24 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
     resolved = resolve_plan(args)
     plan, tier = (resolved[0], resolved[1]) if resolved is not None else (None, None)
     if plan is not None and args.purpose == "formal":
-        if plan.scientific_version != protocol.REGION_SCIENTIFIC_VERSION:
+        if plan.scientific_version not in {
+            protocol.REGION_SCIENTIFIC_VERSION,
+            protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+        }:
             raise protocol.ProtocolError(
-                "formal work supports the v3 r0 profile or the frozen D045 region "
-                "configuration only"
+                "formal plan work supports the frozen D045 region configuration "
+                "or the bound v5 parametric GRU profile"
             )
         from . import plan as temporal_plan
 
         temporal_plan.require_formal_region_plan(plan)
-        protocol.require_formal_scope(args.data_name, args.model, region=True)
+        if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+            if (args.data_name, plan.dataset, plan.mode, plan.model) != (
+                plan.dataset, plan.dataset, "count", "GRU"
+            ):
+                raise protocol.ProtocolError("formal v5 data and plan scope must match count/GRU")
+        else:
+            protocol.require_formal_scope(args.data_name, args.model or "GRU", region=True)
         _formal_region_ledger_args(args)
     parent = None
     if operation == "resume":
@@ -690,7 +705,20 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
         parent_dataset = parent_config["dataset"]["name"]
         if args.data_name != parent_dataset:
             raise protocol.ProtocolError(f"resume dataset must match the parent dataset {parent_dataset!r}")
-        config_payload = parent["parent_config"].to_payload()
+        parent_model = parent_config["config"]["model"]
+        if args.model is not None and args.model != parent_model:
+            raise protocol.ProtocolError("resume model must match the validated parent model")
+        args.model = parent_model
+        config = parent["parent_config"]
+        if args.device is not None and args.device != config.device:
+            raise protocol.ProtocolError("resume device must match the validated parent device")
+        args.device = config.device
+        config_payload = config.to_payload()
+        if parent.get("extending"):
+            if plan is None or tier is None:
+                raise protocol.ProtocolError("v5 epoch continuation requires an explicit frozen target plan")
+            config_payload["epochs"] = tier.epochs
+            config_payload["diagnostic_epochs"] = list(tier.diagnostic_epochs)
         args.ledger = Path(parent["ledger_path"])
         args.batch_id = parent["batch_id"]
         source_path = (parent["parent_provenance"].get("data") or {}).get("source_path")
@@ -725,7 +753,8 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
                 config=protocol.FitConfig.from_payload(config_payload, tier=tier),
                 purpose=args.purpose,
             )
-        if not plan.is_initial_tier(tier.id):
+        if (not plan.is_initial_tier(tier.id)
+                and plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
             transition_admission = require_admission(
                 None if b_admission else args.admission,
                 resolved=plan,
@@ -746,6 +775,15 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
     if preflight["status"] != "pass":
         _emit({"status": "fail", "stage": "preflight", "preflight": preflight})
         return EXIT_FAIL
+    if (parent is not None and plan is not None
+            and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
+        current_data = preflight["checks"]["data"]["identity"]
+        parent_data = parent["parent_provenance"].get("data") or {}
+        if any(current_data.get(field) is None or current_data[field] != parent_data.get(field)
+               for field in ("source_sha256", "node_keys_sha256", "dataset", "mode")):
+            raise protocol.ProtocolError(
+                "resume data/protocol identity no longer matches the parent condition"
+            )
     request: Dict[str, Any] = {
         "run_id": args.run_id,
         "purpose": args.purpose,
@@ -1037,19 +1075,27 @@ def _parse_seed_runs(values: Sequence[str], label: str) -> Dict[int, str]:
 def _handle_select(args: argparse.Namespace) -> int:
     from . import runner
 
-    if len(args.candidates) != 2:
+    try:
+        resolved = resolve_plan(args)
+    except Exception as exc:
+        _emit({"status": "failed", "error": str(exc)})
+        return EXIT_USAGE
+    expected_rates = (
+        resolved[0].learning_rates if resolved and resolved[0].learning_rates
+        else protocol.LR_CANDIDATES
+    )
+    if len(args.candidates) != len(expected_rates):
         _emit(
             {
                 "status": "failed",
                 "reason": (
                     "select needs exactly two seed-0 screening candidates "
-                    f"({list(protocol.LR_CANDIDATES)}); got {len(args.candidates)}"
+                    f"({list(expected_rates)}); got {len(args.candidates)}"
                 ),
             }
         )
         return EXIT_USAGE
     try:
-        resolved = resolve_plan(args)
         request = {
             "block_id": args.block_id,
             "purpose": args.purpose,
@@ -1102,6 +1148,7 @@ def _handle_diagnose(args: argparse.Namespace) -> int:
         if resolved is not None:
             request["plan"] = resolved[0].snapshot()
             request["tier_id"] = resolved[1].id
+        diagnostics.validate_diagnose_request(request)
         result = diagnostics.run_diagnose(request)
     except Exception as exc:
         _emit({"status": "failed", "error": str(exc)})
@@ -1130,9 +1177,12 @@ def _handle_stage(args: argparse.Namespace) -> int:
         raise protocol.ProtocolError("the stage command requires --plan and --tier")
     plan, tier = resolved[0], resolved[1]
     if args.purpose == "formal":
-        if plan.scientific_version != protocol.REGION_SCIENTIFIC_VERSION:
+        if plan.scientific_version not in {
+            protocol.REGION_SCIENTIFIC_VERSION,
+            protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+        }:
             raise protocol.ProtocolError(
-                "formal stage decisions support the frozen D045 region configuration"
+                "formal stage decisions support D045 region or the bound v5 GRU profile"
             )
         temporal_plan.require_formal_region_plan(plan)
         _formal_region_ledger_args(args)

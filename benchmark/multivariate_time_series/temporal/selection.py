@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from . import resources, protocol
+from . import checks, resources, protocol
 from . import plan as temporal_plan
 
 
@@ -48,9 +48,14 @@ class Candidate:
     plan_sha256: Optional[str] = None
     tier_id: Optional[str] = None
     tier: Optional[Dict[str, Any]] = None
+    continuation: bool = False
+    parent_target_epoch: Optional[int] = None
+    allowed_learning_rates: Tuple[float, ...] = ()
+    cuda_environment: Optional[Dict[str, Any]] = None
+    cohort_identity: Optional[Dict[str, Any]] = None
 
     def payload(self) -> Dict[str, Any]:
-        return {
+        payload = {
             "learning_rate": float(self.learning_rate),
             "run_id": self.run_id,
             "run_dir": self.run_dir,
@@ -76,7 +81,13 @@ class Candidate:
             "plan_sha256": self.plan_sha256,
             "tier_id": self.tier_id,
             "tier": self.tier,
+            "continuation": self.continuation,
+            "parent_target_epoch": self.parent_target_epoch,
+            "allowed_learning_rates": list(self.allowed_learning_rates),
         }
+        if self.cohort_identity is not None:
+            payload["cohort_identity"] = self.cohort_identity
+        return payload
 
 
 def _read_json(path: Path) -> Any:
@@ -136,6 +147,7 @@ def load_candidate(
     status_doc = _read_json(directory / "status.json") or {}
     dataset = config_doc.get("dataset", {})
     roles = config_doc.get("roles", {})
+    parent = config_doc.get("parent") or {}
     provenance = _read_json(directory / "provenance.json") or {}
     try:
         if binding is None:
@@ -148,6 +160,12 @@ def load_candidate(
             )
     except protocol.ProtocolError as exc:
         raise SelectionError(f"candidate {directory}: {exc}") from exc
+    cohort_identity = None
+    if scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        try:
+            cohort_identity = checks.v5_cohort_identity(config_doc, provenance)
+        except protocol.ProtocolError as exc:
+            raise SelectionError(f"candidate {directory}: {exc}") from exc
     data = provenance.get("data") or {}
     protocol_entry = provenance.get("protocol") or {}
     metrics = _read_json(directory / "validation" / "metrics.json")
@@ -181,6 +199,12 @@ def load_candidate(
         "plan_sha256": binding["plan_sha256"] if binding else None,
         "tier_id": binding["tier_id"] if binding else None,
         "tier": binding["tier"].to_payload() if binding else None,
+        "continuation": bool(parent.get("continuation")),
+        "parent_target_epoch": parent.get("continuation_start_epoch", parent.get("completed_epoch"))
+        if parent.get("continuation") else None,
+        "allowed_learning_rates": tuple(binding["plan"].learning_rates) if binding else (),
+        "cuda_environment": (provenance.get("environment") or {}).get("cuda"),
+        "cohort_identity": cohort_identity,
     }
     if state != "completed" or best is None:
         return Candidate(
@@ -208,17 +232,28 @@ def _require(condition: bool, message: str) -> None:
 
 
 def validate_candidates(
-    candidates: Sequence[Candidate], *, purpose: str
+    candidates: Sequence[Candidate], *, purpose: str, learning_rates: Optional[Sequence[float]] = None
 ) -> None:
     """Reject candidates that cannot be compared under one frozen condition."""
     resources.check_stage_budget()
-    _require(len(candidates) == 2, "selection needs exactly two candidate runs")
+    expected_rates = tuple(float(rate) for rate in (learning_rates or protocol.LR_CANDIDATES))
+    _require(len(expected_rates) >= 2, "selection needs at least two registered learning-rate candidates")
+    _require(len(candidates) == len(expected_rates),
+             f"selection needs {len(expected_rates)} candidates, got {len(candidates)}")
     rates = sorted(float(candidate.learning_rate) for candidate in candidates)
     _require(
-        rates == sorted(float(rate) for rate in protocol.LR_CANDIDATES),
-        f"candidates must cover exactly {list(protocol.LR_CANDIDATES)}, got {rates}",
+        rates == sorted(expected_rates),
+        f"candidates must cover exactly {list(expected_rates)}, got {rates}",
     )
     first = candidates[0]
+    v5 = first.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    continuation_states = {candidate.continuation for candidate in candidates}
+    _require(len(continuation_states) == 1,
+             "selection cannot mix fresh and continued trajectories")
+    if first.continuation:
+        starts = {candidate.parent_target_epoch for candidate in candidates}
+        _require(len(starts) == 1 and None not in starts,
+                 "continued candidates must share one parent target epoch")
     staged = {
         (candidate.plan_sha256, candidate.tier_id) for candidate in candidates
     }
@@ -270,10 +305,40 @@ def validate_candidates(
             candidate.scientific_version == first.scientific_version,
             "candidates must share the same scientific version",
         )
+        if v5:
+            identity = candidate.cohort_identity or {}
+            reference = first.cohort_identity or {}
+            _require(
+                bool(identity.get("ledger")) and identity["ledger"] == reference.get("ledger"),
+                "v5 candidates must share one ledger identity",
+            )
+            _require(
+                bool(identity.get("environment"))
+                and identity["environment"] == reference.get("environment")
+                and all(value is not None for value in identity["environment"].values()),
+                "v5 candidates must share one runtime environment",
+            )
+            if candidate.continuation:
+                _require(
+                    bool(identity.get("continuation_plan_sha256"))
+                    and identity["continuation_plan_sha256"] == reference.get("continuation_plan_sha256"),
+                    "continued candidates must share one parent plan identity",
+                )
         _require(
             candidate.tier == first.tier,
             "candidates must share the same tier identity",
         )
+        device = candidate.config.get("device", "cpu")
+        _require(
+            device == first.config.get("device", "cpu"),
+            "candidates must share one execution device",
+        )
+        if device == "cuda":
+            _require(
+                bool(candidate.cuda_environment)
+                and candidate.cuda_environment == first.cuda_environment,
+                "CUDA candidates must share one GPU and runtime environment",
+            )
         _require(
             candidate.config.get("epochs") == first.config.get("epochs")
             and candidate.config.get("hidden_size") == first.config.get("hidden_size")
@@ -399,7 +464,10 @@ def build_selection(
     tier: Optional[temporal_plan.Tier] = None,
 ) -> Dict[str, Any]:
     resources.check_stage_budget()
-    validate_candidates(candidates, purpose=purpose)
+    validate_candidates(
+        candidates, purpose=purpose,
+        learning_rates=(plan.learning_rates if plan is not None and plan.learning_rates else None),
+    )
     first = candidates[0]
     if plan is not None and tier is not None:
         for candidate in candidates:
@@ -450,7 +518,9 @@ def build_selection(
         "dataset": dataset,
         "mode": mode,
         "seed": 0,
-        "learning_rate_candidates": list(protocol.LR_CANDIDATES),
+        "learning_rate_candidates": list(
+            plan.learning_rates if plan is not None and plan.learning_rates else protocol.LR_CANDIDATES
+        ),
         "selection_metric": "best validation original-unit MSE",
         "tie_break": "smaller learning rate on an exact tie",
         "candidates": [candidate.payload() for candidate in candidates],
@@ -473,6 +543,8 @@ def build_selection(
             "tier": first.tier,
             "protocol_sha256": first.protocol_sha256,
         }
+    if first.cohort_identity is not None:
+        payload["ledger"] = first.cohort_identity["ledger"]
     payload["selection_sha256"] = protocol.content_sha256(
         {key: value for key, value in payload.items() if key != "selection_sha256"}
     )
@@ -488,10 +560,15 @@ class _TierView:
         self.diagnostic_epochs = tuple(int(v) for v in payload["diagnostic_epochs"])
         self.tail_start_epoch = int(payload["tail_start_epoch"])
         self.tail_end_epoch = int(payload["tail_end_epoch"])
+        self.allowed_learning_rates = tuple(payload.get("allowed_learning_rates") or ())
 
 
 def _candidate_tier(candidate: Candidate) -> Optional[_TierView]:
-    return _TierView(candidate.tier) if candidate.tier else None
+    if not candidate.tier:
+        return None
+    payload = dict(candidate.tier)
+    payload["allowed_learning_rates"] = list(candidate.allowed_learning_rates)
+    return _TierView(payload)
 
 
 def load_selection(

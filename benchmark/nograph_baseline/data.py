@@ -206,16 +206,18 @@ def load_demand(
     mode: str = "count",
     demand_path: Optional[Path] = None,
     months: Optional[Sequence[str]] = None,
+    allow_r1: bool = False,
 ) -> DemandData:
     """Read, validate and canonically order a demand Parquet table."""
     import pandas as pd
 
-    protocol.validate_dataset_mode(data_name, mode)
-    if mode != "count":
-        raise DemandError(f"only count mode is implemented, got {mode!r}")
-    key_columns = protocol.node_key_columns(data_name)
+    protocol.validate_dataset_mode(data_name, mode, allow_r1=allow_r1)
+    key_columns = protocol.node_key_columns(data_name, allow_r1=allow_r1)
     expected_months = tuple(months) if months is not None else protocol.MONTHS
-    path = Path(demand_path) if demand_path is not None else protocol.demand_path(data_name)
+    path = (
+        Path(demand_path) if demand_path is not None
+        else protocol.demand_path(data_name, allow_r1=allow_r1)
+    )
     if not path.exists():
         raise DemandError(f"demand source does not exist: {path}")
     source_sha256 = sha256_file(path)
@@ -290,14 +292,15 @@ def from_arrays(
     mode: str = "count",
     source_path: str = "<in-memory fixture>",
     source_sha256: str = "in-memory",
+    allow_r1: bool = False,
 ) -> DemandData:
     """Build a validated :class:`DemandData` from in-memory arrays.
 
     This is the reusable fixture-injection facility used by tests; it enforces
     the same identity and value contract as :func:`load_demand`.
     """
-    protocol.validate_dataset_mode(data_name, mode)
-    key_columns = protocol.node_key_columns(data_name)
+    protocol.validate_dataset_mode(data_name, mode, allow_r1=allow_r1)
+    key_columns = protocol.node_key_columns(data_name, allow_r1=allow_r1)
     key_array = _validated_key_array(np.asarray(keys), key_columns, data_name)
     values = _validated_demand_values(np.asarray(signal), protocol.MONTHS, data_name)
     if values.shape[0] != key_array.shape[0]:

@@ -21,7 +21,10 @@ from benchmark.nograph_baseline import protocol as p01
 
 SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v3"
 REGION_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v4-region"
-SCIENTIFIC_VERSIONS: Tuple[str, ...] = (SCIENTIFIC_VERSION, REGION_SCIENTIFIC_VERSION)
+PARAMETRIC_GRU_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v5-parametric-gru"
+SCIENTIFIC_VERSIONS: Tuple[str, ...] = (
+    SCIENTIFIC_VERSION, REGION_SCIENTIFIC_VERSION, PARAMETRIC_GRU_SCIENTIFIC_VERSION
+)
 ARTIFACT_FORMAT_VERSION = 2
 REPORT_VERSION = 1
 
@@ -33,6 +36,10 @@ P02_REGION_PROTOCOL_PATH = (
     p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v4-region.md"
 )
 P02_REGION_BINDING_PATH = P02_REGION_PROTOCOL_PATH.with_suffix(".binding.json")
+P02_PARAMETRIC_GRU_PROTOCOL_PATH = (
+    p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v5-parametric-gru.md"
+)
+P02_PARAMETRIC_GRU_BINDING_PATH = P02_PARAMETRIC_GRU_PROTOCOL_PATH.with_suffix(".binding.json")
 P02_INHERITED_PROTOCOL_SHA256 = "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
 P02_V2_PROTOCOL_SHA256 = "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
 P02_PROTOCOL_DOCUMENTS = (
@@ -47,15 +54,20 @@ P02_REGION_PROTOCOL_DOCUMENTS = (
     ("research/phases/P02/protocol-v2.md", P02_V2_PROTOCOL_PATH),
     ("research/phases/P02/protocol.md", P02_INHERITED_PROTOCOL_PATH),
 )
+P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS = (
+    ("research/phases/P02/protocol-v5-parametric-gru.md", P02_PARAMETRIC_GRU_PROTOCOL_PATH),
+    *P02_PROTOCOL_DOCUMENTS,
+)
 #: Default ordered document lists per scientific version.  A staged experiment
 #: configuration may declare its own ordered list; nothing else registers one.
 PROFILE_DOCUMENTS: Mapping[str, Tuple[Tuple[str, Path], ...]] = {
     SCIENTIFIC_VERSION: P02_PROTOCOL_DOCUMENTS,
     REGION_SCIENTIFIC_VERSION: P02_REGION_PROTOCOL_DOCUMENTS,
+    PARAMETRIC_GRU_SCIENTIFIC_VERSION: P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS,
 }
 
 MODELS: Tuple[str, ...] = ("GRU", "LSTM")
-DATASETS: Tuple[str, ...] = ("r0", "region", "r2")
+DATASETS: Tuple[str, ...] = ("r0", "region", "r1", "r2")
 MODES: Tuple[str, ...] = ("count",)
 PURPOSES: Tuple[str, ...] = ("formal", "development")
 
@@ -313,6 +325,37 @@ def require_finalized_region_protocol(plan_sha256: str, identity: Mapping[str, A
         raise ProtocolError("the frozen region protocol binding differs from the plan or its ancestry")
 
 
+def require_finalized_parametric_gru_protocol(identity: Mapping[str, Any]) -> None:
+    """Check the research freeze for the parameterized T006 GRU profile."""
+    try:
+        binding = json.loads(P02_PARAMETRIC_GRU_BINDING_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ProtocolError(
+            f"formal v5 work requires a frozen binding at {P02_PARAMETRIC_GRU_BINDING_PATH}"
+        ) from exc
+    documents = protocol_document_identities(
+        require_v3=True, documents=P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS,
+        pin_inherited=False,
+    )
+    expected_identity = {
+        "scientific_version": PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+        "documents": documents,
+    }
+    expected_plan = {
+        "datasets": ["r0", "region", "r1"],
+        "mode": "count",
+        "model": "GRU",
+        "learning_rates": [0.0001, 0.0003, 0.001, 0.003, 0.01],
+        "target_epochs": {"minimum": 200, "maximum": 1200},
+        "maximum_target_epoch": 1200,
+        "continuation": "same-condition-parent-linked",
+    }
+    if (binding != {"version": 1, "scientific_version": PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                    "protocol_identity": expected_identity, "allowed_plan": expected_plan}
+            or identity != expected_identity):
+        raise ProtocolError("the v5 research binding differs from its frozen protocol or plan ranges")
+
+
 def validate_protocol_identity(
     provenance: Mapping[str, Any],
     *,
@@ -475,13 +518,34 @@ class FitConfig:
     node_chunk: int = 2048
     grad_clip: float = GRAD_CLIP_NORM
     threads: int = 1
+    device: str = "cpu"
     diagnostic_epochs: Tuple[int, ...] = DIAGNOSTIC_EPOCHS
+    allowed_learning_rates: Tuple[float, ...] = field(default=(), repr=False, compare=False)
 
-    def validate(self, tier: Optional[Any] = None) -> "FitConfig":
+    def validate(
+        self, tier: Optional[Any] = None,
+        allowed_learning_rates: Optional[Sequence[float]] = None,
+    ) -> "FitConfig":
         validate_model(self.model)
+        if self.device not in {"cpu", "cuda"}:
+            raise ProtocolError("device must be 'cpu' or 'cuda'")
+        if self.device == "cuda" and not getattr(tier, "allowed_learning_rates", ()):
+            raise ProtocolError(
+                "CUDA execution is enabled only for a resolved v5 parametric GRU plan"
+            )
         if not isinstance(self.seed, int) or self.seed < 0:
             raise ProtocolError(f"seed must be a nonnegative integer, got {self.seed!r}")
-        validate_learning_rate(self.learning_rate)
+        allowed_rates = tuple(
+            allowed_learning_rates
+            or self.allowed_learning_rates
+            or getattr(tier, "allowed_learning_rates", ())
+            or LR_CANDIDATES
+        )
+        if float(self.learning_rate) not in allowed_rates:
+            raise ProtocolError(
+                f"learning rate {self.learning_rate!r} is outside the resolved candidate set "
+                f"{list(allowed_rates)}"
+            )
         if not isinstance(self.epochs, int) or self.epochs <= 0:
             raise ProtocolError(f"epochs must be a positive integer, got {self.epochs!r}")
         if not isinstance(self.hidden_size, int) or self.hidden_size <= 0:
@@ -521,7 +585,7 @@ class FitConfig:
         return self
 
     def to_payload(self) -> Dict[str, Any]:
-        return {
+        payload = {
             "model": self.model,
             "seed": int(self.seed),
             "learning_rate": float(self.learning_rate),
@@ -533,10 +597,15 @@ class FitConfig:
             "threads": int(self.threads),
             "diagnostic_epochs": list(self.diagnostic_epochs),
         }
+        # Historical CPU checkpoints and condition digests used no device key.
+        if self.device != "cpu":
+            payload["device"] = self.device
+        return payload
 
     @classmethod
     def from_payload(
-        cls, payload: Mapping[str, Any], *, tier: Optional[Any] = None
+        cls, payload: Mapping[str, Any], *, tier: Optional[Any] = None,
+        allowed_learning_rates: Optional[Sequence[float]] = None,
     ) -> "FitConfig":
         return cls(
             model=str(payload["model"]),
@@ -548,8 +617,10 @@ class FitConfig:
             node_chunk=int(payload["node_chunk"]),
             grad_clip=float(payload["grad_clip"]),
             threads=int(payload["threads"]),
+            device=str(payload.get("device", "cpu")),
             diagnostic_epochs=tuple(int(v) for v in payload["diagnostic_epochs"]),
-        ).validate(tier=tier)
+            allowed_learning_rates=tuple(allowed_learning_rates or ()),
+        ).validate(tier=tier, allowed_learning_rates=allowed_learning_rates)
 
     def deviations(self, tier: Optional[Any] = None) -> List[str]:
         """Return every way this request differs from the resolved controls."""
