@@ -1,7 +1,7 @@
 # 第二阶段计划：图是否带来额外预测价值
 
 所属阶段：P02。生效日期：2026-10-18（P01-T008 完成时建立）。
-更新时间：2026-12-03，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
+更新时间：2026-12-04，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
 当前安排：按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 推进 T006 多粒度 GRU 自身历史基线。r0 与 [region GPU 块](../../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)已通过研究侧验收，随后评估 r1 成本。
 科学协议：既有实验沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 及 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围) 条件。T006 历史首块沿用 [v1](protocol.md) `P2-effective-training-L6-H3-v1`；预算修订依次记录于 [v2](protocol-v2.md) `P2-effective-training-L6-H3-v2` 和已定稿的 [v3](protocol-v3.md) `P2-effective-training-L6-H3-v3`。各版本身份分别保留，v2 失败证据不由 v3 覆盖。评价边界与适用范围见 §4。
 
@@ -41,7 +41,7 @@ D037 将后续范围扩展为：先建立有效的时序学习，再检验发布
 | ID | 任务 | 状态 | 依赖 | 验收 | 证据 |
 | --- | --- | --- | --- | --- | --- |
 | P02-T005 | 新训练条件与成本方案 | done | T004 | 明确 GRU/LSTM 的训练有效性检查、尺度／优化／更新预算候选、统一选模与搜索边界、三数据组开发顺序、设备／时间／内存上限及异常停止条件；给出协议兼容性和所需实现范围，形成后续可执行的条件方案 | [方案报告](../../reports/p02-t005-20261107-01/report.md)、[新协议](protocol.md)、[D038](../../decisions.md#d038-t005-新训练条件与成本方案) |
-| P02-T006 | 多粒度 GRU 自身历史基线 | in_progress | T005 | 按接受的版本化协议逐块完成r0、region、r1 三组 count 数据的 GRU 的有限选择、学习有效性判定、同条件 a/b 重复和适用的四窗口测试／可重算证据，经研究侧验收；未通过块按协议停止并保留诊断，不以软件 PASS 代替任务完成 | [v1 首块执行](../../reports/p02-t006-execution-20261108-01/report.md)、[v1 软件收尾](../../reports/p02-t006-software-closeout-20261108-01/report.md)、[v2 readiness 诊断](../../reports/p02-t006-v2-diagnosis-20261128-01/report.md)、[D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)、[v3 软件验收与独立验证](../../reports/p02-t006-software-closeout-20261129-01/report.md)、[v3 r0/GRU 执行与测试报告](../../reports/p02-t006-v3-r0-gru-20261129-01/report.md)、[v4 region 首候选执行](../../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)、[v5 region GPU 执行与测试报告](../../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、[D046 参数化协议](../../decisions.md#d046-t006-参数化训练族与同配置延长) |
+| P02-T006 | 多粒度 GRU 自身历史基线 | in_progress | T005 | 按接受的版本化协议逐块完成r0、region、r1 三组 count 数据的 GRU 的有限选择、学习有效性判定、同条件 a/b 重复和适用的四窗口测试／可重算证据，经研究侧验收；未通过块按协议停止并保留诊断，不以软件 PASS 代替任务完成 | [v1 首块执行](../../reports/p02-t006-execution-20261108-01/report.md)、[v1 软件收尾](../../reports/p02-t006-software-closeout-20261108-01/report.md)、[v2 readiness 诊断](../../reports/p02-t006-v2-diagnosis-20261128-01/report.md)、[D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)、[v3 软件验收与独立验证](../../reports/p02-t006-software-closeout-20261129-01/report.md)、[v3 r0/GRU 执行与测试报告](../../reports/p02-t006-v3-r0-gru-20261129-01/report.md)、[v4 region 首候选执行](../../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)、[v5 region GPU 执行与测试报告](../../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、[诊断摘要软件就绪验收](../../reports/p02-t006-diagnostics-identity-closeout-20261204-01/report.md)、[D046 参数化协议](../../decisions.md#d046-t006-参数化训练族与同配置延长) |
 | P02-T007 | 发布图对照与固定融合强度 | todo | T006 | 在有效 GRU 条件下完成自身／真实／保度打乱对照及少量预定 alpha（含 0、1）；同条件独立训练、配对 seeds、验证选配置，按 §5 报告总体和固定分组收益，判断是否有进入自适应融合的依据 | 待执行 |
 | P02-T008 | EvolveGCN-H 粒度扩展与架构比较 | todo | T006 | 补充市场 r0 与职业大类 r1，核对既有地区证据的可比性；在可比条件下比较 LastValue、Ridge、GRU、EvolveGCN-H；LSTM 先在 r0 与 GRU 配对，按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 的验证条件决定是否扩展，公开各模型训练／搜索成本；任何架构图增益主张须有其内部去图／打乱等受控证据 | 待执行 |
 | P02-T009 | 跨粒度技能关系构造与审计 | todo | T005 | 明确职业／地区训练期分布到目标预测粒度的映射、候选分数与构图规则；审计时间边界、全零处理、覆盖、度／权重与计算成本，冻结少量待比较图；不以表中有行或跨场景行计数代替需求／共现证据 | 待执行 |
@@ -167,3 +167,5 @@ D037 后续比较继续遵守该边界：固定融合强度、架构比较和新
 - 2026-12-03（D047）：用户授权继续 T006 并允许使用 GPU。研究侧将 GPU 作为独立执行环境，要求新的 device/CUDA/PyTorch provenance、成本样本和 fresh preflight；已有 CPU region run 不续接到 GPU，待软件修复与 CUDA 环境就绪后重新运行 GPU 计划。
 
 - 2026-12-03：`parameterize-effective-temporal-gru` 已同步主规格并归档。研究侧核对[独立 PASS](../../../openspec/changes/archive/2026-12-03-parameterize-effective-temporal-gru/verification.md)、验证快照和 CUDA 实机证据，接受 D046/D047 软件就绪并回收委托。T006 的正式运行和研究验收见[当前状态](../../state.md)。
+
+- 2026-12-04：`repair-temporal-diagnostics-identity` 已通过独立验证、同步主规格并归档。研究侧按 D046/v5 核对摘要修复、报告入口合成回归及归档验证 basis，接受本项软件就绪并回收委托。T006 仍为 `in_progress`，r1/count/GRU 的计划登记与预检仍是下一步；未改 region GPU 历史结果或 T006 整体验收条件。[软件就绪验收](../../reports/p02-t006-diagnostics-identity-closeout-20261204-01/report.md)

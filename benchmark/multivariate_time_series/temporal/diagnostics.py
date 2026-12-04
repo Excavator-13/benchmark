@@ -1198,10 +1198,15 @@ def build_diagnostics(
             "claim of full convergence"
         ),
     }
+    update_diagnostics_identity(payload)
+    return payload
+
+
+def update_diagnostics_identity(payload: Dict[str, Any]) -> None:
+    """Refresh the content identity after all diagnostics fields are finalized."""
     payload["diagnostics_sha256"] = protocol.content_sha256(
         {key: value for key, value in payload.items() if key != "diagnostics_sha256"}
     )
-    return payload
 
 
 def validate_diagnose_request(request: Mapping[str, Any]) -> None:
@@ -1313,6 +1318,7 @@ def run_diagnose(request: Mapping[str, Any]) -> Dict[str, Any]:
                 ),
                 batch_id=str(request.get("batch_id", "p02-t006")),
             )
+        update_diagnostics_identity(result)
         status = "failed" if result["status"] == FAIL else result["status"]
         payload = checks.envelope("diagnose", argv=request.get("argv") or [],
                                   inputs=inputs, tolerances=tolerances, status=status,

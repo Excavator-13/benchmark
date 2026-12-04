@@ -357,6 +357,20 @@ Implementation and independent software verification SHALL use synthetic data an
 - **WHEN** a report is requested after passing full same-tier readiness and the synthetic test windows have unequal errors
 - **THEN** it saves all four windows and H3 targets, computes MAE and MSE over all `4*N*3` values and RMSE as the square root of aggregate MSE, and saved-only recomputation reproduces the report with source data unavailable
 
+### Requirement: Saved diagnostics identity covers the complete final payload
+
+The recurrent entry SHALL calculate `diagnostics_sha256` over the complete final diagnostics payload, including a configured stage decision, while excluding only the `diagnostics_sha256` field itself. The report entry SHALL accept a newly written diagnostics artifact when this identity matches and SHALL reject one whose diagnostics content has changed.
+
+#### Scenario: A configured diagnose report is consumed by the report entry
+
+- **WHEN** the diagnose stage writes a diagnostics payload containing its stage decision and the report entry loads that report
+- **THEN** the saved `diagnostics_sha256` matches every diagnostics field except itself and the report entry accepts the payload
+
+#### Scenario: Diagnostics content changes after its identity is calculated
+
+- **WHEN** any diagnostics field, including the configured stage decision, changes without updating `diagnostics_sha256`
+- **THEN** the report entry rejects the saved diagnostics with an invalid content identity error
+
 ### Requirement: Parameterized T006 GRU plans
 The staged entry SHALL support frozen v5 `count/GRU` plans for `r0`, `region`, and `r1`. Plans SHALL bind the allowlisted learning rates, target epoch, diagnostics, tail interval, protocol lineage and normalized identity. Rates SHALL come from `{1e-4, 3e-4, 1e-3, 3e-3, 1e-2}`, with target epochs 200–1200. Formal plans SHALL require the research binding, fresh preflight and existing cost/resource gates. V1-v4 identities and readers SHALL remain compatible.
 

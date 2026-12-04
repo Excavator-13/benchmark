@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -265,6 +266,66 @@ class DiagnosticsGateTests(unittest.TestCase):
         self.assertFalse(payload["test_scores_used"])
         self.assertFalse(payload["declares_research_acceptance"])
         self.assertTrue(payload["summary"]["complete_comparison"])
+
+    def test_staged_diagnose_identity_covers_saved_payload_and_loader_rejects_tampering(self):
+        block = self.root / "block"
+        block.mkdir()
+        fx.write_json(block / "selection.json", {})
+        destination = self.root / "diagnostics.json"
+        plan = mock.Mock(sha256="plan-hash")
+        tier = mock.Mock(id="tier-1")
+        result = {
+            "kind": "diagnostics",
+            "status": "pass",
+            "learning_ready": True,
+            "incomplete_reasons": [],
+            "plan": {"plan_sha256": plan.sha256, "tier_id": tier.id},
+        }
+        request = {
+            "block_dir": str(block),
+            "report_path": str(destination),
+            "purpose": "development",
+            "a_runs": {},
+            "b_runs": {},
+        }
+
+        with (
+            mock.patch(
+                "benchmark.multivariate_time_series.temporal.plan.resolve_request",
+                return_value=(plan, tier),
+            ),
+            mock.patch(
+                "benchmark.multivariate_time_series.temporal.selection.load_selection",
+                return_value={"selection_sha256": "selection-hash"},
+            ),
+            mock.patch.object(diagnostics, "build_diagnostics", return_value=result),
+            mock.patch(
+                "benchmark.multivariate_time_series.temporal.stages.evaluate_stage",
+                return_value={"status": "pass", "tier_id": tier.id},
+            ),
+        ):
+            diagnostics.run_diagnose(request)
+
+        envelope = fx.read_json(destination)
+        saved = envelope["result"]
+        expected_identity = protocol.content_sha256(
+            {key: value for key, value in saved.items() if key != "diagnostics_sha256"}
+        )
+        self.assertIn("stage", saved)
+        self.assertEqual(saved["diagnostics_sha256"], expected_identity)
+        self.assertEqual(
+            runner.load_block_diagnostics(
+                destination, resolved_plan=plan, tier_id=tier.id
+            ),
+            saved,
+        )
+
+        saved["stage"]["status"] = "tampered"
+        fx.write_json(destination, envelope)
+        with self.assertRaisesRegex(runner.RunnerError, "diagnostics content identity is invalid"):
+            runner.load_block_diagnostics(
+                destination, resolved_plan=plan, tier_id=tier.id
+            )
 
     def test_learning_gate_threshold_edges(self):
         for train, expected in ((9.0, "pass"), (9.001, "fail")):
