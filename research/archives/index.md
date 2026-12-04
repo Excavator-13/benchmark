@@ -361,3 +361,9 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：[GPU 执行与研究验收报告](../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、原 T006 累计账本、两档 selection/阶段证据、600 轮 readiness 与测试复算，以及相关运行目录的可读 `summary.md`、`provenance.json`、`command.json`、`report.json`。报告记录 D046/D047 版本化参数计划、CUDA 环境、筛选、恢复、门槛、四窗口结果和未修复的诊断摘要顺序缺陷。
 
 存储：精选研究记录、可读运行元数据及 batch ledger 随本次 Git 文档/证据提交入库，身份可从 Git 历史追溯。运行完整 epoch history、预测与标签数组、checkpoint、模型权重及 CUDA 依赖留在本机，未封存、未推送，异地备份未核验。不要将这些本机展开工件视为随 Git 交付。
+
+## P02-T006 r1/count/GRU GPU 600 轮块（2026-12-04）
+
+对象：[r1 执行与验收报告](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/report.md)、冻结选择、七条完整拟合轨迹及恢复记录、a/b 诊断、[四窗口测试报告](../runs/p02-t006-r1-gru-v5-cuda-600-test-report-20261204-01/report.json)和[保存产物复算](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/recompute-r1-test-20261204-01.json)。原 T006 累计账本保留于[原批次目录](../reports/p02-t006-execution-20261108-01/ledger.json)。
+
+存储：r1 计划、研究记录、预检、选模、诊断、测试报告、复算、精选可读运行证据及累计账本纳入本次 Git 证据提交，身份从 Git 历史追溯。同批补入 [region v4 CPU 历史执行记录](../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)及其可读运行证据。完整 epoch 历史、预测与标签数组、checkpoint 及模型权重留在本地工作区，未封存，异地备份未核验。

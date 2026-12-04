@@ -1,0 +1,40 @@
+{
+  "data_identity": {
+    "dataset": "r1",
+    "mode": "count",
+    "key_columns": [
+      "r1_id",
+      "skill_id"
+    ],
+    "nodes": 32690,
+    "months": 36,
+    "node_keys_sha256": "0fccfb892e0dab994cab689123a56503cff25174cce93f86e7e67136bfd62b88",
+    "source_path": "dataset\\demand\\r1.parquet",
+    "source_sha256": "cde2c6a8ba7f9487a4e3208f434ccfd318856049ccfd52cbc28f7656ac58e1da",
+    "source_kind": "parquet"
+  },
+  "source_commit": "f2bcb3b7249976df7ae25fb12bad639224940b7c",
+  "validation_starts": [
+    21
+  ],
+  "validation_target_months": [
+    "2023-04",
+    "2023-05",
+    "2023-06"
+  ],
+  "unit": "original count",
+  "test_labels_used": false,
+  "scores": {
+    "Zero": {
+      "MSE": 271376.20827980014,
+      "MAE": 74.48065667380443,
+      "elements": 98070
+    },
+    "LastValue": {
+      "MSE": 14535.510023452636,
+      "MAE": 18.416702355460384,
+      "elements": 98070
+    }
+  },
+  "p01_last_value_exact_match": true
+}

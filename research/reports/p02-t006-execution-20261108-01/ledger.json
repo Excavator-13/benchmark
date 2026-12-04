@@ -1731,9 +1731,319 @@
       "run_id": "run_recompute",
       "seconds": 0.3880665000033332,
       "status": "pass"
+    },
+    {
+      "execution_id": "run_preflight@9b4fa9ef58d343c6a00b9b56b3c54e5e",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T12:20:34+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.334182100000362,
+      "status": "fail"
+    },
+    {
+      "execution_id": "validation-baselines@p02-t006-r1-gru-v5-cuda-preflight-20261204-01",
+      "kind": "measured",
+      "note": "r1 validation LastValue and Zero evidence",
+      "recorded": "2026-12-04T12:21:56+08:00",
+      "run_id": "helper:r1 validation LastValue and Zero evidence",
+      "seconds": 1.606470299999728,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@3a7b6220a1534729add1793462548426",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T18:22:16+08:00",
+      "run_id": "run_preflight",
+      "seconds": 3.5834695999983524,
+      "status": "pass"
+    },
+    {
+      "execution_id": "ridge-validation@p02-t006-r1-gru-v5-cuda-preflight-20261204-01",
+      "kind": "measured",
+      "note": "r1 shared Ridge validation reference",
+      "recorded": "2026-12-04T18:40:02+08:00",
+      "run_id": "helper:r1 shared Ridge validation reference",
+      "seconds": 1.7360520000001998,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01@d8c369b47ec24e9595990b43130861e8",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "f135eb3f445a809ab92e95f371e42ff32934cb8ca343567c3187640807eaf8da",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01",
+        "slot": "screening:0.001",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:02:23+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01",
+      "seconds": 1242.6275653000012,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@bca198b5e268487e8ae6f61f23689d3f",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:05:48+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.9030173999999533,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01@8961807c75f64f66a18cd6dc88a85c84",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "b65bc4e90b3360848c1bd7a101e29feebe103eff7c56c544fdb4076305be0ef9",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01",
+        "slot": "screening:0.003",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:25:46+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01",
+      "seconds": 1148.884440599999,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select@02111d3fb24549bc83836626347ddbfb",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T19:26:36+08:00",
+      "run_id": "run_select",
+      "seconds": 6.126604099998076,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "run_preflight@3d79620803e14f8fb8e488d5226b6ac9",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:31:30+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.6753754000019399,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-20261204-01@ddb70de9ae324e39bec69094863dabc7",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-v4n8i67p.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T19:39:18+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-20261204-01",
+      "seconds": 447.50430380000034,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@355c141251a042c596aa3711dc8ed7dd",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:40:09+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4305798999994295,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01@a1acae160c8d4f3496b68fab6d8c658e",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "7bc3bf42562a71702dc2b007c95ea52be7026a219f8c1589e9455936d0665df9",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01",
+        "slot": "a:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:46:34+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01",
+      "seconds": 365.5481734999994,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@776365d59950454bb9b8d5b1ac4fe2f8",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:47:50+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4164180000007036,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-20261204-01@cab492c081884fc19c00fbf15fc6ef78",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-4qyq046n.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T19:56:46+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-20261204-01",
+      "seconds": 513.4503291000001,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@c49f7a284b174f29b2bb4cb868582521",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:57:30+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.9816953000008652,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01@b7e611ccd74e49de8da7311c0c8d8627",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "d1b771502c23f409db20de3802f1dfaee0661023a311338fd938d43d14f698d4",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01",
+        "slot": "a:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:05:40+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01",
+      "seconds": 465.25261840000167,
+      "status": "completed"
+    },
+    {
+      "execution_id": "publish_stage@2d69b843188a4703a16d481db2d93aaf",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T20:05:57+08:00",
+      "run_id": "publish_stage",
+      "seconds": 2.2608225000003586,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@179e9b1bf09d486c8f3972af49a4e4ec",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:09:29+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4142155000008643,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01@5a0a4ce22c73420186625c17eab4bdf8",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "36f906b0b4380bc13c0c086e300979b0eae06d74f08ca1f6a2caa2d660ef5f37",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01",
+        "slot": "b:0",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:21:10+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01",
+      "seconds": 699.7619416999987,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@5fc0216913e64dba9b5804a700cb7ab4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:21:23+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.3941721999981382,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-20261204-01@6843aef317f84a4d979c0e9fed475ee9",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-po60x47y.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T20:31:52+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-20261204-01",
+      "seconds": 628.4731524999988,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@0255391bace34a41aaae1ab63fa245c5",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:34:12+08:00",
+      "run_id": "run_preflight",
+      "seconds": 2.0196172000032675,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01@a21486eb2df14b2e82c2486046ab8bb5",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "217c1db5593982de7f2341951af92b3f2cf9a94c33ec794ad4bd223de702c876",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01",
+        "slot": "b:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:39:59+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01",
+      "seconds": 345.8542529000006,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@aff404dabd494d94867ee81a15651204",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:40:15+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.8318550999974832,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01@cec82c17a03142cdb61db7e6091f1360",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "2f540a450911c14ffcc8583a0715bb52712db19e076f342d100f2d7d92bf35de",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01",
+        "slot": "b:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:59:49+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01",
+      "seconds": 1173.0128722000009,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose@7f9d0daba041468b8d207fe3d1c3d869",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:00:18+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.46739350000279956,
+      "status": "pass"
+    },
+    {
+      "execution_id": "publish_stage@d5ecf42ae4d948cd98ba701faa5cb6d2",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:00:20+08:00",
+      "run_id": "publish_stage",
+      "seconds": 2.1551309999995283,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report@ae8e96d75e4d400db39801e0da1eafeb",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:04:49+08:00",
+      "run_id": "run_report",
+      "seconds": 21.808042399999977,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_recompute@0ee59eec669e4cda82b3725faf67c724",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:05:36+08:00",
+      "run_id": "run_recompute",
+      "seconds": 0.46157680000032997,
+      "status": "pass"
     }
   ],
   "ledger_id": "f93290f346bc47e9914be45203c5edc3",
-  "updated": "2026-12-03T22:59:34+08:00",
+  "updated": "2026-12-04T21:05:36+08:00",
   "version": 1
 }
