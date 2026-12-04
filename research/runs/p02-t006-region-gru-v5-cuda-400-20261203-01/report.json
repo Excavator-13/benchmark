@@ -1,0 +1,387 @@
+{
+  "accounting": {
+    "limit_seconds": 43200,
+    "mode": "live-batch"
+  },
+  "artifact_format_version": 2,
+  "b_used_for_selection": false,
+  "block_id": "p02-t006-region-gru-v5-cuda-400-20261203-01",
+  "candidates": [
+    {
+      "allowed_learning_rates": [
+        0.001,
+        0.003
+      ],
+      "cohort_identity": {
+        "continuation_plan_sha256": null,
+        "environment": {
+          "cuda": {
+            "capability": [
+              12,
+              0
+            ],
+            "cublas_workspace_config": ":4096:8",
+            "cudnn_allow_tf32": false,
+            "cudnn_version": 90701,
+            "matmul_allow_tf32": false,
+            "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "runtime_version": "12.8",
+            "torch_version": "2.7.1+cu128",
+            "total_memory_bytes": 8518369280,
+            "uuid": "b03f2fdb-094b-0125-25da-b92444db63fd"
+          },
+          "determinism": {
+            "default_dtype": "torch.float32",
+            "deterministic_algorithms": true,
+            "num_threads": 1
+          },
+          "device": "cuda",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "2.4.2",
+            "pandas": "3.1.1",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "torch": "2.7.1+cu128"
+          },
+          "platform": "Windows-11-10.0.26200-SP0",
+          "python_version_info": [
+            3,
+            13,
+            0
+          ],
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          },
+          "threads": 1
+        },
+        "ledger": {
+          "batch_id": "p02-t006-effective-20261108-01",
+          "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+          "path": "E:\\大创\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json"
+        },
+        "parent": null
+      },
+      "condition_id": "e8b84de39a2bd6f03b09e11cf35b78259d0b6f448df6131a047d551c6488a88d",
+      "config": {
+        "device": "cuda",
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "model": "GRU",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "continuation": false,
+      "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+      "dataset": "region",
+      "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "learning_rate": 0.001,
+      "message": null,
+      "mode": "count",
+      "model": "GRU",
+      "parent_target_epoch": null,
+      "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "93562314a26fd8e49f9e3cfcfd905be50d41fb5555606779c2a14638a4d83da0",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+      "run_sha256": "bb63686a4aaa8d82624523d296740947b0d634d0",
+      "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+      "seed": 0,
+      "selected_epoch": 346,
+      "status": "complete",
+      "tier": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "id": "400",
+        "tail_end_epoch": 400,
+        "tail_start_epoch": 320
+      },
+      "tier_id": "400",
+      "validation_MAE": 33.757661399503625,
+      "validation_MSE": 15035.93989472784
+    },
+    {
+      "allowed_learning_rates": [
+        0.001,
+        0.003
+      ],
+      "cohort_identity": {
+        "continuation_plan_sha256": null,
+        "environment": {
+          "cuda": {
+            "capability": [
+              12,
+              0
+            ],
+            "cublas_workspace_config": ":4096:8",
+            "cudnn_allow_tf32": false,
+            "cudnn_version": 90701,
+            "matmul_allow_tf32": false,
+            "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "runtime_version": "12.8",
+            "torch_version": "2.7.1+cu128",
+            "total_memory_bytes": 8518369280,
+            "uuid": "b03f2fdb-094b-0125-25da-b92444db63fd"
+          },
+          "determinism": {
+            "default_dtype": "torch.float32",
+            "deterministic_algorithms": true,
+            "num_threads": 1
+          },
+          "device": "cuda",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "2.4.2",
+            "pandas": "3.1.1",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "torch": "2.7.1+cu128"
+          },
+          "platform": "Windows-11-10.0.26200-SP0",
+          "python_version_info": [
+            3,
+            13,
+            0
+          ],
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          },
+          "threads": 1
+        },
+        "ledger": {
+          "batch_id": "p02-t006-effective-20261108-01",
+          "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+          "path": "E:\\大创\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json"
+        },
+        "parent": null
+      },
+      "condition_id": "99d079c0ed5e3e0175a05598cc34f06888c03eadf79be06e7ca6307100f97e3c",
+      "config": {
+        "device": "cuda",
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.003,
+        "model": "GRU",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "continuation": false,
+      "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+      "dataset": "region",
+      "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "learning_rate": 0.003,
+      "message": null,
+      "mode": "count",
+      "model": "GRU",
+      "parent_target_epoch": null,
+      "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "93562314a26fd8e49f9e3cfcfd905be50d41fb5555606779c2a14638a4d83da0",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+      "run_sha256": "b627941488e7e8e56652730a40751b2e1a5da183",
+      "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+      "seed": 0,
+      "selected_epoch": 148,
+      "status": "complete",
+      "tier": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "id": "400",
+        "tail_end_epoch": 400,
+        "tail_start_epoch": 320
+      },
+      "tier_id": "400",
+      "validation_MAE": 47.78496142668175,
+      "validation_MSE": 15613.46776958952
+    }
+  ],
+  "eliminated": [
+    {
+      "learning_rate": 0.003,
+      "reason": "higher validation MSE 15613.5 than 15035.9",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01"
+    }
+  ],
+  "kind": "selection-report",
+  "plan": {
+    "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+    "protocol": {
+      "identity": {
+        "documents": [
+          {
+            "path": "research/phases/P02/protocol-v5-parametric-gru.md",
+            "sha256": "17079f0a10ddc6b57408efbd4470d428cded8803193beaaaa803f880b463b635"
+          },
+          {
+            "path": "research/phases/P02/protocol-v3.md",
+            "sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5"
+          },
+          {
+            "path": "research/phases/P02/protocol-v2.md",
+            "sha256": "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
+          },
+          {
+            "path": "research/phases/P02/protocol.md",
+            "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+          }
+        ],
+        "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru"
+      },
+      "sha256": "93562314a26fd8e49f9e3cfcfd905be50d41fb5555606779c2a14638a4d83da0"
+    },
+    "schema_version": 1,
+    "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+    "snapshot": {
+      "dataset": "region",
+      "learning_rates": [
+        0.001,
+        0.003
+      ],
+      "mode": "count",
+      "model": "GRU",
+      "protocol_documents": [
+        "research/phases/P02/protocol-v5-parametric-gru.md",
+        "research/phases/P02/protocol-v3.md",
+        "research/phases/P02/protocol-v2.md",
+        "research/phases/P02/protocol.md"
+      ],
+      "schema_version": 1,
+      "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+      "tiers": [
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400,
+            480,
+            600
+          ],
+          "epochs": 600,
+          "id": "600",
+          "tail_end_epoch": 600,
+          "tail_start_epoch": 480
+        }
+      ]
+    },
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        320,
+        400
+      ],
+      "epochs": 400,
+      "id": "400",
+      "tail_end_epoch": 400,
+      "tail_start_epoch": 320
+    },
+    "tier_id": "400",
+    "updates": 7600
+  },
+  "purpose": "formal",
+  "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+  "selection_sha256": "3350f40f928028f88cde1c76da9558d2847fe7549e0b0583f87fa8603d8aadac",
+  "status": "frozen",
+  "test_scores_used": false,
+  "tie": false,
+  "winner": {
+    "learning_rate": 0.001,
+    "reason": "lowest best-validation original-unit MSE",
+    "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+    "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+    "selected_epoch": 346,
+    "selection_metric": "best validation original-unit MSE",
+    "validation_MAE": 33.757661399503625,
+    "validation_MSE": 15035.93989472784
+  },
+  "winner_as_a": {
+    "condition_id": "e8b84de39a2bd6f03b09e11cf35b78259d0b6f448df6131a047d551c6488a88d",
+    "note": "the winning seed-0 screening trajectory is reused as repetition a by link; it is not refitted",
+    "repeat_role": "a",
+    "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+    "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02"
+  }
+}

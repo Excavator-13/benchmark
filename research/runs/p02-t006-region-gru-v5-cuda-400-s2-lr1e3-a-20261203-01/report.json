@@ -1,0 +1,168 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "device": "cuda",
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400
+    ],
+    "epochs": 400,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 2,
+    "threads": 1
+  },
+  "cost": {
+    "batch_active_seconds": 6746.801378990967,
+    "batch_debited_seconds": 900.0,
+    "batch_effective_used_seconds": 6746.801378990967,
+    "batch_limit_seconds": 43200,
+    "batch_measured_replayed_seconds": 5846.801378990967,
+    "checks": {
+      "batch": {
+        "debited_seconds": 900.0,
+        "deducted_seconds": 49.88957709999886,
+        "effective_used_seconds": 6746.801378990967,
+        "estimated_seconds": 1416.1563813817531,
+        "limit": 43200,
+        "measured_replayed_seconds": 5846.801378990967,
+        "projected_fits": 4,
+        "projected_seconds": 12361.53732741798,
+        "projection_fit_seconds": 1416.1563813817531,
+        "remaining_fits": 1,
+        "status": "pass",
+        "tier_fit_limit": 7,
+        "tier_fits_completed": 3
+      },
+      "sample_complete": {
+        "required": 10,
+        "status": "pass",
+        "value": 10
+      },
+      "sample_duration": {
+        "limit": 900,
+        "status": "pass",
+        "value": 49.88957709999886
+      },
+      "single_fit": {
+        "estimated_seconds": 1416.1563813817531,
+        "limit": 3600,
+        "spent_seconds": 49.88957709999886,
+        "status": "pass",
+        "value": 1466.045958481752
+      },
+      "steady_state": {
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "median_epoch_seconds": 1.3380122000016854,
+        "status": "pass"
+      }
+    },
+    "deducted_seconds": 49.88957709999886,
+    "epochs": 400,
+    "estimate_definition": "1.3 * (setup + 2*epochs*t), t = median complete-epoch wall time over epochs 6..10",
+    "estimate_seconds": 1416.1563813817531,
+    "estimated": {
+      "fit_seconds": 1416.1563813817531
+    },
+    "fit_limit_seconds": 3600,
+    "measured": {
+      "epoch_median_seconds": 1.3380122000016854,
+      "sample_seconds": 49.88957709999886
+    },
+    "projected_fits": 4,
+    "reasons": [],
+    "remaining_fits": 1,
+    "sample_epochs": 10,
+    "sample_measured_seconds": 49.88957709999886,
+    "setup_seconds": 18.9413026000002,
+    "spent_seconds": 49.88957709999886,
+    "status": "ok",
+    "steady_state_median_seconds": 1.3380122000016854,
+    "tier_fit_limit": 7,
+    "tier_fits_completed": 3,
+    "unknown": []
+  },
+  "history_epochs": 400,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "plan": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400
+    ],
+    "epochs": 400,
+    "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+    "tail_end_epoch": 400,
+    "tail_start_epoch": 320,
+    "tier_id": "400",
+    "updates": 7600
+  },
+  "preprocessing_scale": 665.4296994753548,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "58a1bd8416a95737be4767b522d141f5332947fa0623d7653263457934db6970",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 29.370495267087644,
+      "MSE": 12816.565999828832
+    },
+    "saved": {
+      "MAE": 29.370495267087644,
+      "MSE": 12816.565999828832
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+  "selected_epoch": 400,
+  "selected_updates": 7600,
+  "status": "completed",
+  "total_updates": 7600,
+  "validation": {
+    "best": {
+      "MAE": 29.370495267087644,
+      "MSE": 12816.565999828832,
+      "epoch": 400
+    },
+    "initial": {
+      "MAE": 177.05259433432045,
+      "MSE": 587841.7296621564
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,11 @@
+{
+  "artifact_format_version": 2,
+  "elapsed_seconds": 19.698229600002378,
+  "error": {
+    "message": "[WinError 5] 拒绝访问。: 'E:\\\\大创\\\\benchmark\\\\scratch\\\\t006-gpu-temp\\\\nograph-patch-check-6bcklfio'",
+    "type": "PermissionError"
+  },
+  "kind": "fit-summary",
+  "scientific_version": "P2-effective-training-L6-H3-v3",
+  "status": "failed"
+}

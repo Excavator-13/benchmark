@@ -355,3 +355,9 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：[D046/D047 的 v5 协议](../phases/P02/protocol-v5-parametric-gru.md)、[同步的主规格](../../openspec/specs/recurrent-forecasting-entry/spec.md)和[归档验证](../../openspec/changes/archive/2026-12-03-parameterize-effective-temporal-gru/verification.md)。独立验证及研究侧接受依据见归档和[委托回收](../../DELEGATION.md)。
 
 存储：软件、协议和归档随本次交付提交保存，提交身份从 Git 历史追溯。CUDA 安装包和本机 Python 依赖位于忽略的 `scratch/`，安装包来自 PyTorch 官方索引。正式拟合证据单独登记。
+
+## P02-T006 region/count/GRU GPU 600 轮块（2026-12-03）
+
+对象：[GPU 执行与研究验收报告](../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、原 T006 累计账本、两档 selection/阶段证据、600 轮 readiness 与测试复算，以及相关运行目录的可读 `summary.md`、`provenance.json`、`command.json`、`report.json`。报告记录 D046/D047 版本化参数计划、CUDA 环境、筛选、恢复、门槛、四窗口结果和未修复的诊断摘要顺序缺陷。
+
+存储：精选研究记录、可读运行元数据及 batch ledger 随本次 Git 文档/证据提交入库，身份可从 Git 历史追溯。运行完整 epoch history、预测与标签数组、checkpoint、模型权重及 CUDA 依赖留在本机，未封存、未推送，异地备份未核验。不要将这些本机展开工件视为随 Git 交付。
