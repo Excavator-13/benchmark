@@ -1,0 +1,173 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "device": "cuda",
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400,
+      480,
+      600
+    ],
+    "epochs": 600,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 0,
+    "threads": 1
+  },
+  "cost": {
+    "batch_active_seconds": 10345.464178490955,
+    "batch_debited_seconds": 900.0,
+    "batch_effective_used_seconds": 10345.464178490955,
+    "batch_limit_seconds": 43200,
+    "batch_measured_replayed_seconds": 9445.464178490955,
+    "checks": {
+      "batch": {
+        "debited_seconds": 900.0,
+        "deducted_seconds": 38.82771909999428,
+        "effective_used_seconds": 10345.464178490955,
+        "estimated_seconds": 2132.7238130952696,
+        "limit": 43200,
+        "measured_replayed_seconds": 9445.464178490955,
+        "projected_fits": 3,
+        "projected_seconds": 16704.80789867677,
+        "projection_fit_seconds": 2132.7238130952696,
+        "remaining_fits": 1,
+        "status": "pass",
+        "tier_fit_limit": 7,
+        "tier_fits_completed": 4
+      },
+      "sample_complete": {
+        "required": 10,
+        "status": "pass",
+        "value": 10
+      },
+      "sample_duration": {
+        "limit": 900,
+        "status": "pass",
+        "value": 38.82771909999428
+      },
+      "single_fit": {
+        "estimated_seconds": 2132.7238130952696,
+        "limit": 3600,
+        "spent_seconds": 38.82771909999428,
+        "status": "pass",
+        "value": 2171.551532195264
+      },
+      "steady_state": {
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "median_epoch_seconds": 1.3472611000033794,
+        "status": "pass"
+      }
+    },
+    "deducted_seconds": 38.82771909999428,
+    "epochs": 600,
+    "estimate_definition": "1.3 * (setup + 2*epochs*t), t = median complete-epoch wall time over epochs 6..10",
+    "estimate_seconds": 2132.7238130952696,
+    "estimated": {
+      "fit_seconds": 2132.7238130952696
+    },
+    "fit_limit_seconds": 3600,
+    "inherited_from_run": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-20261203-01",
+    "measured": {
+      "epoch_median_seconds": 1.3472611000033794,
+      "sample_seconds": 38.82771909999428
+    },
+    "projected_fits": 3,
+    "reasons": [],
+    "remaining_fits": 1,
+    "sample_epochs": 10,
+    "sample_measured_seconds": 38.82771909999428,
+    "setup_seconds": 23.843459299998358,
+    "spent_seconds": 38.82771909999428,
+    "status": "ok",
+    "steady_state_median_seconds": 1.3472611000033794,
+    "tier_fit_limit": 7,
+    "tier_fits_completed": 4,
+    "unknown": []
+  },
+  "history_epochs": 600,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "plan": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400,
+      480,
+      600
+    ],
+    "epochs": 600,
+    "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+    "tail_end_epoch": 600,
+    "tail_start_epoch": 480,
+    "tier_id": "600",
+    "updates": 11400
+  },
+  "preprocessing_scale": 665.4296994753548,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "7c64546c3ab7b1153dfb3d2556ee77b5b677c21549372b863b7d4322b3be0d14",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 33.757661399503625,
+      "MSE": 15035.93989472784
+    },
+    "saved": {
+      "MAE": 33.757661399503625,
+      "MSE": 15035.93989472784
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+  "selected_epoch": 346,
+  "selected_updates": 6574,
+  "status": "completed",
+  "total_updates": 11400,
+  "validation": {
+    "best": {
+      "MAE": 33.757661399503625,
+      "MSE": 15035.93989472784,
+      "epoch": 346
+    },
+    "initial": {
+      "MAE": 193.53279006468097,
+      "MSE": 586877.6169491495
+    }
+  },
+  "warnings": []
+}

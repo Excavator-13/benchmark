@@ -17,7 +17,7 @@ import numpy as np
 
 from benchmark.nograph_baseline import metrics as p01_metrics
 
-from . import protocol, resources
+from . import checks, protocol, resources
 
 PASS = "pass"
 FAIL = "fail"
@@ -124,6 +124,14 @@ def load_run_evidence(
         scientific_version = binding["plan"].scientific_version
     status_doc = _read_json(directory / "status.json") or {}
     data = provenance.get("data") or {}
+    parent = config_doc.get("parent") or {}
+    environment = provenance.get("environment") or {}
+    cohort_fields = {}
+    if scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        try:
+            cohort_fields["cohort_identity"] = checks.v5_cohort_identity(config_doc, provenance)
+        except protocol.ProtocolError as exc:
+            raise DiagnosticsError(f"{directory}: {exc}") from exc
     return {
         "evidence_sha256": evidence_sha256(directory),
         "run_id": config_doc.get("run_id", directory.name),
@@ -134,6 +142,9 @@ def load_run_evidence(
         "config_payload": config.to_payload(),
         "protocol_controls": config_doc.get("protocol_controls") or {},
         "roles": config_doc.get("roles") or {},
+        "continuation": bool(parent.get("continuation")),
+        "parent_target_epoch": parent.get("continuation_start_epoch", parent.get("completed_epoch"))
+        if parent.get("continuation") else None,
         "dataset": (config_doc.get("dataset") or {}).get("name"),
         "mode": (config_doc.get("dataset") or {}).get("mode"),
         "condition_id": (config_doc.get("condition") or {}).get("condition_id"),
@@ -145,9 +156,8 @@ def load_run_evidence(
         "tier_id": binding["tier_id"] if binding else None,
         "tier": binding["tier"].to_payload() if binding else None,
         "protocol_identity": binding["protocol_identity"] if binding else None,
-        "environment": {field: (provenance.get("environment") or {}).get(field)
-                        for field in ("python_version_info", "platform", "machine", "device", "threads",
-                                      "packages", "thread_environment", "determinism")},
+        "environment": {field: environment.get(field) for field in checks.ENVIRONMENT_FIELDS
+                        if field != "cuda" or config.device == "cuda"},
         "source": {name: entry.get("sha256") for name, entry in
                    ((provenance.get("source") or {}).get("files") or {}).items()},
         "split": config_doc.get("split"),
@@ -161,6 +171,7 @@ def load_run_evidence(
         "baselines": _read_json(directory / "baselines.json"),
         "fit_diagnostics": _read_json(directory / "fit-diagnostics.json"),
         "masks_present": (directory / "masks.npz").exists(),
+        **cohort_fields,
     }
 
 
@@ -927,8 +938,6 @@ def gate_evidence_identity(
     selection, a_runs, b_runs, *, tier: Optional[Any] = None
 ):
     """Bind all trajectories to the frozen winner and effective execution identity."""
-    from . import plan as temporal_plan
-
     resources.check_stage_budget()
     problems, missing = [], []
     winner = selection.get("winner") or {}
@@ -954,6 +963,14 @@ def gate_evidence_identity(
         problems.append("selection content identity is invalid")
     reference = a_runs.get(0)
     link = selection.get("winner_as_a") or {}
+    v5 = selection.get("scientific_version") == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    frozen_cohort = {}
+    if v5:
+        winner_candidate = next((candidate for candidate in selection.get("candidates") or ()
+                                 if candidate.get("run_id") == winner.get("run_id")), {})
+        frozen_cohort = winner_candidate.get("cohort_identity") or {}
+        if not selection.get("ledger") or selection["ledger"] != frozen_cohort.get("ledger"):
+            problems.append("frozen selection ledger identity is missing or inconsistent")
     if not reference:
         missing.append("seed-0 winner-as-a evidence is missing")
     else:
@@ -965,6 +982,8 @@ def gate_evidence_identity(
                 problems.append("winner-as-a run identity differs")
         if link.get("condition_id") != reference.get("condition_id"):
             problems.append("winner-as-a condition differs")
+        if v5 and reference.get("cohort_identity") != frozen_cohort:
+            problems.append("winner-as-a ledger, environment or parent lineage differs from frozen selection")
     for seed in protocol.SEEDS:
         resources.check_stage_budget()
         for role, runs in (("a", a_runs), ("b", b_runs)):
@@ -1024,6 +1043,17 @@ def gate_evidence_identity(
                         problems.append(
                             f"{label}: {field} differs across required trajectories"
                         )
+            if reference and (run.get("continuation") != reference.get("continuation")
+                              or run.get("parent_target_epoch") != reference.get("parent_target_epoch")):
+                problems.append(f"{label}: continuation policy differs across readiness evidence")
+            if v5:
+                cohort = run.get("cohort_identity") or {}
+                if not cohort.get("ledger") or cohort["ledger"] != selection.get("ledger"):
+                    problems.append(f"{label}: ledger identity differs from frozen selection")
+                if cohort.get("environment") != frozen_cohort.get("environment"):
+                    problems.append(f"{label}: runtime environment differs from frozen selection")
+                if cohort.get("continuation_plan_sha256") != frozen_cohort.get("continuation_plan_sha256"):
+                    problems.append(f"{label}: parent plan identity differs from frozen selection")
             if reference:
                 left, right = cfg.to_payload(), reference["config"].to_payload()
                 left.pop("seed"); right.pop("seed")
@@ -1168,10 +1198,47 @@ def build_diagnostics(
             "claim of full convergence"
         ),
     }
+    update_diagnostics_identity(payload)
+    return payload
+
+
+def update_diagnostics_identity(payload: Dict[str, Any]) -> None:
+    """Refresh the content identity after all diagnostics fields are finalized."""
     payload["diagnostics_sha256"] = protocol.content_sha256(
         {key: value for key, value in payload.items() if key != "diagnostics_sha256"}
     )
-    return payload
+
+
+def validate_diagnose_request(request: Mapping[str, Any]) -> None:
+    """Validate formal scope before opening the accounting and evidence files."""
+    from . import plan as temporal_plan
+
+    resolved = temporal_plan.resolve_request(request)
+    if request.get("purpose") != "formal":
+        return
+    plan = resolved[0] if resolved is not None else None
+    if plan is None:
+        protocol.require_finalized_v3_protocol()
+    elif plan.scientific_version in {
+        protocol.REGION_SCIENTIFIC_VERSION,
+        protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+    }:
+        temporal_plan.require_formal_region_plan(plan)
+    else:
+        raise protocol.ProtocolError(
+            "formal diagnostics require the v3 r0 profile, frozen D045 region configuration, "
+            "or bound v5 parametric GRU plan"
+        )
+    dataset = request.get("dataset")
+    model = request.get("model")
+    if plan is not None and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        if (dataset is not None and dataset != plan.dataset) or (model is not None and model != plan.model):
+            raise protocol.ProtocolError("formal diagnostics data/model differs from v5 plan")
+    elif dataset is not None and model is not None:
+        protocol.require_formal_scope(
+            str(dataset), str(model),
+            region=plan is not None and plan.scientific_version == protocol.REGION_SCIENTIFIC_VERSION,
+        )
 
 
 @resources.account_stage
@@ -1251,6 +1318,7 @@ def run_diagnose(request: Mapping[str, Any]) -> Dict[str, Any]:
                 ),
                 batch_id=str(request.get("batch_id", "p02-t006")),
             )
+        update_diagnostics_identity(result)
         status = "failed" if result["status"] == FAIL else result["status"]
         payload = checks.envelope("diagnose", argv=request.get("argv") or [],
                                   inputs=inputs, tolerances=tolerances, status=status,

@@ -39,6 +39,7 @@ PLAN_FIELDS: Tuple[str, ...] = (
     "protocol_documents",
     "tiers",
 )
+PARAMETRIC_FIELDS: Tuple[str, ...] = ("learning_rates",)
 TIER_FIELDS: Tuple[str, ...] = (
     "id",
     "epochs",
@@ -89,6 +90,7 @@ class Tier:
     diagnostic_epochs: Tuple[int, ...]
     tail_start_epoch: int
     tail_end_epoch: int
+    allowed_learning_rates: Tuple[float, ...] = ()
 
     def validate(self) -> "Tier":
         tier_id = _require_string(self.id, "tier id")
@@ -198,6 +200,7 @@ class ExperimentPlan:
     model: str
     protocol_documents: Tuple[str, ...]
     tiers: Tuple[Tier, ...]
+    learning_rates: Tuple[float, ...] = ()
 
     def validate(self) -> "ExperimentPlan":
         _require_int(self.schema_version, "schema_version", minimum=1)
@@ -212,6 +215,27 @@ class ExperimentPlan:
         protocol.validate_dataset(self.dataset)
         protocol.validate_mode(self.mode)
         protocol.validate_model(self.model)
+        if version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+            if (self.dataset not in {"r0", "region", "r1"}
+                    or self.mode != "count" or self.model != "GRU"):
+                raise PlanError("v5 plans support only r0/region/r1 count GRU")
+            allowed_rates = (1e-4, 3e-4, 1e-3, 3e-3, 1e-2)
+            rates = tuple(float(value) for value in self.learning_rates)
+            if not rates or len(rates) != len(set(rates)) or any(rate not in allowed_rates for rate in rates):
+                raise PlanError(f"v5 learning rates must be a nonempty unique subset of {list(allowed_rates)}")
+            if any(tier.epochs < 200 or tier.epochs > 1200 for tier in self.tiers):
+                raise PlanError("v5 target epochs must be between 200 and 1200")
+            if any(10 not in tier.diagnostic_epochs for tier in self.tiers):
+                raise PlanError("v5 diagnostic epochs must include epoch 10")
+            if any(tier.tail_start_epoch not in tier.diagnostic_epochs for tier in self.tiers):
+                raise PlanError("v5 diagnostic epochs must include the tail start")
+            if any(tier.tail_start_epoch > int(tier.epochs * 0.8) for tier in self.tiers):
+                raise PlanError("v5 tail start must be at or before floor(0.8 * target_epoch)")
+            object.__setattr__(self, "learning_rates", rates)
+            for tier in self.tiers:
+                object.__setattr__(tier, "allowed_learning_rates", rates)
+        elif self.learning_rates:
+            raise PlanError("learning_rates is only valid for the v5 parametric GRU profile")
         if not self.protocol_documents:
             raise PlanError("a configuration needs an ordered protocol document list")
         seen: set = set()
@@ -242,7 +266,7 @@ class ExperimentPlan:
     # -- identity ----------------------------------------------------------
     def snapshot(self) -> Dict[str, Any]:
         """Return the normalized configuration snapshot that is hashed."""
-        return {
+        payload = {
             "schema_version": int(self.schema_version),
             "scientific_version": str(self.scientific_version),
             "dataset": str(self.dataset),
@@ -251,6 +275,9 @@ class ExperimentPlan:
             "protocol_documents": [str(item) for item in self.protocol_documents],
             "tiers": [tier.to_payload() for tier in self.tiers],
         }
+        if self.learning_rates:
+            payload["learning_rates"] = [float(value) for value in self.learning_rates]
+        return payload
 
     @property
     def sha256(self) -> str:
@@ -275,6 +302,14 @@ class ExperimentPlan:
         )
 
     # -- tiers -------------------------------------------------------------
+    @property
+    def tier_fit_limit(self) -> int:
+        if self.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+            return MAX_TIER_FITS
+        # Screening supplies the first a run. The other a runs and all b runs
+        # start from independent trajectories.
+        return len(self.learning_rates) + 2 * len(protocol.SEEDS) - 1
+
     def tier(self, tier_id: str) -> Tier:
         for tier in self.tiers:
             if tier.id == str(tier_id):
@@ -313,7 +348,7 @@ class ExperimentPlan:
     ) -> "ExperimentPlan":
         if not isinstance(payload, Mapping):
             raise PlanError(f"a configuration must be a JSON object, got {payload!r}")
-        unknown = sorted(set(payload) - set(PLAN_FIELDS))
+        unknown = sorted(set(payload) - set(PLAN_FIELDS) - set(PARAMETRIC_FIELDS))
         if unknown:
             raise PlanError(f"unknown configuration field(s) {unknown}")
         for name in (
@@ -342,6 +377,9 @@ class ExperimentPlan:
                 relative
                 for relative, _ in protocol.documents_for(str(version))
             )
+        learning_rates = payload.get("learning_rates", ())
+        if isinstance(learning_rates, (str, bytes)) or not isinstance(learning_rates, Sequence):
+            raise PlanError("learning_rates must be a list")
         plan = cls(
             schema_version=payload["schema_version"],
             scientific_version=payload["scientific_version"],
@@ -350,6 +388,7 @@ class ExperimentPlan:
             model=payload["model"],
             protocol_documents=documents,
             tiers=tuple(Tier.from_payload(item) for item in tiers_payload),
+            learning_rates=tuple(float(value) for value in learning_rates),
         ).validate()
         return plan
 
@@ -358,7 +397,7 @@ class ExperimentPlan:
         """Read a normalized snapshot exactly as it was archived."""
         if not isinstance(snapshot, Mapping):
             raise PlanError("a saved configuration snapshot must be a JSON object")
-        unknown = sorted(set(snapshot) - set(PLAN_FIELDS))
+        unknown = sorted(set(snapshot) - set(PLAN_FIELDS) - set(PARAMETRIC_FIELDS))
         if unknown:
             raise PlanError(f"unknown configuration snapshot field(s) {unknown}")
         missing = [name for name in PLAN_FIELDS if name not in snapshot]
@@ -372,6 +411,7 @@ class ExperimentPlan:
             model=snapshot["model"],
             protocol_documents=tuple(snapshot["protocol_documents"]),
             tiers=tuple(Tier.from_payload(item) for item in snapshot["tiers"]),
+            learning_rates=tuple(float(value) for value in snapshot.get("learning_rates", ())),
         ).validate()
 
     @classmethod
@@ -419,6 +459,9 @@ def is_frozen_region_plan(plan: ExperimentPlan) -> bool:
 
 def require_formal_region_plan(plan: ExperimentPlan) -> None:
     """Formal region work requires exactly the frozen D045 configuration."""
+    if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        protocol.require_finalized_parametric_gru_protocol(plan.protocol_identity())
+        return
     if plan.scientific_version != protocol.REGION_SCIENTIFIC_VERSION:
         raise PlanError(
             "formal region work requires scientific version "
@@ -479,7 +522,7 @@ def _snapshot_from_document(document: Mapping[str, Any]) -> ExperimentPlan:
     recorded = document.get("plan_sha256")
     payload = {
         name: document[name]
-        for name in PLAN_FIELDS
+        for name in (*PLAN_FIELDS, *PARAMETRIC_FIELDS)
         if name in document
     }
     plan = ExperimentPlan.from_snapshot(payload)

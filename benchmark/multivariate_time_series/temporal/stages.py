@@ -141,8 +141,6 @@ def _next_tier_cost(
 ) -> Dict[str, Any]:
     import json
 
-    from . import plan as temporal_plan
-
     reference = a_runs.get(0) or next(iter(a_runs.values()), None)
     if reference is None:
         return {
@@ -172,8 +170,8 @@ def _next_tier_cost(
         successor_epochs=int(next_tier.epochs),
         setup_seconds=setup_seconds,
         remaining_seconds=remaining,
-        outstanding_fits=int(temporal_plan.MAX_TIER_FITS),
-        tier_fit_limit=int(temporal_plan.MAX_TIER_FITS),
+        outstanding_fits=plan.tier_fit_limit,
+        tier_fit_limit=plan.tier_fit_limit,
     )
     projection.update(
         {

@@ -55,6 +55,10 @@ def require_formal_controls(
     if plan.scientific_version == protocol.REGION_SCIENTIFIC_VERSION:
         temporal_plan.require_formal_region_plan(plan)
         protocol.require_formal_scope(dataset, config.model, mode, region=True)
+    elif plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        temporal_plan.require_formal_region_plan(plan)
+        if (dataset != plan.dataset or mode != "count" or config.model != "GRU"):
+            raise protocol.ProtocolError("formal v5 run differs from its parameterized plan")
     else:
         raise protocol.ProtocolError(
             "formal work supports the v3 r0 profile or the frozen D045 region "
@@ -132,7 +136,7 @@ def _write_preamble(
             tuple(plan.protocol_documents) if plan is not None else ()
         ),
     )
-    environment = artifacts.write_environment(run)
+    environment = artifacts.write_environment(run, config_payload.get("device", "cpu"))
     provenance = artifacts.provenance_payload(
         purpose=purpose,
         operation=operation,
@@ -192,9 +196,10 @@ def _condition(
     )
 
 
-def _matrix_slot(config, roles):
+def _matrix_slot(config, roles, plan=None):
     if roles.get("candidate_role") == "screening":
-        if config.seed == 0 and config.learning_rate in protocol.LR_CANDIDATES:
+        rates = plan.learning_rates if plan is not None and plan.learning_rates else protocol.LR_CANDIDATES
+        if config.seed == 0 and config.learning_rate in rates:
             return f"screening:{config.learning_rate}"
         return None
     if roles.get("repeat_role") == "b":
@@ -215,7 +220,7 @@ def completed_matrix(ledger, plan):
         run_dir = Path(fit["run_dir"])
         run = temporal_diagnostics.load_run_evidence(run_dir, resolved_plan=plan, tier_id=tier.id)
         budget = checks.read_json(run_dir / "config.json").get("budget") or {}
-        slot = _matrix_slot(run["config"], run["roles"])
+        slot = _matrix_slot(run["config"], run["roles"], plan)
         history = (run.get("history") or {}).get("epochs") or []
         if (slot is None or slot != fit["slot"] or slot in matrix[tier.id]
                 or run["state"] != "completed" or run["run_id"] != entry["run_id"]
@@ -231,7 +236,7 @@ def completed_matrix(ledger, plan):
 
 def record_matrix_completion(ledger, request, run_dir, plan, tier, seconds):
     run = temporal_diagnostics.load_run_evidence(run_dir, resolved_plan=plan, tier_id=tier.id)
-    slot = _matrix_slot(run["config"], run["roles"])
+    slot = _matrix_slot(run["config"], run["roles"], plan)
     if slot is not None:
         ledger.record(
             execution_id=request["execution_id"], run_id=run["run_id"],
@@ -386,6 +391,7 @@ def run_fit(
         getattr(data, "dataset", "") if data is not None else ""
     )
     config = protocol.FitConfig.from_payload(request["config"], tier=tier)
+    temporal_model.resolve_device(config.device)
     if plan is not None:
         if str(dataset_name) != plan.dataset:
             raise RunnerError(
@@ -397,6 +403,8 @@ def run_fit(
                 f"the resolved configuration declares model {plan.model!r}; the "
                 f"request names {config.model!r}"
             )
+        if str(request.get("device", config.device)) != config.device:
+            raise RunnerError("request device differs from the resolved fit configuration")
         if str(request.get("mode", plan.mode)) != plan.mode:
             raise RunnerError(
                 f"the resolved configuration declares mode {plan.mode!r}"
@@ -428,7 +436,7 @@ def run_fit(
             raise RunnerError("a screening candidate is repetition a, never b")
     if roles.repeat_role == "b" and roles.candidate_role == "screening":
         raise RunnerError("repetition b never chooses a configuration")
-    matrix_slot = _matrix_slot(config, roles.to_payload()) if plan is not None else None
+    matrix_slot = _matrix_slot(config, roles.to_payload(), plan) if plan is not None else None
     controlled_fit = purpose == "formal" or bool(request.get("controller_managed"))
     if plan is not None and matrix_slot is None and (controlled_fit or request.get("tier_evidence")):
         raise RunnerError("the configured fit does not occupy a valid matrix slot")
@@ -447,7 +455,7 @@ def run_fit(
         )
     clock = clock or _clock()
     started = float(request["controller_started_at"]) if request.get("controller_managed") else clock()
-    temporal_model.set_determinism(config.seed, config.threads)
+    temporal_model.set_determinism(config.seed, config.threads, config.device)
     parent: Optional[Dict[str, Any]] = None
     restore: Optional[temporal_engine.RestoreState] = None
     condition_extra: Dict[str, Any] = {}
@@ -468,20 +476,42 @@ def run_fit(
             controls["complete"] = False
             controls["deviations"].append("parent trajectory used development resource overrides")
             controls["resources"]["inherited_development_override"] = True
-        if parent_config.to_payload() != config.to_payload():
+        expected_parent_config = parent_config.to_payload()
+        if parent.get("extending"):
+            expected_parent_config["epochs"] = config.epochs
+            expected_parent_config["diagnostic_epochs"] = list(config.diagnostic_epochs)
+        if expected_parent_config != config.to_payload():
             raise RunnerError(
-                "resume configuration must equal the parent trajectory configuration"
+                "resume configuration must match the parent except for an explicit v5 target-epoch extension"
             )
         restore = recovery.build_restore_state(parent["payload"])
+        parent_lineage = parent["parent_config_doc"].get("parent") or {}
+        continuation_start = (
+            parent["completed_epoch"] if parent.get("extending")
+            else parent_lineage.get("continuation_start_epoch", parent_lineage.get("completed_epoch"))
+            if parent_lineage.get("continuation") else None
+        )
         condition_extra = {
             "parent": {
                 "run_id": parent["parent_config_doc"].get("run_id"),
                 "run_dir": str(parent_dir.resolve()),
                 "recovery_sha256": parent["recovery_sha256"],
                 "completed_epoch": parent["completed_epoch"],
+                "continuation": continuation_start is not None,
+                "parent_plan_sha256": parent.get("plan_sha256"),
+                "target_plan_sha256": plan.sha256 if parent.get("extending") and plan else None,
             }
         }
-        config = parent_config
+        if continuation_start is not None:
+            condition_extra["parent"]["continuation_start_epoch"] = continuation_start
+            if (not parent.get("extending") and plan is not None
+                    and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
+                condition_extra["parent"]["continuation_origin"] = (
+                    parent_lineage.get("continuation_origin") or parent_lineage
+                )
+                condition_extra["parent"]["target_plan_sha256"] = plan.sha256
+        if not parent.get("extending"):
+            config = parent_config
     if data is None:
         data_path = request.get("data_path")
         data = temporal_data.load_temporal_data(
@@ -494,12 +524,36 @@ def run_fit(
         parent_condition = (parent["parent_config_doc"].get("condition") or {}).get(
             "condition_id"
         )
-        if parent_condition != condition["condition_id"]:
+        current_parent_condition = condition
+        if parent.get("extending"):
+            current_parent_condition = _condition(
+                parent_config, data, plan=parent["parent_plan"], tier=parent["parent_tier"]
+            )
+        if parent_condition != current_parent_condition["condition_id"]:
             raise RunnerError(
                 "resume data/protocol identity no longer matches the parent condition; "
                 "a changed dataset is a new condition, not a recovery"
             )
+    extending = bool(parent and parent.get("extending"))
+    parent_cost = (
+        checks.read_json(Path(request["parent_dir"]) / protocol.RUN_DIRECTORY_FILES["cost"], required=False) or {}
+        if parent else {}
+    )
+    v5_recovery = bool(
+        parent and plan is not None
+        and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    )
+    sampling_pending = (
+        v5_recovery
+        and parent["completed_epoch"] <= protocol.COST_SAMPLE_EPOCHS
+        and parent_cost.get("status") in {None, "paused_before_cost_gate", "not_measured"}
+    )
+    if v5_recovery and not sampling_pending and (
+        parent_cost.get("status") != "ok" or parent_cost.get("sample_measured_seconds") is None
+    ):
+        raise RunnerError("recovery parent has no passing cost sample")
     tier_fits_completed = 0
+    tier_fit_limit = plan.tier_fit_limit if plan is not None else None
     b_reference = None
     if plan is not None:
         matrix = completed_matrix(ledger, plan) if ledger else {item.id: {} for item in plan.tiers}
@@ -508,14 +562,16 @@ def run_fit(
         for path in {Path(path).resolve() for path in (request.get("tier_evidence") or ())}:
             if path not in {Path(run["run_dir"]) for run in completed.values()}:
                 raise RunnerError(f"{path} is not a completed matrix fit on this ledger")
-        if tier_fits_completed >= temporal_plan.MAX_TIER_FITS:
-            raise RunnerError(f"tier {tier.id!r} already has seven completed matrix fits")
+        if tier_fits_completed >= tier_fit_limit:
+            limit = "seven" if tier_fit_limit == temporal_plan.MAX_TIER_FITS else str(tier_fit_limit)
+            raise RunnerError(f"tier {tier.id!r} already has {limit} completed matrix fits")
         if matrix_slot in completed:
             raise RunnerError(f"tier {tier.id!r} matrix slot {matrix_slot} is already complete")
         if controlled_fit and matrix_slot and matrix_slot.startswith("a:"):
             candidates = [run for slot, run in completed.items() if slot.startswith("screening:")]
-            if len(candidates) != len(protocol.LR_CANDIDATES):
-                raise RunnerError("both seed-0 screening fits must complete before a confirmation")
+            expected_candidates = len(plan.learning_rates or protocol.LR_CANDIDATES)
+            if len(candidates) != expected_candidates:
+                raise RunnerError("all registered seed-0 screening fits must complete before a confirmation")
             candidates = [
                 temporal_selection.load_candidate(
                     Path(run["run_dir"]), resolved_plan=plan, tier_id=tier.id
@@ -533,7 +589,11 @@ def run_fit(
                     or winner.data_sha256 != identity["source_sha256"]
                     or winner.keys_sha256 != identity["node_keys_sha256"]):
                 raise RunnerError("a confirmation must use the frozen screening conditions")
-        previous = plan.previous_tier(tier.id)
+        previous = (
+            plan.previous_tier(tier.id)
+            if plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            else None
+        )
         if previous is not None:
             if (temporal_plan.is_frozen_region_plan(plan)
                     and sum(len(slots) for slots in matrix.values()) >= temporal_plan.MAX_FOLLOW_UP_FITS):
@@ -562,7 +622,7 @@ def run_fit(
     # The planner's own outstanding matrix bounds the projection: a caller's
     # smaller ``remaining_fits`` can never shrink the required estimate.
     outstanding_fits = (
-        max(1, temporal_plan.MAX_TIER_FITS - tier_fits_completed)
+        max(1, tier_fit_limit - tier_fits_completed)
         if plan is not None
         else int(request.get("remaining_fits", 1))
     )
@@ -581,7 +641,10 @@ def run_fit(
         require_existing=parent is not None or bool(request.get("controller_managed")),
     )
     execution_id = str(request.get("execution_id") or f"{run.run_id}@{uuid.uuid4().hex}")
-    inherited_fit_seconds = float(parent["fit_spent_seconds"]) if parent else 0.0
+    inherited_fit_seconds = (
+        0.0 if extending and not sampling_pending
+        else float(parent["fit_spent_seconds"]) if parent else 0.0
+    )
     trajectory_ids = list(parent["trajectory_execution_ids"]) if parent else []
     trajectory_ids.append(execution_id)
     controller_managed = bool(request.get("controller_managed"))
@@ -740,7 +803,7 @@ def run_fit(
                 remaining_fits=int(request.get("remaining_fits", 1)),
                 outstanding_fits=outstanding_fits,
                 tier_fits_completed=tier_fits_completed,
-                tier_fit_limit=temporal_plan.MAX_TIER_FITS if plan is not None else None,
+                tier_fit_limit=tier_fit_limit,
                 deduct_seconds=total_fit_seconds if plan is not None else inherited_fit_seconds,
                 batch_active_seconds=measured + debited,
                 batch_measured_seconds=measured,
@@ -754,19 +817,55 @@ def run_fit(
                 })
 
         def setup_complete(trajectory):
-            nonlocal setup_seconds
+            nonlocal setup_seconds, cost_payload
             elapsed = max(0.0, float(clock() - started))
             setup_seconds = max(elapsed, float(request.get("setup_seconds", 0.0)))
+            if sampling_pending:
+                setup_seconds += float(parent_cost.get("setup_seconds", inherited_fit_seconds))
+            if extending and not sampling_pending:
+                parent_sample = parent_cost["sample_measured_seconds"]
+                ledger.refresh()
+                active = ledger.active_seconds(excluding=execution_id)
+                debited = ledger.debited_seconds()
+                extension_epochs = config.epochs - parent["completed_epoch"]
+                steady = resources.steady_state_seconds(parent["payload"].get("history") or [])
+                if steady is None:
+                    raise PauseRequest("cost_stop", {
+                        "reason": ["continuation parent lacks epochs 6..10 timing"],
+                    })
+                full_fit_projection = resources.estimate_fit_seconds(
+                    steady,
+                    setup_seconds=float(parent_cost.get("setup_seconds", 0.0)),
+                    epochs=config.epochs,
+                )
+                cost_payload = resources.cost_gate(
+                    parent["payload"].get("history") or [],
+                    epochs=extension_epochs,
+                    setup_seconds=0.0,
+                    spent_seconds=elapsed,
+                    sample_seconds=float(parent_sample),
+                    remaining_fits=int(request.get("remaining_fits", 1)),
+                    outstanding_fits=outstanding_fits,
+                    tier_fits_completed=tier_fits_completed,
+                    tier_fit_limit=tier_fit_limit,
+                    deduct_seconds=parent["fit_spent_seconds"],
+                    batch_active_seconds=active + debited,
+                    batch_measured_seconds=active,
+                    batch_debited_seconds=debited,
+                    projection_fit_seconds=full_fit_projection,
+                )
+                run.write_json(protocol.RUN_DIRECTORY_FILES["cost"], cost_payload)
+                if cost_payload["status"] != "ok":
+                    raise PauseRequest("cost_stop", {
+                        "reason": cost_payload.get("reasons"),
+                        "estimate_seconds": cost_payload.get("estimate_seconds"),
+                    })
             if (plan is not None and parent is not None
                     and parent["completed_epoch"] == protocol.COST_SAMPLE_EPOCHS
-                    and config.epochs > protocol.COST_SAMPLE_EPOCHS):
-                previous_cost = checks.read_json(
-                    Path(request["parent_dir"]) / protocol.RUN_DIRECTORY_FILES["cost"],
-                    required=False,
-                ) or {}
-                if previous_cost.get("status") != "ok":
-                    setup_seconds = max(setup_seconds, float(previous_cost.get("setup_seconds", 0.0)))
-                    check_sample(trajectory, elapsed)
+                    and config.epochs > protocol.COST_SAMPLE_EPOCHS
+                    and parent_cost.get("status") != "ok"):
+                setup_seconds = max(setup_seconds, float(parent_cost.get("setup_seconds", 0.0)))
+                check_sample(trajectory, elapsed)
 
         def after_epoch(trajectory: temporal_engine.Trajectory) -> None:
             run.write_json("epoch-timing.json", {"epochs": trajectory.epoch_seconds_map()})
@@ -788,10 +887,20 @@ def run_fit(
         )
         if parent:
             inherited_payload = dict(parent["payload"])
+            if parent.get("extending") and plan is not None and tier is not None:
+                inherited_payload["plan"] = temporal_plan.plan_block(plan, tier)
+                inherited_payload["config"] = config.to_payload()
+                inherited_payload["condition"] = condition
+            elif (plan is not None
+                    and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                    and parent["completed_epoch"] >= protocol.COST_SAMPLE_EPOCHS):
+                if parent_cost.get("status") == "ok":
+                    cost_payload = {**parent_cost, "inherited_from_run": parent["parent_config_doc"]["run_id"]}
+                    run.write_json(protocol.RUN_DIRECTORY_FILES["cost"], cost_payload)
             inherited_payload["ledger"] = {**ledger.payload_view(), "trajectory_execution_ids": trajectory_ids}
             inherited_payload["execution"] = {"source": preamble["provenance"]["source"], "environment": preamble["environment"]}
             recovery_sha = checkpoints.publish_last(run.path / protocol.RUN_DIRECTORY_FILES["last_recovery"], inherited_payload)
-        if parent and trajectory.completed_epoch == protocol.COST_SAMPLE_EPOCHS:
+        if parent and not v5_recovery and trajectory.completed_epoch == protocol.COST_SAMPLE_EPOCHS:
             setup_complete(trajectory)
             after_epoch(trajectory)
         result = trajectory.run()
@@ -899,6 +1008,7 @@ def run_fit(
                     {
                         "status": "paused_before_cost_gate",
                         "reason": result.pause,
+                        "setup_seconds": setup_seconds,
                         "measurements": {},
                         "unknown": ["cost sample is incomplete"],
                     },
@@ -1058,6 +1168,11 @@ def run_fit(
 def run_preflight(request: Mapping[str, Any]) -> Dict[str, Any]:
     resolved = resolve_experiment_plan(request)
     plan, tier = (resolved[0], resolved[1]) if resolved is not None else (None, None)
+    device = str(request.get("device", "cpu"))
+    if device == "cuda" and (
+        plan is None or plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    ):
+        raise protocol.ProtocolError("CUDA execution is enabled only for a resolved v5 parametric GRU plan")
     if str(request["purpose"]) == "formal":
         if request.get("data_name") is None:
             raise protocol.ProtocolError(
@@ -1069,25 +1184,34 @@ def run_preflight(request: Mapping[str, Any]) -> Dict[str, Any]:
             )
             protocol.require_finalized_v3_protocol()
         else:
-            if plan.scientific_version != protocol.REGION_SCIENTIFIC_VERSION:
+            if plan.scientific_version not in {
+                protocol.REGION_SCIENTIFIC_VERSION,
+                protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            }:
                 raise protocol.ProtocolError(
-                    "formal work supports the v3 r0 profile or the frozen D045 region "
-                    "configuration only"
+                    "formal work supports the v3 r0 profile, frozen D045 region "
+                    "configuration, or bound v5 parametric GRU profile"
                 )
             temporal_plan.require_formal_region_plan(plan)
-            protocol.require_formal_scope(
-                str(request["data_name"]), str(request.get("model", "GRU")),
-                region=True,
-            )
+            if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+                if (request["data_name"] != plan.dataset
+                        or str(request.get("model", "GRU")) != plan.model):
+                    raise protocol.ProtocolError("formal data/model differs from v5 plan")
+            else:
+                protocol.require_formal_scope(
+                    str(request["data_name"]), str(request.get("model", "GRU")),
+                    region=True,
+                )
     admission = request.get("transition_admission")
     data_path = request.get("data_path")
     if admission is not None and data_path is None and request.get("data_identity") is None:
-        data_path = protocol.p01.demand_path(str(request["data_name"]))
+        data_path = protocol.p01.demand_path(str(request["data_name"]), allow_r1=True)
     record = resources.preflight(
         purpose=str(request["purpose"]),
         operation=str(request.get("operation", "preflight")),
         data_name=request.get("data_name"),
         model=str(request.get("model", "GRU")),
+        device=device,
         seed=int(request.get("seed", 0)),
         data_path=Path(data_path) if data_path is not None else None,
         run_id=request.get("run_id"),
@@ -1189,7 +1313,7 @@ def run_select(request: Mapping[str, Any], *, repo: Optional[Path] = None) -> Di
                 temporal_plan.snapshot_document(plan, tier),
             )
         artifacts.write_command(block, request.get("argv") or [], operation="select")
-        environment = artifacts.write_environment(block)
+        environment = artifacts.write_environment(block, "cpu")
         plan_binding = (
             temporal_plan.plan_block(plan, tier) if plan is not None else None
         )
@@ -1291,24 +1415,7 @@ def run_select(request: Mapping[str, Any], *, repo: Optional[Path] = None) -> Di
 
 
 def run_diagnose(request: Mapping[str, Any]) -> Dict[str, Any]:
-    resolved = resolve_experiment_plan(request)
-    plan, tier = (resolved[0], resolved[1]) if resolved is not None else (None, None)
-    if str(request["purpose"]) == "formal":
-        if plan is not None:
-            if plan.scientific_version == protocol.REGION_SCIENTIFIC_VERSION:
-                temporal_plan.require_formal_region_plan(plan)
-            else:
-                raise protocol.ProtocolError(
-                    "formal work supports the v3 r0 profile or the frozen D045 "
-                    "region configuration only"
-                )
-        else:
-            protocol.require_finalized_v3_protocol()
-        if request.get("dataset") is not None and request.get("model") is not None:
-            protocol.require_formal_scope(
-                str(request["dataset"]), str(request["model"]),
-                region=plan is not None,
-            )
+    temporal_diagnostics.validate_diagnose_request(request)
     return temporal_diagnostics.run_diagnose(request)
 
 
@@ -1546,6 +1653,18 @@ def run_report(
             data_name, demand_path=Path(data_path) if data_path else None
         )
     winner_provenance = artifacts.read_json(winner_dir / "provenance.json")
+    if winner_config.device == "cuda":
+        temporal_model.resolve_device(winner_config.device)
+        temporal_model.set_determinism(
+            winner_config.seed, winner_config.threads, winner_config.device
+        )
+        environment = artifacts.capture_environment(winner_config.device)
+        fitted_environment = winner_provenance.get("environment") or {}
+        if any(environment.get(field) != fitted_environment.get(field)
+               for field in checks.ENVIRONMENT_FIELDS):
+            raise temporal_report.ReportError(
+                "the CUDA report environment differs from the selected fit"
+            )
     winner_data = winner_provenance.get("data") or {}
     identity = data.identity()
     if identity["source_sha256"] != winner_data.get("source_sha256") or identity[

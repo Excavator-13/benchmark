@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, Mapping, Optional, Sequence
 
 import torch
 
@@ -63,7 +63,9 @@ def _validate_identity(payload: Mapping[str, Any], *, artifact: str) -> None:
     )
 
 
-def _saved_config_bounds(config: protocol.FitConfig) -> Any:
+def _saved_config_bounds(
+    config: protocol.FitConfig, learning_rates: Sequence[float]
+) -> Any:
     """Return the saved configuration's own epoch/diagnostic bounds."""
 
     class _Bounds:
@@ -72,6 +74,7 @@ def _saved_config_bounds(config: protocol.FitConfig) -> Any:
         diagnostic_epochs = tuple(int(value) for value in config.diagnostic_epochs)
         tail_start_epoch = 1
         tail_end_epoch = int(config.epochs)
+        allowed_learning_rates = tuple(learning_rates)
 
     return _Bounds()
 
@@ -141,8 +144,14 @@ def load_best(
                 "provided {expected_plan.get('plan_sha256')!r}"
             )
     if expected_config is not None:
+        snapshot = (payload.get("plan") or {}).get("snapshot") or {}
+        rates = (
+            snapshot.get("learning_rates") or ()
+            if snapshot.get("scientific_version") == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            else ()
+        )
         stored = protocol.FitConfig.from_payload(
-            payload["config"], tier=_saved_config_bounds(expected_config)
+            payload["config"], tier=_saved_config_bounds(expected_config, rates),
         )
         if stored.to_payload() != expected_config.to_payload():
             raise protocol.ProtocolError(
@@ -177,7 +186,7 @@ def last_payload(
             "optimizer_state": temporal_model.deepcopy_state(
                 trajectory.optimizer.state_dict()
             ),
-            "random_states": temporal_model.random_states(),
+            "random_states": temporal_model.random_states(config.device),
             "history": [dict(record) for record in trajectory.history],
             "scores": {
                 key: temporal_model.deepcopy_state(value)

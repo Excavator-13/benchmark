@@ -1,0 +1,14 @@
+{
+  "detail": {
+    "stop": {
+      "execution_seconds": 628.4731524999988,
+      "reason": "ledger accounting failed"
+    }
+  },
+  "operation": "fit",
+  "purpose": "formal",
+  "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-20261204-01",
+  "run_type": "effective-temporal-fit",
+  "state": "paused",
+  "updated": "2026-12-04T20:31:52+08:00"
+}

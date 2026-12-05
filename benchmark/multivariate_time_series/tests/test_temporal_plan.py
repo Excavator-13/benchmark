@@ -5,20 +5,28 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
+import sys
 import tempfile
 import unittest
+import uuid
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
+import torch
 
 import temporal_fixtures as fx
 import temporal_plan_fixtures as pfx
 from benchmark.multivariate_time_series.temporal import (
     cli,
+    checkpoints,
+    data as temporal_data,
     diagnostics,
     engine,
     plan as temporal_plan,
     protocol,
+    recovery,
     resources,
     runner,
     selection as temporal_selection,
@@ -55,6 +63,89 @@ class PlanValidationTests(unittest.TestCase):
                     temporal_plan.ExperimentPlan.from_payload(
                         pfx.plan_payload(**{field: value})
                     )
+
+    def test_v5_parametric_plan_accepts_frozen_range_and_binding(self):
+        payload = {
+            "schema_version": 1,
+            "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            "dataset": "r1",
+            "mode": "count",
+            "model": "GRU",
+            "protocol_documents": [path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS],
+            "learning_rates": [1e-3, 3e-3, 1e-2],
+            "tiers": [
+                {
+                    "id": "400",
+                    "epochs": 400,
+                    "diagnostic_epochs": [10, 50, 100, 200, 300, 320, 400],
+                    "tail_start_epoch": 320,
+                    "tail_end_epoch": 400,
+                },
+                {
+                    "id": "600",
+                    "epochs": 600,
+                    "diagnostic_epochs": [10, 50, 100, 200, 300, 400, 480, 600],
+                    "tail_start_epoch": 480,
+                    "tail_end_epoch": 600,
+                },
+            ],
+        }
+        plan = temporal_plan.ExperimentPlan.from_payload(payload)
+        self.assertEqual(plan.learning_rates, (1e-3, 3e-3, 1e-2))
+        self.assertEqual(plan.tier_fit_limit, 8)
+        self.assertEqual(temporal_plan.frozen_region_plan().tier_fit_limit, 7)
+        self.assertEqual(plan.sha256, temporal_plan.ExperimentPlan.from_snapshot(plan.snapshot()).sha256)
+        temporal_plan.require_formal_region_plan(plan)
+        v5_config = protocol.FitConfig(
+            model="GRU", learning_rate=1e-2, epochs=400,
+            diagnostic_epochs=plan.tier("400").diagnostic_epochs,
+        )
+        self.assertEqual(v5_config.validate(tier=plan.tier("400")).learning_rate, 1e-2)
+        cuda_config = protocol.FitConfig(
+            model="GRU", learning_rate=1e-3, epochs=400, device="cuda",
+            diagnostic_epochs=plan.tier("400").diagnostic_epochs,
+        )
+        self.assertEqual(
+            cuda_config.validate(tier=plan.tier("400")).device, "cuda"
+        )
+        self.assertEqual(cuda_config.to_payload()["device"], "cuda")
+        self.assertNotIn("device", v5_config.to_payload())
+        binding = temporal_plan.plan_block(plan, plan.tier("400"))
+        stored = checkpoints.best_payload(
+            cuda_config, best={}, model_state={}, optimizer_state={},
+            scale=1.0, plan=binding,
+        )
+        with patch.object(Path, "exists", return_value=True), patch.object(torch, "load", return_value=stored):
+            self.assertEqual(
+                checkpoints.load_best(
+                    Path("test-cuda-checkpoint.pt"), expected_config=cuda_config, expected_plan=binding
+                )["config"]["device"],
+                "cuda",
+            )
+        legacy_tier = pfx.make_plan().tier("20")
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.FitConfig(
+                model="GRU", learning_rate=1e-2, epochs=20,
+                diagnostic_epochs=legacy_tier.diagnostic_epochs,
+            ).validate(tier=legacy_tier)
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.FitConfig(
+                model="GRU", learning_rate=1e-3, epochs=20, device="cuda",
+                diagnostic_epochs=legacy_tier.diagnostic_epochs,
+            ).validate(tier=legacy_tier)
+
+    def test_v5_parametric_plan_rejects_out_of_range_parameters(self):
+        payload = {
+            "schema_version": 1,
+            "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            "dataset": "region", "mode": "count", "model": "GRU",
+            "protocol_documents": [path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS],
+            "learning_rates": [2e-3],
+            "tiers": [{"id": "199", "epochs": 199, "diagnostic_epochs": [10, 199],
+                       "tail_start_epoch": 159, "tail_end_epoch": 199}],
+        }
+        with self.assertRaises(temporal_plan.PlanError):
+            temporal_plan.ExperimentPlan.from_payload(payload)
 
     def test_rejects_duplicate_tier_ids_and_non_increasing_budgets(self):
         duplicate = pfx.SMALL_TIERS + [dict(pfx.SMALL_TIERS[1])]
@@ -138,7 +229,7 @@ class PlanValidationTests(unittest.TestCase):
                 temporal_plan.ExperimentPlan.load(second).sha256,
             )
 
-    def test_frozen_d045_region_configuration_is_the_only_formal_profile(self):
+    def test_frozen_d045_region_configuration_remains_formal(self):
         frozen = temporal_plan.frozen_region_plan()
         self.assertTrue(temporal_plan.is_frozen_region_plan(frozen))
         self.assertEqual(frozen.sha256, temporal_plan.D045_REGION_PLAN_SHA256)
@@ -147,10 +238,9 @@ class PlanValidationTests(unittest.TestCase):
         config = protocol.FitConfig(
             model="GRU", epochs=tier.epochs, diagnostic_epochs=tier.diagnostic_epochs
         )
-        with self.assertRaisesRegex(protocol.ProtocolError, "draft"):
-            runner.require_formal_controls(
-                "formal", config, dataset="region", mode="count", plan=frozen, tier=tier,
-            )
+        runner.require_formal_controls(
+            "formal", config, dataset="region", mode="count", plan=frozen, tier=tier,
+        )
         with tempfile.TemporaryDirectory() as temporary:
             with pfx.formal_region_policy(Path(temporary)):
                 runner.require_formal_controls(
@@ -592,6 +682,264 @@ class ResumeBindingTests(unittest.TestCase):
                      "plan": other.snapshot(), "tier_id": "20"},
                     data=data, sampler=lambda: {"rss_bytes": 0},
                 )
+
+
+class ParametricContinuationTests(unittest.TestCase):
+    def test_formal_v5_cli_diagnose_checks_plan_scope_and_saved_ledger(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            plan = temporal_plan.ExperimentPlan.from_payload({
+                "schema_version": 1, "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                "dataset": "region", "mode": "count", "model": "GRU", "learning_rates": [1e-3, 3e-3],
+                "tiers": [{"id": "400", "epochs": 400, "diagnostic_epochs": [10, 320, 400],
+                           "tail_start_epoch": 320, "tail_end_epoch": 400}],
+            })
+            ledger = resources.Ledger(root / "ledger.json", batch_id=resources.T006_BATCH_ID)
+            ledger.record(execution_id="fixture", run_id="fixture", seconds=1.0)
+            budget = ledger.payload_view()
+            low, high = [pfx.synthetic_plan_run(
+                root, name, plan, "400", candidate_role="screening", learning_rate=rate,
+                purpose="formal", budget=budget,
+            ) for name, rate in (("low", 1e-3), ("high", 3e-3))]
+            block = root / "block"
+            pfx.build_selection(block, [low, high], plan, "400", purpose="formal")
+            path = pfx.write_plan(root / "plan.json", plan.snapshot())
+            destination = root / "diagnose.json"
+            command = ["diagnose", "--purpose", "formal", "--block", str(block),
+                       "--plan", str(path), "--tier", "400", "--report", str(destination),
+                       "--a-run", f"0={low}"]
+
+            with patch.object(resources, "T006_LEDGER_PATH", ledger.path), \
+                 patch.object(resources, "T006_LEDGER_ID", budget["ledger_id"]):
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(cli.main([*command, "--dataset", "r0"]), cli.EXIT_FAIL)
+                self.assertIn("data/model differs from v5 plan", output.getvalue())
+                self.assertFalse(destination.exists())
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(cli.main(command), cli.EXIT_INCOMPLETE)
+                result = fx.read_json(destination)["result"]
+                self.assertEqual(result["plan"]["plan_sha256"], plan.sha256)
+                self.assertEqual(result["gates"]["frozen_evidence_identity"]["status"], "pass")
+
+    def test_v5_cohort_binds_ledger_environment_and_winner_parent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = {
+                "schema_version": 1, "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                "dataset": "region", "mode": "count", "model": "GRU", "learning_rates": [1e-3, 3e-3],
+                "tiers": [{"id": str(target), "epochs": target,
+                           "diagnostic_epochs": [10, target * 4 // 5, target],
+                           "tail_start_epoch": target * 4 // 5, "tail_end_epoch": target}
+                          for target in (200, 400)],
+            }
+            plan = temporal_plan.ExperimentPlan.from_payload(definition)
+            original = temporal_plan.ExperimentPlan.from_payload({**definition, "tiers": definition["tiers"][:1]})
+            tier = plan.tier("400")
+            budget = resources.Ledger(root / "ledger.json", batch_id="v5-cohort-test").payload_view()
+            another = resources.Ledger(root / "another.json", batch_id="v5-cohort-test").payload_view()
+
+            def continued_run(name, *, rate=1e-3, seed=0, run_budget=budget):
+                path = pfx.synthetic_plan_run(
+                    root, name, plan, tier.id, candidate_role="screening" if seed == 0 else "confirmation",
+                    seed=seed, learning_rate=rate, budget=run_budget,
+                )
+                parent = {
+                    "run_id": f"{name}-parent", "completed_epoch": 200,
+                    "continuation": True, "continuation_start_epoch": 200,
+                    "parent_plan_sha256": original.sha256, "target_plan_sha256": plan.sha256,
+                    "recovery_sha256": protocol.content_sha256({"run_id": name}),
+                }
+                for file in ("config.json", "provenance.json"):
+                    document = path / file
+                    pfx._write(document, {**fx.read_json(document), "parent": parent})
+                return path, parent
+
+            low, parent = continued_run("low")
+            high, _ = continued_run("high", rate=3e-3)
+            mixed_high, _ = continued_run("mixed-high", rate=3e-3, run_budget=another)
+            with self.assertRaisesRegex(temporal_selection.SelectionError, "one ledger identity"):
+                pfx.build_selection(root / "bad-block", [low, mixed_high], plan, tier.id)
+            frozen = pfx.build_selection(root / "block", [low, high], plan, tier.id)
+            winner = next(row for row in frozen["candidates"] if row["run_id"] == "low")
+            self.assertEqual(winner["cohort_identity"]["parent"], parent)
+            self.assertEqual(frozen["ledger"]["ledger_id"], budget["ledger_id"])
+
+            def evidence(path):
+                return diagnostics.load_run_evidence(path, resolved_plan=plan, tier_id=tier.id)
+
+            good = evidence(low)
+            a1 = evidence(continued_run("a1", seed=1)[0])
+            mixed = evidence(continued_run("mixed", seed=1, run_budget=another)[0])
+            self.assertEqual(diagnostics.gate_evidence_identity(frozen, {0: good, 1: a1}, {}, tier=tier)["status"], "pass")
+            gate = diagnostics.gate_evidence_identity(frozen, {0: good, 1: mixed}, {}, tier=tier)
+            self.assertEqual(gate["status"], "fail")
+            self.assertTrue(any("ledger identity" in detail for detail in gate["problems"]))
+            incompatible_environment = {**a1["cohort_identity"]["environment"], "machine": "another-machine"}
+            wrong_runtime = {**a1, "cohort_identity": {**a1["cohort_identity"], "environment": incompatible_environment}}
+            gate = diagnostics.gate_evidence_identity(frozen, {0: good, 1: wrong_runtime}, {}, tier=tier)
+            self.assertTrue(any("runtime environment differs" in detail for detail in gate["problems"]))
+
+            changed = {**parent, "recovery_sha256": "0" * 64}
+            for file in ("config.json", "provenance.json"):
+                document = low / file
+                pfx._write(document, {**fx.read_json(document), "parent": changed})
+            gate = diagnostics.gate_evidence_identity(frozen, {0: evidence(low), 1: a1}, {}, tier=tier)
+            self.assertEqual(gate["status"], "fail")
+            self.assertTrue(any("parent lineage differs" in detail for detail in gate["problems"]))
+
+    def test_completed_parent_can_continue_to_a_higher_v5_epoch_tier(self):
+        root = Path("scratch") / f"temporal-v5-continuation-{uuid.uuid4().hex}"
+        root.mkdir(parents=True, exist_ok=False)
+        try:
+            plan = temporal_plan.ExperimentPlan.from_payload({
+                "schema_version": 1,
+                "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                "dataset": "r0", "mode": "count", "model": "GRU",
+                "protocol_documents": [
+                    path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS
+                ],
+                "learning_rates": [1e-3, 3e-3],
+                "tiers": [
+                    {"id": "200", "epochs": 200,
+                     "diagnostic_epochs": [10, 50, 100, 150, 160, 200],
+                     "tail_start_epoch": 160, "tail_end_epoch": 200},
+                    {"id": "300", "epochs": 300,
+                     "diagnostic_epochs": [10, 110, 240, 300],
+                     "tail_start_epoch": 240, "tail_end_epoch": 300},
+                    {"id": "400", "epochs": 400,
+                     "diagnostic_epochs": [10, 50, 100, 200, 300, 320, 400],
+                     "tail_start_epoch": 320, "tail_end_epoch": 400},
+                ],
+            })
+            first_tier = plan.tier("200")
+            target_tier = plan.tier("400")
+            original = temporal_plan.ExperimentPlan.from_payload({
+                **plan.snapshot(), "tiers": [first_tier.to_payload()],
+            })
+            data = fx.in_memory("r0", 2, seed=73)
+            ledger = resources.Ledger(root / "ledger.json", batch_id="p02-t006-v5")
+            source_file = Path("benchmark/multivariate_time_series/temporal/protocol.py")
+            source_file_path = Path(__file__).resolve().parents[3] / source_file
+            source_record = {
+                "commit": "synthetic-test-source",
+                "dirty": False,
+                "files": {source_file.as_posix(): {
+                    "path": source_file.as_posix(),
+                    "sha256": protocol.sha256_file(source_file_path),
+                }},
+                "runtime_scope": [source_file.as_posix()],
+                "errors": {},
+            }
+
+            def request(run_id, tier, *, operation="fit", parent=None, frozen_plan=plan):
+                return {
+                    "run_id": run_id, "purpose": "development", "operation": operation,
+                    "data_name": "r0", "output_root": str(root / "runs"),
+                    "config": protocol.FitConfig(
+                        model="GRU", seed=0, learning_rate=1e-3,
+                        epochs=tier.epochs, hidden_size=4, layers=1,
+                        node_chunk=2, grad_clip=1.0, threads=1,
+                        diagnostic_epochs=tier.diagnostic_epochs,
+                    ).to_payload(),
+                    "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
+                    "monitor_interval": 1.0, "argv": ["fixture"],
+                    "plan": frozen_plan.snapshot(), "tier_id": tier.id,
+                    "ledger_path": str(ledger.path), "batch_id": "p02-t006-v5",
+                    **({"parent_dir": parent} if parent else {}),
+                }
+
+            def pause_at(target_epoch):
+                def interrupt(_trajectory, epoch, window):
+                    if epoch == target_epoch and window == 0:
+                        raise engine.PauseRequest("synthetic interruption")
+                return interrupt
+
+            with patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                early_parent = runner.run_fit(
+                    request("v5-parent-early", first_tier, frozen_plan=original), data=data,
+                    sampler=lambda: {"rss_bytes": 0}, after_update=pause_at(3),
+                )
+                self.assertEqual((early_parent["status"], early_parent["completed_epoch"]), ("paused", 2))
+                early_child = runner.run_fit(
+                    request("v5-child-early", target_tier, operation="resume",
+                            parent=early_parent["run_dir"]),
+                    data=data, sampler=lambda: {"rss_bytes": 0}, after_update=pause_at(11),
+                )
+                self.assertEqual((early_child["status"], early_child["completed_epoch"]), ("paused", 10))
+                self.assertEqual(early_child["cost"]["status"], "ok")
+                self.assertEqual(early_child["cost"]["epochs"], 400)
+                self.assertEqual(early_child["cost"]["sample_epochs"], 10)
+                published = checkpoints.load_last(Path(early_child["run_dir"]) / "recovery" / "last.pt")
+                self.assertEqual(len(published["ledger"]["trajectory_execution_ids"]), 2)
+                restarted = runner.run_fit(
+                    request("v5-child-restarted", target_tier, operation="resume",
+                            parent=early_child["run_dir"]),
+                    data=data, sampler=lambda: {"rss_bytes": 0}, after_update=pause_at(12),
+                )
+                restarted_evidence = diagnostics.load_run_evidence(
+                    Path(restarted["run_dir"]), resolved_plan=plan, tier_id=target_tier.id,
+                )
+                saved_lineage = restarted_evidence["cohort_identity"]["parent"]
+                self.assertEqual(saved_lineage["run_id"], "v5-child-early")
+                self.assertEqual(saved_lineage["target_plan_sha256"], plan.sha256)
+                self.assertEqual(saved_lineage["continuation_origin"]["run_id"], "v5-parent-early")
+                self.assertEqual(restarted_evidence["cohort_identity"]["continuation_plan_sha256"], original.sha256)
+
+                parent = runner.run_fit(
+                    request("v5-parent-200", first_tier, frozen_plan=original), data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                self.assertEqual(parent["status"], "completed")
+                parent_digest = fx.tree_digest(Path(parent["run_dir"]))
+                with self.assertRaisesRegex(recovery.RecoveryError, r"missing fixed diagnostics at epochs \[110\]"):
+                    runner.run_fit(
+                        request("v5-child-missing-score", plan.tier("300"), operation="resume",
+                                parent=parent["run_dir"]),
+                        data=data, sampler=lambda: {"rss_bytes": 0},
+                    )
+                self.assertFalse((root / "runs" / "v5-child-missing-score").exists())
+                modified = temporal_plan.ExperimentPlan.from_payload({
+                    **plan.snapshot(), "learning_rates": [1e-3, 1e-2],
+                })
+                with self.assertRaisesRegex(recovery.RecoveryError, "may only append higher targets"):
+                    runner.run_fit(
+                        request("v5-child-changed-plan", target_tier, operation="resume",
+                                parent=parent["run_dir"], frozen_plan=modified),
+                        data=data, sampler=lambda: {"rss_bytes": 0},
+                    )
+                self.assertFalse((root / "runs" / "v5-child-changed-plan").exists())
+                wrong_data = temporal_data.from_arrays(
+                    "r0", fx.r0_keys(2), fx.synthetic_signal(2, seed=74),
+                    source_sha256="changed-source",
+                )
+                with self.assertRaisesRegex(runner.RunnerError, "resume data/protocol identity"):
+                    runner.run_fit(
+                        request("v5-child-changed-data", target_tier, operation="resume",
+                                parent=parent["run_dir"]),
+                        data=wrong_data, sampler=lambda: {"rss_bytes": 0},
+                    )
+                self.assertFalse((root / "runs" / "v5-child-changed-data").exists())
+                reference = runner.run_fit(
+                    request("v5-reference-400", target_tier), data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                continued = runner.run_fit(
+                    request("v5-child-400", target_tier, operation="resume",
+                            parent=parent["run_dir"]),
+                    data=data, sampler=lambda: {"rss_bytes": 0},
+                )
+            self.assertEqual(continued["status"], "completed")
+            self.assertEqual(continued["validation"]["MSE"], reference["validation"]["MSE"])
+            self.assertEqual(fx.tree_digest(Path(parent["run_dir"])), parent_digest)
+            child_config = fx.read_json(Path(continued["run_dir"]) / "config.json")
+            self.assertTrue(child_config["parent"]["continuation"])
+            self.assertEqual(child_config["parent"]["completed_epoch"], 200)
+            self.assertEqual(child_config["parent"]["parent_plan_sha256"], original.sha256)
+            self.assertEqual(child_config["parent"]["target_plan_sha256"], plan.sha256)
+            self.assertEqual(child_config["plan"]["tier_id"], "400")
+        finally:
+            if sys.exc_info()[0] is None:
+                shutil.rmtree(root)
 
 
 if __name__ == "__main__":

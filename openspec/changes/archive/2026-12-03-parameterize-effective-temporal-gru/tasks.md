@@ -1,0 +1,29 @@
+# Tasks
+
+- [x] 1. Add the v5 parameterized GRU profile and plan validation.
+  - [x] 1.1 Add a v5 profile/protocol identity without changing v1-v4 identity constants or readers.
+  - [x] 1.2 Validate r0/region/r1 count GRU plans, the allowlisted learning rates, target epochs 200–1200, diagnostics, tail interval, and immutable normalized plan snapshots.
+  - [x] 1.3 Route formal plan/preflight/fit/selection/diagnostics/report resolution through the v5 profile while preserving old profile behavior and requiring research-owned protocol binding.
+- [x] 2. Implement parent-linked continuation to a higher target epoch.
+  - [x] 2.1 Extend parent validation to allow only a strictly larger v5 target epoch while checking model, optimizer, seed, rate, data, keys, split, source, environment, protocol ancestry, and all other plan fields.
+  - [x] 2.2 Restore model, optimizer, RNG, update, history, best-checkpoint and window state from the last complete epoch, including for completed parents, into a non-overwriting child run.
+  - [x] 2.3 Carry parent and child plan hashes, recovery digest, execution IDs, batch/ledger identity, and cumulative costs through child provenance and recovery.
+  - [x] 2.4 Recompute outstanding-work cost and enforce the existing sample, single-fit, batch, RSS, memory, disk, and monitoring stops during extension.
+- [x] 3. Enforce coherent candidate selection and readiness.
+  - [x] 3.1 Record whether each candidate is fresh or continued and validate the continuation parent/target lineage before selection.
+  - [x] 3.2 Reject incomplete or mixed fresh/continued cohorts and require complete candidates at a common target epoch before selection/readiness.
+  - [x] 3.3 Preserve validation MSE selection, tie handling, a/b independence, existing readiness gates, test isolation, and historical profile behavior.
+- [x] 4. Repair public resume model resolution.
+  - [x] 4.1 Add optional model resolution for resume and reject an explicit model that conflicts with the validated parent plan.
+  - [x] 4.2 Exercise formal region resume through the public CLI, including preflight, inherited plan/protocol, and ledger validation, without AttributeError.
+- [x] 5. Add synthetic regression coverage.
+  - [x] 5.1 Verify an interrupted-parent recovery remains equivalent to uninterrupted training and retains replay costs.
+  - [x] 5.2 Verify completed-parent continuation to a higher epoch matches a single uninterrupted trajectory with identical fixed conditions and a distinct child identity.
+  - [x] 5.3 Verify rejection of non-increasing targets, modified data/keys/source/environment/optimizer/seed/rate/protocol, altered non-epoch plan fields, incomplete billing, and ledger replacement.
+  - [x] 5.4 Verify continuation cost-gate, resource-stop, candidate-cohort, selection, readiness, and test-access sentinel behavior using temporary ledgers and synthetic data.
+  - [x] 5.5 Run existing temporal CLI, plan, region-flow, recovery, resource, and saved-evidence regression suites to confirm historical v1-v4 behavior.
+- [x] 6. Support opt-in CUDA for new v5 GRU blocks under D047.
+  - [x] 6.1 Validate the requested device and CUDA build at preflight with a CUDA operation. Keep CPU defaults and historical evidence readable.
+  - [x] 6.2 Run v5 training and prediction on the selected device in deterministic float32. Bind the device and library settings in evidence and preserve CUDA RNG state for recovery.
+  - [x] 6.3 Enforce matching execution identities for recovery, selection, readiness and device-bound reporting. Preserve the cumulative ledger and require fresh cost samples for a new CUDA block.
+  - [x] 6.4 On compatible CUDA hardware, independently exercise synthetic GRU training, checkpoint save and recovery, and prediction. Verify failure on unavailable or incompatible CUDA and rejection of mixed execution identities. Use a temporary ledger and test outputs.

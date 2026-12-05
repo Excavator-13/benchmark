@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "C:\\Users\\zhuzhenyu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-m",
+    "benchmark.multivariate_time_series.effective_temporal_training",
+    "report",
+    "--purpose",
+    "formal",
+    "--output-root",
+    "research/runs",
+    "--plan",
+    "research/phases/P02/t006-region-gru-v5-cuda.json",
+    "--tier",
+    "600",
+    "--data-name",
+    "region",
+    "--data",
+    "dataset/demand/region.parquet",
+    "--block",
+    "research/runs/p02-t006-region-gru-v5-cuda-600-20261203-01",
+    "--run",
+    "research/runs/p02-t006-region-gru-v5-cuda-600-s0-lr1e3-a-20261203-01",
+    "--run-id",
+    "p02-t006-region-gru-v5-cuda-600-test-report-20261203-01",
+    "--diagnostics",
+    "research/reports/p02-t006-execution-20261108-01/diagnosis-region-gru-v5-cuda-600-20261203-01-verified.json"
+  ],
+  "created": "2026-12-03T22:59:26+08:00",
+  "cwd": "E:\\大创\\benchmark",
+  "module": "benchmark.multivariate_time_series.effective_temporal_training",
+  "operation": "report",
+  "python": "C:\\Users\\zhuzhenyu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+}

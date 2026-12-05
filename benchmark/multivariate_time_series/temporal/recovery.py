@@ -54,9 +54,33 @@ def load_parent(
     directory = Path(parent_dir)
     config_doc = _read_json(directory / "config.json")
     provenance = _read_json(directory / "provenance.json")
-    binding = temporal_plan.verify_plan_binding(
-        directory, resolved=resolved_plan, tier_id=tier_id
-    )
+    binding = temporal_plan.verify_plan_binding(directory)
+    parent_plan = binding["plan"] if binding is not None else None
+    parent_tier = binding["tier"] if binding is not None else None
+    target_tier = None
+    extending = False
+    if resolved_plan is not None:
+        target_tier = resolved_plan.tier(tier_id) if tier_id is not None else None
+        if binding is None:
+            raise RecoveryError("a staged resume parent must carry its frozen plan binding")
+        extending = bool(
+            parent_plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            and resolved_plan.scientific_version == parent_plan.scientific_version
+            and target_tier is not None
+            and target_tier.epochs > parent_tier.epochs
+        )
+        if resolved_plan.sha256 != binding["plan_sha256"]:
+            parent_snapshot = parent_plan.snapshot()
+            target_snapshot = resolved_plan.snapshot()
+            parent_tiers = parent_snapshot.pop("tiers")
+            target_tiers = target_snapshot.pop("tiers")
+            if (not extending or parent_snapshot != target_snapshot
+                    or target_tiers[:len(parent_tiers)] != parent_tiers
+                    or resolved_plan.tier_index(target_tier.id) < len(parent_tiers)):
+                raise RecoveryError(
+                    "resume plan differs from the parent frozen plan; "
+                    "a v5 extension may only append higher targets"
+                )
     try:
         if binding is None:
             protocol.validate_protocol_identity(provenance)
@@ -121,8 +145,10 @@ def load_parent(
         actual = protocol.sha256_file(current) if current.is_file() else None
         if actual != entry.get("sha256"):
             raise RecoveryError(f"current source differs from parent: {name}")
-    temporal_engine.temporal_model.set_determinism(parent_config.seed, parent_config.threads)
-    environment = artifacts.capture_environment()
+    temporal_engine.temporal_model.set_determinism(
+        parent_config.seed, parent_config.threads, parent_config.device
+    )
+    environment = artifacts.capture_environment(parent_config.device)
     if any(environment.get(field) != execution["environment"].get(field) for field in checks.ENVIRONMENT_FIELDS):
         raise RecoveryError("current execution environment differs from parent")
     expected_protocol_sha = (
@@ -164,8 +190,6 @@ def load_parent(
                 or float(entries[billing["execution_id"]]["seconds"]) < billing.get("execution_seconds", float("inf"))
                 or fit_spent < billing.get("trajectory_seconds", float("inf"))):
             raise RecoveryError("inherited ledger lost measured execution time")
-    if fit_spent >= protocol.FIT_SECONDS:
-        raise RecoveryError("inherited single-fit trajectory budget is exhausted")
     # Complete-epoch time includes its own checkpoint publication, so the exact
     # final duration is recorded after that publication in this immutable sidecar.
     timing = directory / "epoch-timing.json"
@@ -179,7 +203,22 @@ def load_parent(
         raise RecoveryError(
             f"{directory}: recovery checkpoint records no complete epoch"
         )
-    if completed_epoch >= parent_config.epochs and status_doc.get("state") == "completed":
+    if not extending and fit_spent >= protocol.FIT_SECONDS:
+        raise RecoveryError("inherited single-fit trajectory budget is exhausted")
+    if target_tier is not None and not extending and target_tier.id != binding["tier_id"]:
+        raise RecoveryError("resume tier differs from parent; v5 continuation must increase the target epoch")
+    if extending and target_tier.epochs <= completed_epoch:
+        raise RecoveryError("continuation target must exceed the parent's last complete epoch")
+    if extending:
+        missing_scores = [
+            epoch for epoch in target_tier.diagnostic_epochs
+            if epoch <= completed_epoch and str(epoch) not in payload["scores"]
+        ]
+        if missing_scores:
+            raise RecoveryError(
+                f"continuation parent is missing fixed diagnostics at epochs {missing_scores}"
+            )
+    if completed_epoch >= parent_config.epochs and status_doc.get("state") == "completed" and not extending:
         raise RecoveryError(
             f"{directory}: the parent trajectory already completed all "
             f"{parent_config.epochs} epochs; there is nothing to resume"
@@ -210,6 +249,11 @@ def load_parent(
         "batch_id": bound["batch_id"],
         "trajectory_execution_ids": ids,
         "fit_spent_seconds": fit_spent,
+        "extending": extending,
+        "target_tier": target_tier,
+        "plan_sha256": binding["plan_sha256"] if binding else None,
+        "parent_plan": parent_plan,
+        "parent_tier": parent_tier,
     }
 
 

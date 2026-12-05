@@ -236,8 +236,8 @@ def capture_source(
     )
 
 
-def capture_environment() -> Dict[str, Any]:
-    """Capture interpreter, packages, CPU/thread settings and determinism flags."""
+def capture_environment(device: str = "cpu") -> Dict[str, Any]:
+    """Capture interpreter, packages, device and determinism settings."""
     import pandas
     import pyarrow
 
@@ -246,6 +246,7 @@ def capture_environment() -> Dict[str, Any]:
         "pandas": pandas.__version__,
         "pyarrow": pyarrow.__version__,
     }
+    cuda = None
     try:
         import torch
 
@@ -255,6 +256,21 @@ def capture_environment() -> Dict[str, Any]:
             "num_threads": int(torch.get_num_threads()),
             "default_dtype": str(torch.get_default_dtype()),
         }
+        if device == "cuda" and torch.cuda.is_available():
+            properties = torch.cuda.get_device_properties(torch.cuda.current_device())
+            cuda = {
+                "name": properties.name,
+                "capability": [properties.major, properties.minor],
+                "total_memory_bytes": int(properties.total_memory),
+                "torch_version": torch.__version__,
+                "runtime_version": torch.version.cuda,
+                "cudnn_version": torch.backends.cudnn.version(),
+                "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+                "matmul_allow_tf32": torch.backends.cuda.matmul.allow_tf32,
+                "cudnn_allow_tf32": torch.backends.cudnn.allow_tf32,
+            }
+            if getattr(properties, "uuid", None):
+                cuda["uuid"] = str(properties.uuid)
     except ImportError:  # pragma: no cover - torch is required for fitting
         packages["torch"] = None
         determinism = {"deterministic_algorithms": None, "num_threads": None}
@@ -274,7 +290,7 @@ def capture_environment() -> Dict[str, Any]:
             "VECLIB_MAXIMUM_THREADS",
         )
     }
-    return {
+    result = {
         "python_executable": sys.executable,
         "python_version": sys.version,
         "python_version_info": list(sys.version_info[:3]),
@@ -286,14 +302,17 @@ def capture_environment() -> Dict[str, Any]:
         "packages": packages,
         "thread_environment": thread_variables,
         "determinism": determinism,
-        "device": "cpu",
+        "device": device,
         "threads": 1,
         "repo_root": str(repo_root()),
     }
+    if device == "cuda":
+        result["cuda"] = cuda
+    return result
 
 
-def write_environment(run: nb_artifacts.RunDirectory) -> Dict[str, Any]:
-    environment = capture_environment()
+def write_environment(run: nb_artifacts.RunDirectory, device: str = "cpu") -> Dict[str, Any]:
+    environment = capture_environment(device)
     run.write_json("environment.json", environment)
     return environment
 

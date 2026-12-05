@@ -48,7 +48,7 @@ def predict_test(
     model.load_state_dict({name: tensor for name, tensor in state.items()})
     model.eval()
     prediction, _ = temporal_model.predict(
-        model, inputs, float(scale), config.node_chunk
+        model, inputs, float(scale), config.node_chunk, device=config.device
     )
     return prediction
 

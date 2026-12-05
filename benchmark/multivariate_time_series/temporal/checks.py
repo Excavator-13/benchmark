@@ -38,11 +38,51 @@ ENVIRONMENT_FIELDS = (
     "packages",
     "thread_environment",
     "determinism",
+    "cuda",
 )
 
 
 class CheckError(RuntimeError):
     """Raised when a saved-evidence check cannot be completed."""
+
+
+def v5_cohort_identity(config: Mapping[str, Any], provenance: Mapping[str, Any]) -> Dict[str, Any]:
+    """Read the stable ledger, parent and runtime identities of a plan-bound run."""
+    budget = config.get("budget") or {}
+    ledger = {field: budget.get(field) for field in ("path", "batch_id", "ledger_id")}
+    if not all(isinstance(value, str) and value for value in ledger.values()):
+        raise protocol.ProtocolError("v5 evidence lacks a complete ledger identity")
+    ledger["path"] = str(Path(ledger["path"]).resolve())
+    parent = config.get("parent")
+    provenance_parent = provenance.get("parent")
+    if parent is not None and not isinstance(parent, Mapping):
+        raise protocol.ProtocolError("v5 evidence has a malformed parent lineage")
+    if provenance_parent is not None and parent != provenance_parent:
+        raise protocol.ProtocolError("v5 parent lineage differs between config and provenance")
+    continuation_plan_sha256 = None
+    if parent and parent.get("continuation"):
+        origin = parent.get("continuation_origin") or parent
+        for lineage in (parent, origin):
+            if (not isinstance(lineage, Mapping)
+                    or not all(isinstance(lineage.get(field), str) and lineage[field]
+                        for field in ("run_id", "recovery_sha256", "parent_plan_sha256"))
+                    or type(lineage.get("completed_epoch")) is not int
+                    or lineage["completed_epoch"] < 1):
+                raise protocol.ProtocolError("v5 continuation lacks a complete parent lineage")
+        if (origin["completed_epoch"] != parent.get("continuation_start_epoch", parent["completed_epoch"])
+                or parent["completed_epoch"] < origin["completed_epoch"]
+                or parent.get("target_plan_sha256") != config["plan"]["plan_sha256"]):
+            raise protocol.ProtocolError("v5 continuation has an inconsistent parent lineage")
+        continuation_plan_sha256 = origin["parent_plan_sha256"]
+    device = (config.get("config") or {}).get("device", "cpu")
+    environment = provenance.get("environment") or {}
+    return {
+        "ledger": ledger,
+        "parent": parent,
+        "continuation_plan_sha256": continuation_plan_sha256,
+        "environment": {field: environment.get(field) for field in ENVIRONMENT_FIELDS
+                        if field != "cuda" or device == "cuda"},
+    }
 
 
 # -- report publication ----------------------------------------------------
@@ -678,6 +718,7 @@ def _identity_mismatches(left: Mapping[str, Any], right: Mapping[str, Any]) -> L
     ):
         resources.check_stage_budget()
         record(f"config.{field}", left_config.get(field), right_config.get(field))
+    record("config.device", left_config.get("device", "cpu"), right_config.get("device", "cpu"))
     record(
         "protocol_complete",
         left.get("protocol_complete"),

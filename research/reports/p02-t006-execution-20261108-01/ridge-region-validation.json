@@ -1,0 +1,67 @@
+{
+  "dataset": "region",
+  "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+  "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+  "split": {
+    "validation_starts": [
+      21
+    ],
+    "validation_target_months": [
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ]
+  },
+  "preprocessing": {
+    "definition": "per-node standardization",
+    "training_months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03"
+    ],
+    "ddof": 0,
+    "constant_node_std": 1.0
+  },
+  "selection": {
+    "lambda": 0.0001,
+    "selected_on": "validation",
+    "metric": "validation original-unit MSE",
+    "tie_break": "larger lambda"
+  },
+  "validation": {
+    "MAE": 27.92989489877838,
+    "MSE": 18138.51807131165
+  },
+  "source": {
+    "run_id": "p01-region-sharedridge-002",
+    "package": "research\\archives\\p01-region-sharedridge-002.tar.gz",
+    "selection_sha256": "cdc96e66072134fd313fffe823aa8981910f4785ab7a3c32035e1572d030769e",
+    "provenance_sha256": "fd38842637606966eb99f83ba0941c0ae797f860ee504be82b0444651d899c58",
+    "windows_sha256": "87be0aec42caed0b37c388f405872d61a78d6ab7ab002f0f37f8858666adfccf",
+    "operation": "read saved JSON members only; no extraction, refit or restore audit"
+  }
+}

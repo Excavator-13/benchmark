@@ -1,0 +1,172 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "device": "cuda",
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400,
+      480,
+      600
+    ],
+    "epochs": 600,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 0,
+    "threads": 1
+  },
+  "cost": {
+    "batch_active_seconds": 12284.223308690951,
+    "batch_debited_seconds": 900.0,
+    "batch_effective_used_seconds": 12284.223308690951,
+    "batch_limit_seconds": 43200,
+    "batch_measured_replayed_seconds": 11384.223308690951,
+    "checks": {
+      "batch": {
+        "debited_seconds": 900.0,
+        "deducted_seconds": 54.68606269999873,
+        "effective_used_seconds": 12284.223308690951,
+        "estimated_seconds": 3192.324075850812,
+        "limit": 43200,
+        "measured_replayed_seconds": 11384.223308690951,
+        "projected_fits": 7,
+        "projected_seconds": 34575.80577694664,
+        "projection_fit_seconds": 3192.324075850812,
+        "remaining_fits": 7,
+        "status": "pass",
+        "tier_fit_limit": 7,
+        "tier_fits_completed": 0
+      },
+      "sample_complete": {
+        "required": 10,
+        "status": "pass",
+        "value": 10
+      },
+      "sample_duration": {
+        "limit": 900,
+        "status": "pass",
+        "value": 54.68606269999873
+      },
+      "single_fit": {
+        "estimated_seconds": 3192.324075850812,
+        "limit": 3600,
+        "spent_seconds": 54.68606269999873,
+        "status": "pass",
+        "value": 3247.0101385508106
+      },
+      "steady_state": {
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "median_epoch_seconds": 2.0178553000005195,
+        "status": "pass"
+      }
+    },
+    "deducted_seconds": 54.68606269999873,
+    "epochs": 600,
+    "estimate_definition": "1.3 * (setup + 2*epochs*t), t = median complete-epoch wall time over epochs 6..10",
+    "estimate_seconds": 3192.324075850812,
+    "estimated": {
+      "fit_seconds": 3192.324075850812
+    },
+    "fit_limit_seconds": 3600,
+    "measured": {
+      "epoch_median_seconds": 2.0178553000005195,
+      "sample_seconds": 54.68606269999873
+    },
+    "projected_fits": 7,
+    "reasons": [],
+    "remaining_fits": 7,
+    "sample_epochs": 10,
+    "sample_measured_seconds": 54.68606269999873,
+    "setup_seconds": 34.20754450000095,
+    "spent_seconds": 54.68606269999873,
+    "status": "ok",
+    "steady_state_median_seconds": 2.0178553000005195,
+    "tier_fit_limit": 7,
+    "tier_fits_completed": 0,
+    "unknown": []
+  },
+  "history_epochs": 600,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "plan": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400,
+      480,
+      600
+    ],
+    "epochs": 600,
+    "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+    "tail_end_epoch": 600,
+    "tail_start_epoch": 480,
+    "tier_id": "600",
+    "updates": 11400
+  },
+  "preprocessing_scale": 476.6524640693132,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "93e98f8c6e241bd3786b0739d9c44b2e71e1bf219552b0b7802bf029328b7e55",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 29.732264309237806,
+      "MSE": 12748.000767829175
+    },
+    "saved": {
+      "MAE": 29.732264309237806,
+      "MSE": 12748.000767829175
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v5-parametric-gru",
+  "selected_epoch": 552,
+  "selected_updates": 10488,
+  "status": "completed",
+  "total_updates": 11400,
+  "validation": {
+    "best": {
+      "MAE": 29.732264309237806,
+      "MSE": 12748.000767829175,
+      "epoch": 552
+    },
+    "initial": {
+      "MAE": 106.2419077188939,
+      "MSE": 281907.4357090369
+    }
+  },
+  "warnings": []
+}
