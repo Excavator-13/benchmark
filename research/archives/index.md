@@ -1,6 +1,6 @@
 # 实验与归档索引
 
-更新日期：2026-11-29。研究交接见[当前状态](../state.md)，任务验收见[阶段计划](../phases/P01/plan.md)。运行成功、已封存、已入库和已备份分别记录。
+研究交接见[当前状态](../state.md)，任务验收见 [P01 阶段计划](../phases/P01/plan.md)与 [P02 阶段计划](../phases/P02/plan.md)。运行成功、已封存、已入库和已备份分别记录。
 
 ## 已有运行
 
@@ -367,3 +367,9 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：[r1 执行与验收报告](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/report.md)、冻结选择、七条完整拟合轨迹及恢复记录、a/b 诊断、[四窗口测试报告](../runs/p02-t006-r1-gru-v5-cuda-600-test-report-20261204-01/report.json)和[保存产物复算](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/recompute-r1-test-20261204-01.json)。原 T006 累计账本保留于[原批次目录](../reports/p02-t006-execution-20261108-01/ledger.json)。
 
 存储：r1 计划、研究记录、预检、选模、诊断、测试报告、复算、精选可读运行证据及累计账本纳入本次 Git 证据提交，身份从 Git 历史追溯。同批补入 [region v4 CPU 历史执行记录](../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)及其可读运行证据。完整 epoch 历史、预测与标签数组、checkpoint 及模型权重留在本地工作区，未封存，异地备份未核验。
+
+## P02-T006 基线误差与发布图覆盖补查（2026-12-05）
+
+对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。同口径四窗口简单基线及覆盖结果见 [results.json](../analyses/p02-t006-baseline-followup-20261205-01/results.json)。
+
+存储：补查产物已写入当前工作区，未提交、未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组按原运行目录定位，当前检出缺少对应展开文件。

@@ -1,0 +1,2255 @@
+{
+  "r0": {
+    "identity": {
+      "windows": {
+        "array_shape": [
+          4,
+          2335,
+          3
+        ],
+        "forecast_origins": [
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09"
+        ],
+        "horizon": 3,
+        "input_length": 6,
+        "input_months": [
+          [
+            "2023-01",
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06"
+          ],
+          [
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07"
+          ],
+          [
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08"
+          ],
+          [
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ]
+        ],
+        "starts": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "target_month_multiplicities": {
+          "2023-07": 1,
+          "2023-08": 2,
+          "2023-09": 3,
+          "2023-10": 3,
+          "2023-11": 2,
+          "2023-12": 1
+        },
+        "target_months": [
+          [
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ],
+          [
+            "2023-08",
+            "2023-09",
+            "2023-10"
+          ],
+          [
+            "2023-09",
+            "2023-10",
+            "2023-11"
+          ],
+          [
+            "2023-10",
+            "2023-11",
+            "2023-12"
+          ]
+        ],
+        "true_observed_history": true
+      },
+      "node_keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "source_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946"
+    },
+    "GRU_source": "saved formal report",
+    "Ridge_source": "research/archives/p01-r0-sharedridge-002.tar.gz",
+    "coverage": {
+      "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+      "source": "raw_graph_parquet",
+      "source_path": "dataset/graph/r0.parquet",
+      "source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "graph_columns": [
+        "r0_id",
+        "row_id",
+        "col_id"
+      ],
+      "directed_source_rows": 60804,
+      "self_loop_rows": 0,
+      "non-self rows used": 60804,
+      "covered_nodes": 314,
+      "nodes": 2335,
+      "coverage_fraction": 0.13447537473233404,
+      "key_columns": [
+        "r0_id",
+        "skill_id"
+      ],
+      "node_keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "used_for_forecasting": false,
+      "bundle": "r0-neighbors.npz",
+      "bundle_sha256": "631d5ef78af3b859fbc4b9d153a5cf6a35f0669dbfb2fbe91ecfd9d900337615",
+      "groups": {
+        "has_nonself_neighbor": {
+          "nodes": 314,
+          "fraction": 0.13447537473233404,
+          "elements": 3768
+        },
+        "no_nonself_neighbor": {
+          "nodes": 2021,
+          "fraction": 0.8655246252676659,
+          "elements": 24252
+        }
+      }
+    },
+    "metrics": {
+      "LastValue": {
+        "MAE": 189.8750892219843,
+        "MSE": 856109.6095645967,
+        "RMSE": 925.2619140354782,
+        "negative_prediction_ratio": 0.0,
+        "elements": 28020,
+        "absolute_error_sum": 5320300.0,
+        "squared_error_sum": 23988191260.0,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.2716049382716049,
+            "MSE": 0.7839506172839507,
+            "RMSE": 0.8854098583616238,
+            "negative_prediction_ratio": 0.0,
+            "elements": 324,
+            "absolute_error_sum": 88.0,
+            "squared_error_sum": 254.0,
+            "status": "ok",
+            "nodes": 27,
+            "absolute_error_contribution_fraction": 1.6540420652970696e-05,
+            "squared_error_contribution_fraction": 1.0588543223079171e-08
+          },
+          "low": {
+            "MAE": 2.6073573573573574,
+            "MSE": 434.99624624624624,
+            "RMSE": 20.856563625061685,
+            "negative_prediction_ratio": 0.0,
+            "elements": 1332,
+            "absolute_error_sum": 3473.0,
+            "squared_error_sum": 579415.0,
+            "status": "ok",
+            "nodes": 111,
+            "absolute_error_contribution_fraction": 0.0006527827378155367,
+            "squared_error_contribution_fraction": 2.4154176266143377e-05
+          },
+          "medium": {
+            "MAE": 2.8430232558139537,
+            "MSE": 81.46188630490956,
+            "RMSE": 9.025623873445511,
+            "negative_prediction_ratio": 0.0,
+            "elements": 1548,
+            "absolute_error_sum": 4401.0,
+            "squared_error_sum": 126103.0,
+            "status": "ok",
+            "nodes": 129,
+            "absolute_error_contribution_fraction": 0.0008272089919741368,
+            "squared_error_contribution_fraction": 5.256878212834459e-06
+          },
+          "high": {
+            "MAE": 214.06906834300452,
+            "MSE": 966613.6963249516,
+            "RMSE": 983.1651419395175,
+            "negative_prediction_ratio": 0.0,
+            "elements": 24816,
+            "absolute_error_sum": 5312338.0,
+            "squared_error_sum": 23987485488.0,
+            "status": "ok",
+            "nodes": 2068,
+            "absolute_error_contribution_fraction": 0.9985034678495573,
+            "squared_error_contribution_fraction": 0.9999705783569778
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 99.26671974522293,
+            "MSE": 362871.3091825902,
+            "RMSE": 602.3880055102278,
+            "negative_prediction_ratio": 0.0,
+            "elements": 3768,
+            "absolute_error_sum": 374037.0,
+            "squared_error_sum": 1367299093.0,
+            "status": "ok",
+            "nodes": 314,
+            "absolute_error_contribution_fraction": 0.07030374227017273,
+            "squared_error_contribution_fraction": 0.05699884072876948
+          },
+          "no_nonself_neighbor": {
+            "MAE": 203.9527873989774,
+            "MSE": 932743.368258288,
+            "RMSE": 965.7863988782861,
+            "negative_prediction_ratio": 0.0,
+            "elements": 24252,
+            "absolute_error_sum": 4946263.0,
+            "squared_error_sum": 22620892167.0,
+            "status": "ok",
+            "nodes": 2021,
+            "absolute_error_contribution_fraction": 0.9296962577298272,
+            "squared_error_contribution_fraction": 0.9430011592712305
+          }
+        },
+        "windows": [
+          {
+            "MAE": 183.0549607423269,
+            "MSE": 889303.0012847966,
+            "RMSE": 943.0286322719987,
+            "negative_prediction_ratio": 0.0,
+            "elements": 7005,
+            "absolute_error_sum": 1282300.0,
+            "squared_error_sum": 6229567524.0,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 163.71763026409707,
+            "MSE": 391688.85538900783,
+            "RMSE": 625.850505623354,
+            "negative_prediction_ratio": 0.0,
+            "elements": 7005,
+            "absolute_error_sum": 1146842.0,
+            "squared_error_sum": 2743780432.0,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 228.59286224125626,
+            "MSE": 1025642.77958601,
+            "RMSE": 1012.7402330242489,
+            "negative_prediction_ratio": 0.0,
+            "elements": 7005,
+            "absolute_error_sum": 1601293.0,
+            "squared_error_sum": 7184627671.0,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 184.13490364025697,
+            "MSE": 1117803.8019985724,
+            "RMSE": 1057.2624092431229,
+            "negative_prediction_ratio": 0.0,
+            "elements": 7005,
+            "absolute_error_sum": 1289865.0,
+            "squared_error_sum": 7830215633.0,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 170.75802997858673,
+            "MSE": 634055.112633833,
+            "RMSE": 796.2757767468711,
+            "negative_prediction_ratio": 0.0,
+            "elements": 9340,
+            "absolute_error_sum": 1594880.0,
+            "squared_error_sum": 5922074752.0,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 250.64614561027838,
+            "MSE": 1424302.9495717345,
+            "RMSE": 1193.4416406225043,
+            "negative_prediction_ratio": 0.0,
+            "elements": 9340,
+            "absolute_error_sum": 2341035.0,
+            "squared_error_sum": 13302989549.0,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 148.2210920770878,
+            "MSE": 509970.7664882227,
+            "RMSE": 714.1223750088095,
+            "negative_prediction_ratio": 0.0,
+            "elements": 9340,
+            "absolute_error_sum": 1384385.0,
+            "squared_error_sum": 4763126959.0,
+            "status": "ok"
+          }
+        }
+      },
+      "Ridge": {
+        "MAE": 274.76543143961925,
+        "MSE": 2496115.5113300625,
+        "RMSE": 1579.9099693748574,
+        "negative_prediction_ratio": 0.004782298358315489,
+        "elements": 28020,
+        "absolute_error_sum": 7698927.388938131,
+        "squared_error_sum": 69941156627.46835,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.2571324921514277,
+            "MSE": 0.3855762665386172,
+            "RMSE": 0.6209478774733168,
+            "negative_prediction_ratio": 0.08641975308641975,
+            "elements": 324,
+            "absolute_error_sum": 83.31092745706258,
+            "squared_error_sum": 124.92671035851198,
+            "status": "ok",
+            "nodes": 27,
+            "absolute_error_contribution_fraction": 1.0821108350335172e-05,
+            "squared_error_contribution_fraction": 1.7861687793342679e-09
+          },
+          "low": {
+            "MAE": 1.9197457353500886,
+            "MSE": 203.04805544893583,
+            "RMSE": 14.249493164633465,
+            "negative_prediction_ratio": 0.06531531531531531,
+            "elements": 1332,
+            "absolute_error_sum": 2557.101319486318,
+            "squared_error_sum": 270460.0098579825,
+            "status": "ok",
+            "nodes": 111,
+            "absolute_error_contribution_fraction": 0.0003321373472310413,
+            "squared_error_contribution_fraction": 3.866965073205028e-06
+          },
+          "medium": {
+            "MAE": 2.606679847261658,
+            "MSE": 72.75802157928555,
+            "RMSE": 8.529831274959989,
+            "negative_prediction_ratio": 0.00516795865633075,
+            "elements": 1548,
+            "absolute_error_sum": 4035.1404035610467,
+            "squared_error_sum": 112629.41740473403,
+            "status": "ok",
+            "nodes": 129,
+            "absolute_error_contribution_fraction": 0.000524117217855407,
+            "squared_error_contribution_fraction": 1.6103453650993885e-06
+          },
+          "high": {
+            "MAE": 309.97146342229314,
+            "MSE": 2818374.170418858,
+            "RMSE": 1678.8014088684993,
+            "negative_prediction_ratio": 0.0004432624113475177,
+            "elements": 24816,
+            "absolute_error_sum": 7692251.836287626,
+            "squared_error_sum": 69940773413.11438,
+            "status": "ok",
+            "nodes": 2068,
+            "absolute_error_contribution_fraction": 0.9991329243265632,
+            "squared_error_contribution_fraction": 0.9999945209033929
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 151.7717051258508,
+            "MSE": 1521067.4084515711,
+            "RMSE": 1233.3156159116656,
+            "negative_prediction_ratio": 0.001326963906581741,
+            "elements": 3768,
+            "absolute_error_sum": 571875.7849142058,
+            "squared_error_sum": 5731381995.04552,
+            "status": "ok",
+            "nodes": 314,
+            "absolute_error_contribution_fraction": 0.0742799296608357,
+            "squared_error_contribution_fraction": 0.08194577086525624
+          },
+          "no_nonself_neighbor": {
+            "MAE": 293.8747981207292,
+            "MSE": 2647607.3986649695,
+            "RMSE": 1627.1470120013648,
+            "negative_prediction_ratio": 0.005319148936170213,
+            "elements": 24252,
+            "absolute_error_sum": 7127051.604023925,
+            "squared_error_sum": 64209774632.42284,
+            "status": "ok",
+            "nodes": 2021,
+            "absolute_error_contribution_fraction": 0.9257200703391643,
+            "squared_error_contribution_fraction": 0.9180542291347438
+          }
+        },
+        "windows": [
+          {
+            "MAE": 269.8284248972531,
+            "MSE": 2273062.264641776,
+            "RMSE": 1507.667823043848,
+            "negative_prediction_ratio": 0.003997144896502498,
+            "elements": 7005,
+            "absolute_error_sum": 1890148.1164052582,
+            "squared_error_sum": 15922801163.815643,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 270.16055988427485,
+            "MSE": 1962966.078517551,
+            "RMSE": 1401.0589132929247,
+            "negative_prediction_ratio": 0.004425410421127766,
+            "elements": 7005,
+            "absolute_error_sum": 1892474.7219893453,
+            "squared_error_sum": 13750577380.015446,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 255.44529812897852,
+            "MSE": 2289010.727253306,
+            "RMSE": 1512.9476948174072,
+            "negative_prediction_ratio": 0.004996431120628123,
+            "elements": 7005,
+            "absolute_error_sum": 1789394.3133934946,
+            "squared_error_sum": 16034520144.40941,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 303.6274428479704,
+            "MSE": 3459422.9749076185,
+            "RMSE": 1859.9524120008066,
+            "negative_prediction_ratio": 0.005710206995003569,
+            "elements": 7005,
+            "absolute_error_sum": 2126910.237150033,
+            "squared_error_sum": 24233257939.227867,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 217.03714097976652,
+            "MSE": 1368243.6821031107,
+            "RMSE": 1169.7194886395246,
+            "negative_prediction_ratio": 0.005460385438972162,
+            "elements": 9340,
+            "absolute_error_sum": 2027126.8967510192,
+            "squared_error_sum": 12779395990.843054,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 308.8787036117089,
+            "MSE": 3015962.7969044857,
+            "RMSE": 1736.652756570664,
+            "negative_prediction_ratio": 0.0046038543897216275,
+            "elements": 9340,
+            "absolute_error_sum": 2884927.091733361,
+            "squared_error_sum": 28169092523.087894,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 298.38044972738226,
+            "MSE": 3104140.0549825924,
+            "RMSE": 1761.8569905025188,
+            "negative_prediction_ratio": 0.004282655246252677,
+            "elements": 9340,
+            "absolute_error_sum": 2786873.4004537505,
+            "squared_error_sum": 28992668113.537415,
+            "status": "ok"
+          }
+        }
+      },
+      "GRU": {
+        "MAE": 181.90783423043604,
+        "MSE": 979142.0527334302,
+        "RMSE": 989.5160699723023,
+        "negative_prediction_ratio": 0.04172019985724482,
+        "elements": 28020,
+        "absolute_error_sum": 5097057.5151368175,
+        "squared_error_sum": 27435560317.590714,
+        "status": "ok",
+        "activity_groups": {
+          "high": {
+            "MAE": 204.48076311495473,
+            "MSE": 1105529.1467560516,
+            "RMSE": 1051.4414614024176,
+            "absolute_error_contribution_fraction": 0.9955537292626582,
+            "absolute_error_sum": 5074394.6174607165,
+            "elements": 24816,
+            "negative_prediction_ratio": 0.0026595744680851063,
+            "nodes": 2068,
+            "squared_error_contribution_fraction": 0.9999726992383655,
+            "squared_error_sum": 27434811305.898174,
+            "status": "ok"
+          },
+          "inactive": {
+            "MAE": 5.636442973538601,
+            "MSE": 82.00398407557906,
+            "RMSE": 9.055605119238528,
+            "absolute_error_contribution_fraction": 0.0003582866228217334,
+            "absolute_error_sum": 1826.2075234265067,
+            "elements": 324,
+            "negative_prediction_ratio": 0.5648148148148148,
+            "nodes": 27,
+            "squared_error_contribution_fraction": 9.684253039823036e-07,
+            "squared_error_sum": 26569.290840487614,
+            "status": "ok"
+          },
+          "low": {
+            "MAE": 7.254174734130952,
+            "MSE": 376.3871561792938,
+            "RMSE": 19.400699888903333,
+            "absolute_error_contribution_fraction": 0.001895713500812451,
+            "absolute_error_sum": 9662.560745862429,
+            "elements": 1332,
+            "negative_prediction_ratio": 0.45795795795795796,
+            "nodes": 111,
+            "squared_error_contribution_fraction": 1.8273645087881546e-05,
+            "squared_error_sum": 501347.69203081937,
+            "status": "ok"
+          },
+          "medium": {
+            "MAE": 7.218429849361543,
+            "MSE": 142.82603983573577,
+            "RMSE": 11.95098488977941,
+            "absolute_error_contribution_fraction": 0.0021922706137075497,
+            "absolute_error_sum": 11174.12940681167,
+            "elements": 1548,
+            "negative_prediction_ratio": 0.20025839793281655,
+            "nodes": 129,
+            "squared_error_contribution_fraction": 8.058691242546297e-06,
+            "squared_error_sum": 221094.70966571898,
+            "status": "ok"
+          }
+        },
+        "neighbor_groups": {
+          "coverage_available": false,
+          "has_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          },
+          "no_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          }
+        },
+        "windows": [
+          {
+            "MAE": 212.2445990630545,
+            "MSE": 1341066.854854866,
+            "RMSE": 1158.044409707532,
+            "absolute_error_sum": 1486773.4164366967,
+            "elements": 7005,
+            "forecast_origin": "2023-06",
+            "negative_prediction_ratio": 0.042112776588151324,
+            "squared_error_sum": 9394173318.258335,
+            "start": 24,
+            "status": "ok",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 163.90219536242702,
+            "MSE": 686627.2411187021,
+            "RMSE": 828.6297370470735,
+            "absolute_error_sum": 1148134.8785138014,
+            "elements": 7005,
+            "forecast_origin": "2023-07",
+            "negative_prediction_ratio": 0.04139900071377588,
+            "squared_error_sum": 4809823824.036509,
+            "start": 25,
+            "status": "ok",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 172.66149655276809,
+            "MSE": 734659.7451318458,
+            "RMSE": 857.1229463337485,
+            "absolute_error_sum": 1209493.7833521403,
+            "elements": 7005,
+            "forecast_origin": "2023-08",
+            "negative_prediction_ratio": 0.041113490364025694,
+            "squared_error_sum": 5146291514.64858,
+            "start": 26,
+            "status": "ok",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 178.8230459434945,
+            "MSE": 1154214.369828307,
+            "RMSE": 1074.3436925994897,
+            "absolute_error_sum": 1252655.4368341789,
+            "elements": 7005,
+            "forecast_origin": "2023-09",
+            "negative_prediction_ratio": 0.04225553176302641,
+            "squared_error_sum": 8085271660.647291,
+            "start": 27,
+            "status": "ok",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 172.18763315092372,
+            "MSE": 721199.5589354326,
+            "RMSE": 849.2346901389701,
+            "absolute_error_sum": 1608232.4936296274,
+            "elements": 9340,
+            "negative_prediction_ratio": 0.051177730192719484,
+            "squared_error_sum": 6736003880.456941,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 207.82764327744837,
+            "MSE": 1292236.5990186266,
+            "RMSE": 1136.7658505684567,
+            "absolute_error_sum": 1941110.1882113677,
+            "elements": 9340,
+            "negative_prediction_ratio": 0.07398286937901499,
+            "squared_error_sum": 12069489834.833973,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 165.708226262936,
+            "MSE": 923990.0002462311,
+            "RMSE": 961.243985804973,
+            "absolute_error_sum": 1547714.8332958221,
+            "elements": 9340,
+            "negative_prediction_ratio": 0.0,
+            "squared_error_sum": 8630066602.299799,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "GRU_minus_baseline": {
+      "LastValue": {
+        "overall": {
+          "MAE": -7.967254991548259,
+          "MSE": 123032.4431688335
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.062034529743986676,
+            "MSE": 0.9391609864556607
+          },
+          "low": {
+            "MAE": 0.2208979566688947,
+            "MSE": -2.786128050291957
+          },
+          "medium": {
+            "MAE": 0.2417248182302523,
+            "MSE": 3.390139531253354
+          },
+          "high": {
+            "MAE": -8.491912296191416,
+            "MSE": 123030.89999636596
+          }
+        }
+      },
+      "Ridge": {
+        "overall": {
+          "MAE": -92.85759720918321,
+          "MSE": -1516973.4585966324
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.06220187708670393,
+            "MSE": 0.9437674564642792
+          },
+          "low": {
+            "MAE": 0.2535852757450432,
+            "MSE": 8.240102861271836
+          },
+          "medium": {
+            "MAE": 0.25478190589759536,
+            "MSE": 3.870995441148642
+          },
+          "high": {
+            "MAE": -93.42816626791254,
+            "MSE": -1516986.5134623912
+          }
+        }
+      }
+    }
+  },
+  "region": {
+    "identity": {
+      "windows": {
+        "array_shape": [
+          4,
+          16345,
+          3
+        ],
+        "forecast_origins": [
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09"
+        ],
+        "horizon": 3,
+        "input_length": 6,
+        "input_months": [
+          [
+            "2023-01",
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06"
+          ],
+          [
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07"
+          ],
+          [
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08"
+          ],
+          [
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ]
+        ],
+        "starts": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "target_month_multiplicities": {
+          "2023-07": 1,
+          "2023-08": 2,
+          "2023-09": 3,
+          "2023-10": 3,
+          "2023-11": 2,
+          "2023-12": 1
+        },
+        "target_months": [
+          [
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ],
+          [
+            "2023-08",
+            "2023-09",
+            "2023-10"
+          ],
+          [
+            "2023-09",
+            "2023-10",
+            "2023-11"
+          ],
+          [
+            "2023-10",
+            "2023-11",
+            "2023-12"
+          ]
+        ],
+        "true_observed_history": true
+      },
+      "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f"
+    },
+    "GRU_source": "saved formal report",
+    "Ridge_source": "research/archives/p01-region-sharedridge-002.tar.gz",
+    "coverage": {
+      "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+      "source": "raw_graph_parquet",
+      "source_path": "dataset/graph/region.parquet",
+      "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+      "graph_columns": [
+        "region_id",
+        "row_id",
+        "col_id"
+      ],
+      "directed_source_rows": 218840,
+      "self_loop_rows": 0,
+      "non-self rows used": 218840,
+      "covered_nodes": 2185,
+      "nodes": 16345,
+      "coverage_fraction": 0.1336800244723157,
+      "key_columns": [
+        "region_id",
+        "skill_id"
+      ],
+      "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "used_for_forecasting": false,
+      "bundle": "region-neighbors.npz",
+      "bundle_sha256": "cda2978c32a2b4d71c9324ccf02f1cf7d7a7b27e37d4215ca325e3c6e9be784e",
+      "groups": {
+        "has_nonself_neighbor": {
+          "nodes": 2185,
+          "fraction": 0.1336800244723157,
+          "elements": 26220
+        },
+        "no_nonself_neighbor": {
+          "nodes": 14160,
+          "fraction": 0.8663199755276844,
+          "elements": 169920
+        }
+      }
+    },
+    "metrics": {
+      "LastValue": {
+        "MAE": 35.30985010706638,
+        "MSE": 37576.60246762517,
+        "RMSE": 193.84685312799166,
+        "negative_prediction_ratio": 0.0,
+        "elements": 196140,
+        "absolute_error_sum": 6925674.0,
+        "squared_error_sum": 7370274808.0,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.23610081541882877,
+            "MSE": 33.06819866567828,
+            "RMSE": 5.750495514795076,
+            "negative_prediction_ratio": 0.0,
+            "elements": 16188,
+            "absolute_error_sum": 3822.0,
+            "squared_error_sum": 535308.0,
+            "status": "ok",
+            "nodes": 1349,
+            "absolute_error_contribution_fraction": 0.0005518596457182362,
+            "squared_error_contribution_fraction": 7.263067035423898e-05
+          },
+          "low": {
+            "MAE": 0.8860196418255344,
+            "MSE": 10.504506065857885,
+            "RMSE": 3.2410655756799933,
+            "negative_prediction_ratio": 0.0,
+            "elements": 34620,
+            "absolute_error_sum": 30674.0,
+            "squared_error_sum": 363666.0,
+            "status": "ok",
+            "nodes": 2885,
+            "absolute_error_contribution_fraction": 0.004429027413071999,
+            "squared_error_contribution_fraction": 4.934225784976999e-05
+          },
+          "medium": {
+            "MAE": 3.245321959273528,
+            "MSE": 292.65166941845536,
+            "RMSE": 17.107064897826728,
+            "negative_prediction_ratio": 0.0,
+            "elements": 21804,
+            "absolute_error_sum": 70761.0,
+            "squared_error_sum": 6380977.0,
+            "status": "ok",
+            "nodes": 1817,
+            "absolute_error_contribution_fraction": 0.010217200520844613,
+            "squared_error_contribution_fraction": 0.0008657719238736966
+          },
+          "high": {
+            "MAE": 55.213530535587076,
+            "MSE": 59605.8776714591,
+            "RMSE": 244.14314995809139,
+            "negative_prediction_ratio": 0.0,
+            "elements": 123528,
+            "absolute_error_sum": 6820417.0,
+            "squared_error_sum": 7362994857.0,
+            "status": "ok",
+            "nodes": 10294,
+            "absolute_error_contribution_fraction": 0.9848019124203652,
+            "squared_error_contribution_fraction": 0.9990122551479222
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 20.9140350877193,
+            "MSE": 19051.31868802441,
+            "RMSE": 138.02651443843828,
+            "negative_prediction_ratio": 0.0,
+            "elements": 26220,
+            "absolute_error_sum": 548366.0,
+            "squared_error_sum": 499525576.0,
+            "status": "ok",
+            "nodes": 2185,
+            "absolute_error_contribution_fraction": 0.07917871964519266,
+            "squared_error_contribution_fraction": 0.06777570565724284
+          },
+          "no_nonself_neighbor": {
+            "MAE": 37.53123822975518,
+            "MSE": 40435.20028248588,
+            "RMSE": 201.0850573326767,
+            "negative_prediction_ratio": 0.0,
+            "elements": 169920,
+            "absolute_error_sum": 6377308.0,
+            "squared_error_sum": 6870749232.0,
+            "status": "ok",
+            "nodes": 14160,
+            "absolute_error_contribution_fraction": 0.9208212803548074,
+            "squared_error_contribution_fraction": 0.9322242943427571
+          }
+        },
+        "windows": [
+          {
+            "MAE": 33.87910676047721,
+            "MSE": 33566.5147751606,
+            "RMSE": 183.21166659129707,
+            "negative_prediction_ratio": 0.0,
+            "elements": 49035,
+            "absolute_error_sum": 1661262.0,
+            "squared_error_sum": 1645934052.0,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 31.734149077189763,
+            "MSE": 19050.15046395432,
+            "RMSE": 138.0222824907425,
+            "negative_prediction_ratio": 0.0,
+            "elements": 49035,
+            "absolute_error_sum": 1556084.0,
+            "squared_error_sum": 934124128.0,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 40.93673906393393,
+            "MSE": 44217.631548893645,
+            "RMSE": 210.27988859825288,
+            "negative_prediction_ratio": 0.0,
+            "elements": 49035,
+            "absolute_error_sum": 2007333.0,
+            "squared_error_sum": 2168211563.0,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 34.68940552666463,
+            "MSE": 53472.1130824921,
+            "RMSE": 231.24037943770136,
+            "negative_prediction_ratio": 0.0,
+            "elements": 49035,
+            "absolute_error_sum": 1700995.0,
+            "squared_error_sum": 2622005065.0,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 31.353869684918937,
+            "MSE": 25451.782655246254,
+            "RMSE": 159.53614842801696,
+            "negative_prediction_ratio": 0.0,
+            "elements": 65380,
+            "absolute_error_sum": 2049916.0,
+            "squared_error_sum": 1664037550.0,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 42.40010706638115,
+            "MSE": 57807.59190884062,
+            "RMSE": 240.4320941738865,
+            "negative_prediction_ratio": 0.0,
+            "elements": 65380,
+            "absolute_error_sum": 2772119.0,
+            "squared_error_sum": 3779460359.0,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 32.17557356989905,
+            "MSE": 29470.43283878862,
+            "RMSE": 171.66954546100663,
+            "negative_prediction_ratio": 0.0,
+            "elements": 65380,
+            "absolute_error_sum": 2103639.0,
+            "squared_error_sum": 1926776899.0,
+            "status": "ok"
+          }
+        }
+      },
+      "Ridge": {
+        "MAE": 47.59835336707471,
+        "MSE": 106400.63100721544,
+        "RMSE": 326.19109584293597,
+        "negative_prediction_ratio": 0.009839910268175793,
+        "elements": 196140,
+        "absolute_error_sum": 9335941.029418033,
+        "squared_error_sum": 20869419765.755238,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.14798270029157962,
+            "MSE": 14.27549141822336,
+            "RMSE": 3.7782921298151844,
+            "negative_prediction_ratio": 0.022115147022485793,
+            "elements": 16188,
+            "absolute_error_sum": 2395.5439523200907,
+            "squared_error_sum": 231091.65507819975,
+            "status": "ok",
+            "nodes": 1349,
+            "absolute_error_contribution_fraction": 0.0002565937321981371,
+            "squared_error_contribution_fraction": 1.1073218981267486e-05
+          },
+          "low": {
+            "MAE": 0.8155918722272697,
+            "MSE": 8.955276284893474,
+            "RMSE": 2.992536764167397,
+            "negative_prediction_ratio": 0.039341421143847484,
+            "elements": 34620,
+            "absolute_error_sum": 28235.79061650808,
+            "squared_error_sum": 310031.6649830121,
+            "status": "ok",
+            "nodes": 2885,
+            "absolute_error_contribution_fraction": 0.003024418269945755,
+            "squared_error_contribution_fraction": 1.4855787485368663e-05
+          },
+          "medium": {
+            "MAE": 2.919524551938557,
+            "MSE": 412.12297640350926,
+            "RMSE": 20.300812210439002,
+            "negative_prediction_ratio": 0.007200513667217024,
+            "elements": 21804,
+            "absolute_error_sum": 63657.3133304683,
+            "squared_error_sum": 8985929.377502115,
+            "status": "ok",
+            "nodes": 1817,
+            "absolute_error_contribution_fraction": 0.0068185213606085145,
+            "squared_error_contribution_fraction": 0.00043057878361559357
+          },
+          "high": {
+            "MAE": 74.81423144160625,
+            "MSE": 168867.72807021625,
+            "RMSE": 410.935187189192,
+            "negative_prediction_ratio": 0.0004290525225050191,
+            "elements": 123528,
+            "absolute_error_sum": 9241652.381518736,
+            "squared_error_sum": 20859892713.057674,
+            "status": "ok",
+            "nodes": 10294,
+            "absolute_error_contribution_fraction": 0.9899004666372476,
+            "squared_error_contribution_fraction": 0.9995434922099178
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 27.52639642508485,
+            "MSE": 69811.63426627296,
+            "RMSE": 264.2189135286741,
+            "negative_prediction_ratio": 0.008161708619374524,
+            "elements": 26220,
+            "absolute_error_sum": 721742.1142657248,
+            "squared_error_sum": 1830461050.461677,
+            "status": "ok",
+            "nodes": 2185,
+            "absolute_error_contribution_fraction": 0.07730791272047222,
+            "squared_error_contribution_fraction": 0.08771020330259935
+          },
+          "no_nonself_neighbor": {
+            "MAE": 50.695615084465096,
+            "MSE": 112046.60260883688,
+            "RMSE": 334.73362933657694,
+            "negative_prediction_ratio": 0.010098870056497174,
+            "elements": 169920,
+            "absolute_error_sum": 8614198.91515231,
+            "squared_error_sum": 19038958715.293564,
+            "status": "ok",
+            "nodes": 14160,
+            "absolute_error_contribution_fraction": 0.922692087279528,
+            "squared_error_contribution_fraction": 0.9122897966974008
+          }
+        },
+        "windows": [
+          {
+            "MAE": 46.109533742679304,
+            "MSE": 85555.94118666646,
+            "RMSE": 292.4994721134834,
+            "negative_prediction_ratio": 0.0035484857754665036,
+            "elements": 49035,
+            "absolute_error_sum": 2260980.9870722797,
+            "squared_error_sum": 4195235576.0881896,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 45.97334780064528,
+            "MSE": 79234.0983898904,
+            "RMSE": 281.4855207464327,
+            "negative_prediction_ratio": 0.007994289793004997,
+            "elements": 49035,
+            "absolute_error_sum": 2254303.109404641,
+            "squared_error_sum": 3885244014.5482755,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 45.971375967522725,
+            "MSE": 106198.02166752152,
+            "RMSE": 325.88037938409474,
+            "negative_prediction_ratio": 0.012521668196186397,
+            "elements": 49035,
+            "absolute_error_sum": 2254206.4205674767,
+            "squared_error_sum": 5207419992.466918,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 52.33915595745154,
+            "MSE": 154614.4627847834,
+            "RMSE": 393.21045609798244,
+            "negative_prediction_ratio": 0.015295197308045273,
+            "elements": 49035,
+            "absolute_error_sum": 2566450.512373636,
+            "squared_error_sum": 7581520182.651854,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 39.88330491160885,
+            "MSE": 60505.163899839376,
+            "RMSE": 245.9779744201488,
+            "negative_prediction_ratio": 0.009207708779443255,
+            "elements": 65380,
+            "absolute_error_sum": 2607570.475120987,
+            "squared_error_sum": 3955827615.771498,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 51.590888529884126,
+            "MSE": 123006.19725179438,
+            "RMSE": 350.7223934278996,
+            "negative_prediction_ratio": 0.011058427653716733,
+            "elements": 65380,
+            "absolute_error_sum": 3373012.292083824,
+            "squared_error_sum": 8042145176.322316,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 51.32086665973115,
+            "MSE": 135690.53187001258,
+            "RMSE": 368.36195768566085,
+            "negative_prediction_ratio": 0.00925359437136739,
+            "elements": 65380,
+            "absolute_error_sum": 3355358.2622132227,
+            "squared_error_sum": 8871446973.661423,
+            "status": "ok"
+          }
+        }
+      },
+      "GRU": {
+        "MAE": 42.44332296676087,
+        "MSE": 52152.005986368546,
+        "RMSE": 228.36813697704972,
+        "negative_prediction_ratio": 0.578805954930152,
+        "elements": 196140,
+        "absolute_error_sum": 8324833.366700476,
+        "squared_error_sum": 10229094454.166327,
+        "status": "ok",
+        "activity_groups": {
+          "high": {
+            "MAE": 58.25214608540479,
+            "MSE": 82602.32139456573,
+            "RMSE": 287.40619581798467,
+            "absolute_error_contribution_fraction": 0.8643741904097603,
+            "absolute_error_sum": 7195771.101637883,
+            "elements": 123528,
+            "negative_prediction_ratio": 0.33488763681108735,
+            "nodes": 10294,
+            "squared_error_contribution_fraction": 0.997517385624681,
+            "squared_error_sum": 10203699557.227917,
+            "status": "ok"
+          },
+          "inactive": {
+            "MAE": 15.414670819326894,
+            "MSE": 258.09854432013657,
+            "RMSE": 16.0654456620455,
+            "absolute_error_contribution_fraction": 0.029974496813521843,
+            "absolute_error_sum": 249532.69122326374,
+            "elements": 16188,
+            "negative_prediction_ratio": 0.9995675809241413,
+            "nodes": 1349,
+            "squared_error_contribution_fraction": 0.00040845250321768455,
+            "squared_error_sum": 4178099.2354543707,
+            "status": "ok"
+          },
+          "low": {
+            "MAE": 15.401621295961942,
+            "MSE": 245.3268950097331,
+            "RMSE": 15.662914639674607,
+            "absolute_error_contribution_fraction": 0.06404982607808478,
+            "absolute_error_sum": 533204.1292662024,
+            "elements": 34620,
+            "negative_prediction_ratio": 0.9976603119584055,
+            "nodes": 2885,
+            "squared_error_contribution_fraction": 0.0008302999980391872,
+            "squared_error_sum": 8493217.10523696,
+            "status": "ok"
+          },
+          "medium": {
+            "MAE": 15.883573865947831,
+            "MSE": 583.5434139478468,
+            "RMSE": 24.1566432673881,
+            "absolute_error_contribution_fraction": 0.041601486698633054,
+            "absolute_error_sum": 346325.4445731265,
+            "elements": 21804,
+            "negative_prediction_ratio": 0.9832599523023299,
+            "nodes": 1817,
+            "squared_error_contribution_fraction": 0.0012438618740622262,
+            "squared_error_sum": 12723580.597718852,
+            "status": "ok"
+          }
+        },
+        "neighbor_groups": {
+          "coverage_available": false,
+          "has_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          },
+          "no_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          }
+        },
+        "windows": [
+          {
+            "MAE": 47.97034159661368,
+            "MSE": 57822.930160376825,
+            "RMSE": 240.46398932143006,
+            "absolute_error_sum": 2352225.700189952,
+            "elements": 49035,
+            "forecast_origin": "2023-06",
+            "negative_prediction_ratio": 0.58401142041399,
+            "squared_error_sum": 2835347380.4140778,
+            "start": 24,
+            "status": "ok",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 38.30929783999992,
+            "MSE": 35478.12032688183,
+            "RMSE": 188.35636524121458,
+            "absolute_error_sum": 1878496.419584396,
+            "elements": 49035,
+            "forecast_origin": "2023-07",
+            "negative_prediction_ratio": 0.5781992454369328,
+            "squared_error_sum": 1739669630.2286506,
+            "start": 25,
+            "status": "ok",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 39.45102606951777,
+            "MSE": 47117.61526988322,
+            "RMSE": 217.06592378787423,
+            "absolute_error_sum": 1934481.063318804,
+            "elements": 49035,
+            "forecast_origin": "2023-08",
+            "negative_prediction_ratio": 0.5710206995003569,
+            "squared_error_sum": 2310412264.7587237,
+            "start": 26,
+            "status": "ok",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 44.042626360912074,
+            "MSE": 68189.35818833228,
+            "RMSE": 261.13092154766406,
+            "absolute_error_sum": 2159630.1836073236,
+            "elements": 49035,
+            "forecast_origin": "2023-09",
+            "negative_prediction_ratio": 0.581992454369328,
+            "squared_error_sum": 3343665178.7648735,
+            "start": 27,
+            "status": "ok",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 40.087019535283346,
+            "MSE": 33741.89444754963,
+            "RMSE": 183.6896688644999,
+            "absolute_error_sum": 2620889.337216825,
+            "elements": 65380,
+            "negative_prediction_ratio": 0.5759100642398287,
+            "squared_error_sum": 2206045058.980795,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 46.52280546982793,
+            "MSE": 62796.57182740377,
+            "RMSE": 250.5924416805179,
+            "absolute_error_sum": 3041661.02161735,
+            "elements": 65380,
+            "negative_prediction_ratio": 0.5865249311716121,
+            "squared_error_sum": 4105639866.075659,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 40.7201438951713,
+            "MSE": 59917.55168415222,
+            "RMSE": 244.78061950275438,
+            "absolute_error_sum": 2662283.0078662992,
+            "elements": 65380,
+            "negative_prediction_ratio": 0.573982869379015,
+            "squared_error_sum": 3917409529.109872,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "GRU_minus_baseline": {
+      "LastValue": {
+        "overall": {
+          "MAE": 7.133472859694486,
+          "MSE": 14575.403518743376
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 1.2527311676520023,
+            "MSE": 18.572403566097535
+          },
+          "low": {
+            "MAE": 2.5620991601213543,
+            "MSE": 41.44769606014561
+          },
+          "medium": {
+            "MAE": 1.4049375169426253,
+            "MSE": 32.33712449127588
+          },
+          "high": {
+            "MAE": 1.9137050149785007,
+            "MSE": 14483.046294625863
+          }
+        }
+      },
+      "Ridge": {
+        "overall": {
+          "MAE": -5.155030400313841,
+          "MSE": -54248.6250208469
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 1.2600038098855086,
+            "MSE": 20.123419906067966
+          },
+          "low": {
+            "MAE": 2.5745301246542995,
+            "MSE": 41.72114530566916
+          },
+          "medium": {
+            "MAE": 1.4411549466842979,
+            "MSE": 19.056037627290387
+          },
+          "high": {
+            "MAE": -10.43071928153795,
+            "MSE": -54329.52562368593
+          }
+        }
+      }
+    }
+  },
+  "r1": {
+    "identity": {
+      "windows": {
+        "array_shape": [
+          4,
+          32690,
+          3
+        ],
+        "forecast_origins": [
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09"
+        ],
+        "horizon": 3,
+        "input_length": 6,
+        "input_months": [
+          [
+            "2023-01",
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06"
+          ],
+          [
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07"
+          ],
+          [
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08"
+          ],
+          [
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ]
+        ],
+        "starts": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "target_month_multiplicities": {
+          "2023-07": 1,
+          "2023-08": 2,
+          "2023-09": 3,
+          "2023-10": 3,
+          "2023-11": 2,
+          "2023-12": 1
+        },
+        "target_months": [
+          [
+            "2023-07",
+            "2023-08",
+            "2023-09"
+          ],
+          [
+            "2023-08",
+            "2023-09",
+            "2023-10"
+          ],
+          [
+            "2023-09",
+            "2023-10",
+            "2023-11"
+          ],
+          [
+            "2023-10",
+            "2023-11",
+            "2023-12"
+          ]
+        ],
+        "true_observed_history": true
+      },
+      "node_keys_sha256": "0fccfb892e0dab994cab689123a56503cff25174cce93f86e7e67136bfd62b88",
+      "source_sha256": "cde2c6a8ba7f9487a4e3208f434ccfd318856049ccfd52cbc28f7656ac58e1da"
+    },
+    "GRU_source": "saved formal report",
+    "Ridge_source": "research/reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/ridge-r1-validation.json",
+    "coverage": {
+      "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+      "source": "raw_graph_parquet",
+      "source_path": "dataset/graph/r1.parquet",
+      "source_sha256": "68a510bbf6afc8ab660e7246681296fe69f9784bd6c8bbc046234444aecc72fa",
+      "graph_columns": [
+        "r1_id",
+        "row_id",
+        "col_id"
+      ],
+      "directed_source_rows": 200736,
+      "self_loop_rows": 0,
+      "unique_nonself_edges": 200736,
+      "duplicate_nonself_rows": 0,
+      "reverse_edge_symmetric": true,
+      "node_keys_sha256": "0fccfb892e0dab994cab689123a56503cff25174cce93f86e7e67136bfd62b88",
+      "key_columns": [
+        "r1_id",
+        "skill_id"
+      ],
+      "used_for_forecasting": false,
+      "bundle": "r1-neighbors.npz",
+      "bundle_sha256": "9fb7e12b43c1c44569b57fe36c16e3bbf242e4e447cacaa94875baeb06f96a77",
+      "groups": {
+        "has_nonself_neighbor": {
+          "nodes": 3756,
+          "fraction": 0.1148975221780361,
+          "elements": 45072
+        },
+        "no_nonself_neighbor": {
+          "nodes": 28934,
+          "fraction": 0.8851024778219639,
+          "elements": 347208
+        }
+      }
+    },
+    "metrics": {
+      "LastValue": {
+        "MAE": 18.581232792903027,
+        "MSE": 34275.466906291425,
+        "RMSE": 185.1363467995721,
+        "negative_prediction_ratio": 0.0,
+        "elements": 392280,
+        "absolute_error_sum": 7289046.0,
+        "squared_error_sum": 13445580158.0,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.062884557463104,
+            "MSE": 0.39307688997891654,
+            "RMSE": 0.6269584435821217,
+            "negative_prediction_ratio": 0.0,
+            "elements": 92964,
+            "absolute_error_sum": 5846.0,
+            "squared_error_sum": 36542.0,
+            "status": "ok",
+            "nodes": 7747,
+            "absolute_error_contribution_fraction": 0.0008020253953672401,
+            "squared_error_contribution_fraction": 2.7177704175344073e-06
+          },
+          "low": {
+            "MAE": 0.7099850558439516,
+            "MSE": 61.756115305961934,
+            "RMSE": 7.858505920718132,
+            "negative_prediction_ratio": 0.0,
+            "elements": 101712,
+            "absolute_error_sum": 72214.0,
+            "squared_error_sum": 6281338.0,
+            "status": "ok",
+            "nodes": 8476,
+            "absolute_error_contribution_fraction": 0.00990719498820559,
+            "squared_error_contribution_fraction": 0.0004671674949081807
+          },
+          "medium": {
+            "MAE": 2.5827961509715993,
+            "MSE": 92.09648262331838,
+            "RMSE": 9.596691233092704,
+            "negative_prediction_ratio": 0.0,
+            "elements": 42816,
+            "absolute_error_sum": 110585.0,
+            "squared_error_sum": 3943203.0,
+            "status": "ok",
+            "nodes": 3568,
+            "absolute_error_contribution_fraction": 0.015171395543394842,
+            "squared_error_contribution_fraction": 0.0002932713169430498
+          },
+          "high": {
+            "MAE": 45.871779466108485,
+            "MSE": 86798.19543504664,
+            "RMSE": 294.6153346909265,
+            "negative_prediction_ratio": 0.0,
+            "elements": 154788,
+            "absolute_error_sum": 7100401.0,
+            "squared_error_sum": 13435319075.0,
+            "status": "ok",
+            "nodes": 12899,
+            "absolute_error_contribution_fraction": 0.9741193840730323,
+            "squared_error_contribution_fraction": 0.9992368434177312
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 11.81880102946397,
+            "MSE": 28037.257343805468,
+            "RMSE": 167.44329590582439,
+            "negative_prediction_ratio": 0.0,
+            "elements": 45072,
+            "absolute_error_sum": 532697.0,
+            "squared_error_sum": 1263695263.0,
+            "status": "ok",
+            "nodes": 3756,
+            "absolute_error_contribution_fraction": 0.07308185460758514,
+            "squared_error_contribution_fraction": 0.09398592311750212
+          },
+          "no_nonself_neighbor": {
+            "MAE": 19.459082164005437,
+            "MSE": 35085.26559007857,
+            "RMSE": 187.31061259330335,
+            "negative_prediction_ratio": 0.0,
+            "elements": 347208,
+            "absolute_error_sum": 6756349.0,
+            "squared_error_sum": 12181884895.0,
+            "status": "ok",
+            "nodes": 28934,
+            "absolute_error_contribution_fraction": 0.9269181453924149,
+            "squared_error_contribution_fraction": 0.9060140768824979
+          }
+        },
+        "windows": [
+          {
+            "MAE": 17.5781380646477,
+            "MSE": 34821.58248190068,
+            "RMSE": 186.60541921900523,
+            "negative_prediction_ratio": 0.0,
+            "elements": 98070,
+            "absolute_error_sum": 1723888.0,
+            "squared_error_sum": 3414952594.0,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 16.912898949729787,
+            "MSE": 13432.00079535026,
+            "RMSE": 115.89650898689857,
+            "negative_prediction_ratio": 0.0,
+            "elements": 98070,
+            "absolute_error_sum": 1658648.0,
+            "squared_error_sum": 1317276318.0,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 21.45737738350158,
+            "MSE": 33145.656276129295,
+            "RMSE": 182.05948554285573,
+            "negative_prediction_ratio": 0.0,
+            "elements": 98070,
+            "absolute_error_sum": 2104325.0,
+            "squared_error_sum": 3250594511.0,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 18.376516773733048,
+            "MSE": 55702.62807178546,
+            "RMSE": 236.01404210721333,
+            "negative_prediction_ratio": 0.0,
+            "elements": 98070,
+            "absolute_error_sum": 1802185.0,
+            "squared_error_sum": 5462756735.0,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 16.435943713673907,
+            "MSE": 20563.43762618538,
+            "RMSE": 143.3995733124244,
+            "negative_prediction_ratio": 0.0,
+            "elements": 130760,
+            "absolute_error_sum": 2149164.0,
+            "squared_error_sum": 2688875104.0,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 21.932861731416335,
+            "MSE": 49842.264553380235,
+            "RMSE": 223.25381195710912,
+            "negative_prediction_ratio": 0.0,
+            "elements": 130760,
+            "absolute_error_sum": 2867941.0,
+            "squared_error_sum": 6517374513.0,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 17.374892933618845,
+            "MSE": 32420.698539308658,
+            "RMSE": 180.05748676272435,
+            "negative_prediction_ratio": 0.0,
+            "elements": 130760,
+            "absolute_error_sum": 2271941.0,
+            "squared_error_sum": 4239330541.0,
+            "status": "ok"
+          }
+        }
+      },
+      "Ridge": {
+        "MAE": 27.471490535680584,
+        "MSE": 140831.82693641746,
+        "RMSE": 375.2756679248169,
+        "negative_prediction_ratio": 0.013373100846334252,
+        "elements": 392280,
+        "absolute_error_sum": 10776516.30733678,
+        "squared_error_sum": 55245509070.61784,
+        "status": "ok",
+        "activity_groups": {
+          "inactive": {
+            "MAE": 0.05406942916383746,
+            "MSE": 0.22166534783315966,
+            "RMSE": 0.47081349580609905,
+            "negative_prediction_ratio": 0.02024439568004819,
+            "elements": 92964,
+            "absolute_error_sum": 5026.510412786985,
+            "squared_error_sum": 20606.897395961856,
+            "status": "ok",
+            "nodes": 7747,
+            "absolute_error_contribution_fraction": 0.00046643184768020794,
+            "squared_error_contribution_fraction": 3.730058378070331e-07
+          },
+          "low": {
+            "MAE": 0.6801349425460036,
+            "MSE": 87.50445693999323,
+            "RMSE": 9.354381697364783,
+            "negative_prediction_ratio": 0.030507708038382885,
+            "elements": 101712,
+            "absolute_error_sum": 69177.88527623912,
+            "squared_error_sum": 8900253.324280592,
+            "status": "ok",
+            "nodes": 8476,
+            "absolute_error_contribution_fraction": 0.006419318015520655,
+            "squared_error_contribution_fraction": 0.0001611036530209867
+          },
+          "medium": {
+            "MAE": 2.5286330067093563,
+            "MSE": 125.0417555149961,
+            "RMSE": 11.182207094978883,
+            "negative_prediction_ratio": 0.0038303437967115096,
+            "elements": 42816,
+            "absolute_error_sum": 108265.9508152678,
+            "squared_error_sum": 5353787.804130073,
+            "status": "ok",
+            "nodes": 3568,
+            "absolute_error_contribution_fraction": 0.010046470281083235,
+            "squared_error_contribution_fraction": 9.690901385824081e-05
+          },
+          "high": {
+            "MAE": 68.44229501532733,
+            "MSE": 356818.5803976537,
+            "RMSE": 597.3429336634474,
+            "negative_prediction_ratio": 0.0006266635656510841,
+            "elements": 154788,
+            "absolute_error_sum": 10594045.960832488,
+            "squared_error_sum": 55231234422.59202,
+            "status": "ok",
+            "nodes": 12899,
+            "absolute_error_contribution_fraction": 0.9830677798557161,
+            "squared_error_contribution_fraction": 0.9997416143272826
+          }
+        },
+        "neighbor_groups": {
+          "has_nonself_neighbor": {
+            "MAE": 17.028632059891653,
+            "MSE": 127778.51611928067,
+            "RMSE": 357.46120925113075,
+            "negative_prediction_ratio": 0.014088569400070998,
+            "elements": 45072,
+            "absolute_error_sum": 767514.5042034365,
+            "squared_error_sum": 5759233278.528218,
+            "status": "ok",
+            "nodes": 3756,
+            "absolute_error_contribution_fraction": 0.07122102192532327,
+            "squared_error_contribution_fraction": 0.10424799002515209
+          },
+          "no_nonself_neighbor": {
+            "MAE": 28.827105951283794,
+            "MSE": 142526.31215896414,
+            "RMSE": 377.52657146082333,
+            "negative_prediction_ratio": 0.01328022395797332,
+            "elements": 347208,
+            "absolute_error_sum": 10009001.803133344,
+            "squared_error_sum": 49486275792.08962,
+            "status": "ok",
+            "nodes": 28934,
+            "absolute_error_contribution_fraction": 0.9287789780746769,
+            "squared_error_contribution_fraction": 0.8957520099748478
+          }
+        },
+        "windows": [
+          {
+            "MAE": 26.01410049478025,
+            "MSE": 108351.27966369913,
+            "RMSE": 329.16755560610636,
+            "negative_prediction_ratio": 0.004833282349342306,
+            "elements": 98070,
+            "absolute_error_sum": 2551202.835523099,
+            "squared_error_sum": 10626009996.618973,
+            "status": "ok",
+            "start": 24,
+            "forecast_origin": "2023-06",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 26.52896155994157,
+            "MSE": 101410.24049253351,
+            "RMSE": 318.44974563113334,
+            "negative_prediction_ratio": 0.011359233200774957,
+            "elements": 98070,
+            "absolute_error_sum": 2601695.26018347,
+            "squared_error_sum": 9945302285.102762,
+            "status": "ok",
+            "start": 25,
+            "forecast_origin": "2023-07",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 26.987141184432314,
+            "MSE": 139667.835993682,
+            "RMSE": 373.7216022571909,
+            "negative_prediction_ratio": 0.016743142653206894,
+            "elements": 98070,
+            "absolute_error_sum": 2646628.935957277,
+            "squared_error_sum": 13697224675.900394,
+            "status": "ok",
+            "start": 26,
+            "forecast_origin": "2023-08",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 30.355758903568216,
+            "MSE": 213897.9515957551,
+            "RMSE": 462.49102866515705,
+            "negative_prediction_ratio": 0.020556745182012847,
+            "elements": 98070,
+            "absolute_error_sum": 2976989.275672935,
+            "squared_error_sum": 20976972112.9957,
+            "status": "ok",
+            "start": 27,
+            "forecast_origin": "2023-09",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 23.35226496930393,
+            "MSE": 78712.41392104734,
+            "RMSE": 280.55732733444574,
+            "negative_prediction_ratio": 0.010308962985622514,
+            "elements": 130760,
+            "absolute_error_sum": 3053542.167386182,
+            "squared_error_sum": 10292435244.31615,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 29.123115698010814,
+            "MSE": 154238.56118237352,
+            "RMSE": 392.73217487541496,
+            "negative_prediction_ratio": 0.014278066687060264,
+            "elements": 130760,
+            "absolute_error_sum": 3808138.608671894,
+            "squared_error_sum": 20168234260.20716,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 29.939090939727016,
+            "MSE": 189544.50570583143,
+            "RMSE": 435.36709304428535,
+            "negative_prediction_ratio": 0.015532272866319976,
+            "elements": 130760,
+            "absolute_error_sum": 3914835.5312787048,
+            "squared_error_sum": 24784839566.094517,
+            "status": "ok"
+          }
+        }
+      },
+      "GRU": {
+        "MAE": 32.74873165206085,
+        "MSE": 39002.597106827365,
+        "RMSE": 197.49075195266073,
+        "negative_prediction_ratio": 0.7965917201998572,
+        "elements": 392280,
+        "absolute_error_sum": 12846672.45247043,
+        "squared_error_sum": 15299938793.066238,
+        "status": "ok",
+        "activity_groups": {
+          "high": {
+            "MAE": 52.057909280568566,
+            "MSE": 98161.22857443582,
+            "RMSE": 313.3069239171644,
+            "absolute_error_contribution_fraction": 0.6272394420837824,
+            "absolute_error_sum": 8057939.6617206475,
+            "elements": 154788,
+            "negative_prediction_ratio": 0.48705972039176165,
+            "nodes": 12899,
+            "squared_error_contribution_fraction": 0.9930876491784141,
+            "squared_error_sum": 15194180248.579773,
+            "status": "ok"
+          },
+          "inactive": {
+            "MAE": 20.05816140583053,
+            "MSE": 402.63057083073215,
+            "RMSE": 20.06565650136402,
+            "absolute_error_contribution_fraction": 0.14514940922098843,
+            "absolute_error_sum": 1864686.9169316292,
+            "elements": 92964,
+            "negative_prediction_ratio": 0.9999031883309668,
+            "nodes": 7747,
+            "squared_error_contribution_fraction": 0.002446424714043373,
+            "squared_error_sum": 37430148.386708185,
+            "status": "ok"
+          },
+          "low": {
+            "MAE": 20.164086380800217,
+            "MSE": 467.2443420261011,
+            "RMSE": 21.615835445943354,
+            "absolute_error_contribution_fraction": 0.15964675378405524,
+            "absolute_error_sum": 2050929.5539639518,
+            "elements": 101712,
+            "negative_prediction_ratio": 0.9991544753814693,
+            "nodes": 8476,
+            "squared_error_contribution_fraction": 0.0031061795186851536,
+            "squared_error_sum": 47524356.5161588,
+            "status": "ok"
+          },
+          "medium": {
+            "MAE": 20.392290729031224,
+            "MSE": 485.8940485705453,
+            "RMSE": 22.04300452684582,
+            "absolute_error_contribution_fraction": 0.06796439491117404,
+            "absolute_error_sum": 873116.3198542009,
+            "elements": 42816,
+            "negative_prediction_ratio": 0.9929699177877429,
+            "nodes": 3568,
+            "squared_error_contribution_fraction": 0.001359746588857246,
+            "squared_error_sum": 20804039.583596468,
+            "status": "ok"
+          }
+        },
+        "neighbor_groups": {
+          "coverage_available": false,
+          "has_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          },
+          "no_nonself_neighbor": {
+            "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+            "status": "unavailable"
+          }
+        },
+        "windows": [
+          {
+            "MAE": 33.9610363277675,
+            "MSE": 41842.18389586522,
+            "RMSE": 204.55362107737233,
+            "absolute_error_sum": 3330558.832664159,
+            "elements": 98070,
+            "forecast_origin": "2023-06",
+            "negative_prediction_ratio": 0.7993576017130621,
+            "squared_error_sum": 4103462974.6675024,
+            "start": 24,
+            "status": "ok",
+            "target_months": [
+              "2023-07",
+              "2023-08",
+              "2023-09"
+            ]
+          },
+          {
+            "MAE": 32.37214248319256,
+            "MSE": 21239.363156041727,
+            "RMSE": 145.73730873061203,
+            "absolute_error_sum": 3174736.0133266947,
+            "elements": 98070,
+            "forecast_origin": "2023-07",
+            "negative_prediction_ratio": 0.7965534822065872,
+            "squared_error_sum": 2082944344.7130122,
+            "start": 25,
+            "status": "ok",
+            "target_months": [
+              "2023-08",
+              "2023-09",
+              "2023-10"
+            ]
+          },
+          {
+            "MAE": 30.567538741431555,
+            "MSE": 31167.681859834734,
+            "RMSE": 176.54371090422546,
+            "absolute_error_sum": 2997758.5243721926,
+            "elements": 98070,
+            "forecast_origin": "2023-08",
+            "negative_prediction_ratio": 0.7924645661262364,
+            "squared_error_sum": 3056614559.9939923,
+            "start": 26,
+            "status": "ok",
+            "target_months": [
+              "2023-09",
+              "2023-10",
+              "2023-11"
+            ]
+          },
+          {
+            "MAE": 34.09420905585177,
+            "MSE": 61761.15951556774,
+            "RMSE": 248.51792594412126,
+            "absolute_error_sum": 3343619.082107383,
+            "elements": 98070,
+            "forecast_origin": "2023-09",
+            "negative_prediction_ratio": 0.7979912307535434,
+            "squared_error_sum": 6056916913.691729,
+            "start": 27,
+            "status": "ok",
+            "target_months": [
+              "2023-10",
+              "2023-11",
+              "2023-12"
+            ]
+          }
+        ],
+        "horizons": {
+          "h1": {
+            "MAE": 31.49763420823933,
+            "MSE": 20742.50644435739,
+            "RMSE": 144.02259004877462,
+            "absolute_error_sum": 4118630.649069375,
+            "elements": 130760,
+            "negative_prediction_ratio": 0.7973921688589782,
+            "squared_error_sum": 2712290142.664172,
+            "status": "ok"
+          },
+          "h2": {
+            "MAE": 33.95633730427113,
+            "MSE": 44417.36719775923,
+            "RMSE": 210.7542815644779,
+            "absolute_error_sum": 4440130.665906493,
+            "elements": 130760,
+            "negative_prediction_ratio": 0.7948149281125727,
+            "squared_error_sum": 5808014934.778997,
+            "status": "ok"
+          },
+          "h3": {
+            "MAE": 32.792223443672086,
+            "MSE": 51847.91767836545,
+            "RMSE": 227.70137829702622,
+            "absolute_error_sum": 4287911.137494562,
+            "elements": 130760,
+            "negative_prediction_ratio": 0.7975680636280208,
+            "squared_error_sum": 6779633715.623066,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "GRU_minus_baseline": {
+      "LastValue": {
+        "overall": {
+          "MAE": 14.16749885915782,
+          "MSE": 4727.130200535939
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 4.738556431456177,
+            "MSE": 95.32376462401393
+          },
+          "low": {
+            "MAE": 5.044140802396124,
+            "MSE": 105.13668429733556
+          },
+          "medium": {
+            "MAE": 1.9438444984556973,
+            "MSE": 42.981637054135994
+          },
+          "high": {
+            "MAE": 2.44095712684982,
+            "MSE": 4483.688114560449
+          }
+        }
+      },
+      "Ridge": {
+        "overall": {
+          "MAE": 5.277241116380264,
+          "MSE": -101829.2298295901
+        },
+        "activity_groups": {
+          "inactive": {
+            "MAE": 4.7406454739442285,
+            "MSE": 95.36438638042272
+          },
+          "low": {
+            "MAE": 5.0518804646877555,
+            "MSE": 98.46054652767974
+          },
+          "medium": {
+            "MAE": 1.9497562175969543,
+            "MSE": 39.38577490431935
+          },
+          "high": {
+            "MAE": -6.46504103984868,
+            "MSE": -102062.44053740248
+          }
+        }
+      }
+    }
+  },
+  "r1_seed2_history": {
+    "a": {
+      "status": "unavailable",
+      "file": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01/history.json"
+    },
+    "b": {
+      "status": "unavailable",
+      "file": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01/history.json"
+    }
+  }
+}
