@@ -318,6 +318,20 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 存储：上述交付已在本机仓库工作区生成；本轮未 commit、push 或封存，异地备份未核验。旧模型、预测与 checkpoint 的存储事实仍见对应历史条目，本次方案交付不代表它们已迁移或补做核验。
 
+## P02-T009 构图审计软件交付与研究侧回收（2026-11-07）
+
+对象：新增 `benchmark/occupation_skill_graph/`、README 使用说明、[归档变更与独立验证](../../openspec/changes/archive/2026-11-07-add-occupation-skill-graph-audit/verification.md)及[研究侧回收核对](../reports/p02-t009-software-acceptance-20261107-01/report.md)。软件接受决定见 D050；真实图与预测产物尚未产生。
+
+已核对本地保存：实现提交 `67c25073460a7e90bae2e9b8de3dd73de602196b`、修复提交 `3039f9c1176ccfcfb156b6aafdf7a92456530a6d` 和归档提交 `4bacc5e621d8ff16240d2021a55cac064cd24f2d` 在当前历史中；归档提交保存独立 PASS、验证清单及主规格。软件验证开发产物据其报告使用 scratch／临时 fixture，不能作为真实图实验保存。远端备份未核验。
+
+回收报告随图审计记录提交 `7e41819` 入库。OpenSpec 的归档属于软件流程。研究实验未封存，恢复未核验。
+
+## P02-T009 真实构图与审计（2026-11-07）
+
+对象：[真实 run](../runs/p02-t009-occupation-20261107-01/summary.md)、同 run 的 report／command／provenance、完整 `artifacts/` 数值与身份材料、[研究侧审计](../reports/p02-t009-20261107-01/report.md)及其预检／检查／分析脚本与 JSON。接受及冻结决定见 D051，不能以冻结身份代替实验封存或预测结论。
+
+存储：run 的 summary／report／command／provenance 以及研究审计报告、预检／检查／分析脚本与 JSON 随 `7e41819` 入库。run manifest 和 saved-only check 记录文件校验；完整数值产物、protocol 快照、environment、manifest、status／supervisor 等仍在本地 run 目录，受通用规则忽略，未修改忽略规则或强制入库。未制作研究封存包。完整图数组尚无已提交或异地副本的依据，备份及恢复未核验。后续跨机器使用须显式携带完整产物或按冻结来源重现，不能假设仅同步 Git 即可取得数组。
+
 ## P02-T006 软件修复交付与旧预实验限制（2026-11-08）
 
 对象：`fix-effective-temporal-training-acceptance` 实现、测试、README、主规格和独立验收交付批次；研究侧接受见 [D039](../decisions.md#d039-t006-软件修复研究侧验收与完成状态纠正)，内容核对和旧实验限制见[收尾报告](../reports/p02-t006-software-closeout-20261108-01/report.md)。
@@ -372,4 +386,4 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。[本机复算](../analyses/p02-t006-baseline-followup-20261205-01/results.json)包含同口径简单基线及覆盖结果。[原 Windows 执行机回传](../analyses/p02-t006-baseline-followup-20261205-01/results-windows.json)补齐 r1 seed 2 逐轮轨迹、三粒度 GRU 覆盖组误差和逐节点配对计数。
 
-存储：原有本机补查产物的提交身份可从 Git 历史追溯。Windows 回传文件已保存于当前工作区，未提交、未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组仍按 Windows 原运行目录定位。
+存储：本机补查产物由 `230667e` 保存，Windows 回传文件由 `151562a` 保存，两次提交分别经 PR #22 和 #23 合入 `my-change`。未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组仍按 Windows 原运行目录定位。
