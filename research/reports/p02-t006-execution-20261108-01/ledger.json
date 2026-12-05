@@ -1,0 +1,2049 @@
+{
+  "batch_id": "p02-t006-effective-20261108-01",
+  "created": "2026-11-08T13:08:45+08:00",
+  "debit_registry": [
+    {
+      "debit_id": "p02-t006-v2-preparation-20261128",
+      "reason": "Conservative prior preparation and read-only auxiliary work allowance per P02 v2 protocol, not measured training time",
+      "seconds": 900.0
+    }
+  ],
+  "entries": [
+    {
+      "execution_id": "p02-t006-r0-gru-s0-lr1e3-a-20261108-01@327f75e5b78547378f662f48affb1349",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-08T13:08:58+08:00",
+      "run_id": "p02-t006-r0-gru-s0-lr1e3-a-20261108-01",
+      "seconds": 14.324121999999988,
+      "status": "finished"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-s0-lr3e3-a-20261108-01@a64348c74f5b43acb1baca5af9714718",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-08T13:09:29+08:00",
+      "run_id": "p02-t006-r0-gru-s0-lr3e3-a-20261108-01",
+      "seconds": 13.727369417001682,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_select@69479fae8fd74f35a7d8079e82cce732",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-08T13:09:44+08:00",
+      "run_id": "run_select",
+      "seconds": 0.48004512499937846,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-s1-a-20261108-01@a8c5fb731c1144ca9b8bae419dc5f1cc",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-08T13:10:22+08:00",
+      "run_id": "p02-t006-r0-gru-s1-a-20261108-01",
+      "seconds": 13.722609500000544,
+      "status": "finished"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-s2-a-20261108-01@ec098b56aba6446eab875c91e84af090",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-08T13:10:51+08:00",
+      "run_id": "p02-t006-r0-gru-s2-a-20261108-01",
+      "seconds": 13.72162995799954,
+      "status": "finished"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-s0-b-20261108-01@08360a6897e64ed783bf53f0358d806b",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-08T13:11:20+08:00",
+      "run_id": "p02-t006-r0-gru-s0-b-20261108-01",
+      "seconds": 13.843645832999755,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_diagnose@9b172bd189634621b9dd76df787052b5",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-08T13:11:39+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.05689495799924771,
+      "status": "failed"
+    },
+    {
+      "debit_id": "p02-t006-v2-preparation-20261128",
+      "execution_id": "budget-debit:p02-t006-v2-preparation-20261128",
+      "kind": "budget-debit",
+      "reason": "Conservative prior preparation and read-only auxiliary work allowance per P02 v2 protocol, not measured training time",
+      "recorded": "2026-11-28T15:32:59+08:00",
+      "run_id": null,
+      "seconds": 900.0,
+      "status": "registered"
+    },
+    {
+      "execution_id": "run_preflight@2e4bc0b8cbc64e08b3d9b4a2d81fe298",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T16:08:37+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.0562494000005245,
+      "status": "fail"
+    },
+    {
+      "execution_id": "run_preflight@f935b291518c4140adc6061174274e09",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T16:23:08+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.068460700000287,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s0-lr1e3-a-20261128-01@085184b110764ed597b6e80911c5c328",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T16:30:05+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s0-lr1e3-a-20261128-01",
+      "seconds": 10.688926900000297,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@8421fa6ed3d243b6a1eacfc96052c38c",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T16:30:53+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.4952539000005345,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s0-lr1e3-a-20261128-02@0c8925620c2b4d508f290e66b57cfc88",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T16:32:41+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s0-lr1e3-a-20261128-02",
+      "seconds": 90.77825740000117,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@e77fce87679346b7be8e2a242f0099b7",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T16:44:08+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.4698255000002973,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s0-lr3e3-a-20261128-01@54e1b8e4625b4db3902e37362068116a",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T16:45:49+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s0-lr3e3-a-20261128-01",
+      "seconds": 54.931774900000164,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_select@9f0011bc6dd942289fd1ce4c764d2ae4",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-28T16:48:43+08:00",
+      "run_id": "run_select",
+      "seconds": 4.552358399998411,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "run_preflight@0f0c6508264b4e86b9fd353ff8be3389",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T16:51:38+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.5147579000004043,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s1-a-20261128-01@0306267b61384ddcb667813877800e2d",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-c4jwplzz.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-11-28T16:53:13+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s1-a-20261128-01",
+      "seconds": 78.6995208999997,
+      "status": "paused"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s1-a-resume-20261128-01@d229f264e114438c9b33900a30077455",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T16:57:01+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s1-a-resume-20261128-01",
+      "seconds": 47.325755999998364,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@24f76b7811ce421e8b3649c6001fc28b",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T17:00:33+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4762406000008923,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s2-a-20261128-01@eabcccfb3b5e492bbc0091d6eacf4658",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T17:03:33+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s2-a-20261128-01",
+      "seconds": 162.1298123000015,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@6a2d47e7414a4d479103e3549c2cd6c4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T17:46:08+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.8451664999993227,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s0-b-20261128-01@ebcb54ffb58340d882fe05dc5bc134c5",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T17:47:35+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s0-b-20261128-01",
+      "seconds": 67.51273179999771,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@53888ffb1fd64fc4a008087a4ccbc6e4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T18:34:12+08:00",
+      "run_id": "run_preflight",
+      "seconds": 2.0035347000011825,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s1-b-20261128-01@8566f0fa984543ac9c79055a9a7fafbb",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T18:38:31+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s1-b-20261128-01",
+      "seconds": 125.40633739999976,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@646ed36ad601489ead3ca755bfe68fbe",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-28T19:02:55+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.556411699999444,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v2-s2-b-20261128-01@4ddccda6c747404fbea21a0e7f1cbe88",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-28T19:04:29+08:00",
+      "run_id": "p02-t006-r0-gru-v2-s2-b-20261128-01",
+      "seconds": 60.644788399997196,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_diagnose@9a40a485022e4d689480a0ce11b8cb7e",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-28T19:10:35+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.522246600001381,
+      "status": "failed"
+    },
+    {
+      "execution_id": "run_preflight@6a84ebe1d9444ca4bb678a235fb546a9",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T18:40:20+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.7758925000016461,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-01@fea400c7d82e428a8e57e1230a0aaeb6",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T18:45:54+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-01",
+      "seconds": 11.668779299998278,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@f072241f9d77487899ace62eb082b0c9",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T18:48:59+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.5412194000018644,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02@c7463ca1f24e454badab15016523d8b1",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T18:50:58+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+      "seconds": 118.71904019999783,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@0e7a098d022f4a2f96846cab7b617fad",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:18:02+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.3152671999996528,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-20261129-01@bcac98ee322b41f9a9226032d07c983d",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-k2j613eu.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-11-29T20:18:56+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-20261129-01",
+      "seconds": 32.83308879999822,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@0586ae512db44f479bc73e78aa8dcd83",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:21:31+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.115799999999581,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-resume-20261129-01@5f0ae269d29d44a49bf24a05824b5747",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T20:24:58+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-resume-20261129-01",
+      "seconds": 184.32522649999737,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_select@985a9d1d138f42cc8d87711a12a31780",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-29T20:26:28+08:00",
+      "run_id": "run_select",
+      "seconds": 3.6601740999976755,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "run_preflight@7901945a2f374bedb76acd780bf1d91d",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:27:26+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.889934999999241,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01@fdb7f75e61124705ae280a491c32732b",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T20:32:29+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+      "seconds": 258.7446904000026,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@fb926760367d4d38aeb1eb1149f442f0",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:33:24+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.9458457000000635,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-20261129-01@d5c7cfde2d5c4130bf58d9ba43b0dfa3",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-hm76h2gj.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-11-29T20:37:48+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-20261129-01",
+      "seconds": 240.86775549999584,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@d69a793f4baf4487981746bc7bfa387a",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:38:51+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.634852299997874,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01@82908cb6380a4d25822b77fba0ae9b80",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T20:39:40+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+      "seconds": 26.966842699999688,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@7b9929c4c9034bc4ad779db16ad5ca9b",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:40:36+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.1710353000016767,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01@c3479fc815d44c6dbe4ecfae0e2d22b1",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T20:45:03+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+      "seconds": 239.02340459999687,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@6909990397c54463aa8cd85a6bd6e4bd",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:46:33+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.020463099994231,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01@78de332fa6b2496e89bfd6cd265e7177",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T20:52:29+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+      "seconds": 239.65249649999896,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@dc1a65d8e45149c3867320143fdfb6ff",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-11-29T20:56:17+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4350549999944633,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01@edeef1716dab420f9a0fc78e0da48419",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-11-29T21:00:49+08:00",
+      "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+      "seconds": 236.59217440000066,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_diagnose@5c81b3d022304826a7a0912aa918382c",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-29T21:03:48+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.4844070000035572,
+      "status": "incomplete"
+    },
+    {
+      "execution_id": "run_diagnose@fb422dc0a5084d09a9f51a43018e0615",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-29T21:05:36+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.2747315999949933,
+      "status": "pass"
+    },
+    {
+      "execution_id": "run_report@f3919f4ca636424db66aa8e8c33dad21",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-29T21:06:34+08:00",
+      "run_id": "run_report",
+      "seconds": 4.263286899993545,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_recompute@ddaeb5b3f68d4756bc743aea231b549f",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-11-29T21:08:26+08:00",
+      "run_id": "run_recompute",
+      "seconds": 0.2743918999985908,
+      "status": "pass"
+    },
+    {
+      "execution_id": "run_preflight@7a3c84a34c1c459d84df74059184308c",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-02T15:12:07+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.2526629000003595,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v4-s0-lr1e3-a-20261202-01@8e1507cfb5d2491097d08b1852341285",
+      "kind": "measured",
+      "note": "controller interrupted after epoch 366; resumable checkpoint retained",
+      "recorded": "2026-12-02T15:34:32+08:00",
+      "run_id": "p02-t006-region-gru-v4-s0-lr1e3-a-20261202-01",
+      "seconds": 1134.2564814000007,
+      "status": "paused"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v4-s0-lr1e3-a-resume-20261202-01@6dd9d8929b324fcfaaa29d4bf308c4e2",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "d9c052320d72304dced84a5c46dc6fe61af783620078c7bb4179af5bc4f67d22",
+        "plan_sha256": "a0309a4a3cf1d7dba80c326bc104360a8589d6e76fa8cc98c31dd4582129e7f4",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v4-s0-lr1e3-a-resume-20261202-01",
+        "slot": "screening:0.001",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-02T18:07:29+08:00",
+      "run_id": "p02-t006-region-gru-v4-s0-lr1e3-a-resume-20261202-01",
+      "seconds": 184.21723369999995,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@12b4854f55d249f0b99db08c616618f5",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-02T18:09:10+08:00",
+      "run_id": "run_preflight",
+      "seconds": 2.042920200000026,
+      "status": "fail"
+    },
+    {
+      "execution_id": "run_preflight@8c5c8fb97d1a4129ae1670c365908c39",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-02T20:49:30+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.262695299999905,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v4-s0-lr3e3-a-20261202-02@3fb20412643b461584a911e64a220d4b",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-12-02T20:52:08+08:00",
+      "run_id": "p02-t006-region-gru-v4-s0-lr3e3-a-20261202-02",
+      "seconds": 125.29928810000092,
+      "status": "finished"
+    },
+    {
+      "execution_id": "run_preflight@abd9b9bb36d2471eba4a15d7b577e404",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-03T19:11:14+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.664385500000208,
+      "status": "fail"
+    },
+    {
+      "execution_id": "run_preflight@d00591df8c2d41c0940ed0823d6b10d4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-03T19:12:32+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.3257422000024235,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-01@19308794da00401eb254651cc526a2e3",
+      "kind": "measured",
+      "note": null,
+      "recorded": "2026-12-03T19:13:48+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-01",
+      "seconds": 20.581591500002105,
+      "status": "finished"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02@56e333f54e984b3785239902243ad23e",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "625c6e0e0e187ddf5689379eb20958a7763246846d869ec07429beca72a5af55",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+        "slot": "screening:0.001",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-03T19:27:25+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+      "seconds": 633.2653245000001,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01@29e1412775c04d7a8a2874eec0a4f457",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "4d99932cd32b2f580463e290b395bbf9191f0b918703b0514c883582083a2c18",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+        "slot": "screening:0.003",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-03T19:50:29+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+      "seconds": 631.1250201999974,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select@01167da990a344b8813b470d81124fca",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T19:51:29+08:00",
+      "run_id": "run_select",
+      "seconds": 10.247329399997398,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-20261203-01@f606016ad2634f8fa7b1216a4002e88e",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-5bh9fq28.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-03T20:01:20+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-20261203-01",
+      "seconds": 472.97669130000213,
+      "status": "paused"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01@0f448469b49142ffb841183516ff3569",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "97f3e540f7b5be440c5025280f8adc2527ff91671ee46adac20a87bffe93665e",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+        "slot": "a:1",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-03T20:10:51+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+      "seconds": 169.64385110000148,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01@b612e16ce5c44768905c7e32c03ae125",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "1ad62f2470e56d9df06c60fc28f6eb01858713556535a10b1b22bb8bb730a299",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+        "slot": "a:2",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-03T20:21:10+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+      "seconds": 617.494375899998,
+      "status": "completed"
+    },
+    {
+      "execution_id": "stage-transition:a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600",
+      "kind": "transition",
+      "note": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600",
+      "recorded": "2026-12-03T20:21:15+08:00",
+      "run_id": null,
+      "seconds": 0.0,
+      "status": "registered",
+      "transition": {
+        "decision": {
+          "block_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-20261203-01",
+          "created": "2026-12-03T20:21:15+08:00",
+          "decision": {
+            "a_stage": {
+              "gates": {
+                "baseline_compatibility": {
+                  "evidence": {
+                    "expected": {
+                      "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+                      "dataset": "region",
+                      "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+                      "protocol_sha256": "93562314a26fd8e49f9e3cfcfd905be50d41fb5555606779c2a14638a4d83da0",
+                      "split_validation_months": [
+                        "2023-04",
+                        "2023-05",
+                        "2023-06"
+                      ],
+                      "split_validation_starts": [
+                        21
+                      ]
+                    },
+                    "naive_validation": {
+                      "LastValue": {
+                        "MAE": 33.379300499643115,
+                        "MSE": 19084.344447843378,
+                        "elements": 49035
+                      },
+                      "SeasonalNaive12": {
+                        "MAE": 40.61170592433976,
+                        "MSE": 40094.88599979606,
+                        "elements": 49035
+                      },
+                      "TrainMean27": {
+                        "MAE": 30.898112837013628,
+                        "MSE": 24060.93747449227,
+                        "elements": 49035
+                      },
+                      "WindowMean6": {
+                        "MAE": 30.769933041025116,
+                        "MSE": 24205.08079942898,
+                        "elements": 49035
+                      },
+                      "Zero": {
+                        "MAE": 148.96131334760886,
+                        "MSE": 561031.2225553177,
+                        "elements": 49035
+                      }
+                    },
+                    "reasons": [],
+                    "ridge": {
+                      "compatibility": [
+                        "node",
+                        "month",
+                        "source-data",
+                        "split",
+                        "selection",
+                        "preprocessing"
+                      ],
+                      "mismatches": [],
+                      "note": "neural RMS and Ridge per-node standardization are different preprocessing conditions; compatibility is checked on node/month/source/split identity, not on a shared scaler",
+                      "provided": {
+                        "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+                        "dataset": "region",
+                        "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+                        "preprocessing": {
+                          "constant_node_std": 1.0,
+                          "ddof": 0,
+                          "definition": "per-node standardization",
+                          "training_months": [
+                            "2021-01",
+                            "2021-02",
+                            "2021-03",
+                            "2021-04",
+                            "2021-05",
+                            "2021-06",
+                            "2021-07",
+                            "2021-08",
+                            "2021-09",
+                            "2021-10",
+                            "2021-11",
+                            "2021-12",
+                            "2022-01",
+                            "2022-02",
+                            "2022-03",
+                            "2022-04",
+                            "2022-05",
+                            "2022-06",
+                            "2022-07",
+                            "2022-08",
+                            "2022-09",
+                            "2022-10",
+                            "2022-11",
+                            "2022-12",
+                            "2023-01",
+                            "2023-02",
+                            "2023-03"
+                          ]
+                        },
+                        "selection": {
+                          "lambda": 0.0001,
+                          "metric": "validation original-unit MSE",
+                          "selected_on": "validation",
+                          "tie_break": "larger lambda"
+                        },
+                        "split": {
+                          "validation_starts": [
+                            21
+                          ],
+                          "validation_target_months": [
+                            "2023-04",
+                            "2023-05",
+                            "2023-06"
+                          ]
+                        },
+                        "validation": {
+                          "MAE": 27.92989489877838,
+                          "MSE": 18138.51807131165
+                        }
+                      }
+                    },
+                    "status": "pass"
+                  },
+                  "name": "baseline_compatibility",
+                  "reasons": [],
+                  "status": "pass"
+                },
+                "beyond_zero_baseline": {
+                  "failing_seeds": [],
+                  "incomplete_seeds": [],
+                  "name": "beyond_zero_baseline",
+                  "passing_seeds": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "per_seed": [
+                    {
+                      "improvement": 0.7733796739511258,
+                      "model_MAE": 33.757661399503625,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                      "seed": 0,
+                      "status": "pass",
+                      "zero_MAE": 148.96131334760886
+                    },
+                    {
+                      "improvement": 0.8144727707916636,
+                      "model_MAE": 27.63637972461666,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                      "seed": 1,
+                      "status": "pass",
+                      "zero_MAE": 148.96131334760886
+                    },
+                    {
+                      "improvement": 0.8028313888549701,
+                      "model_MAE": 29.370495267087644,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                      "seed": 2,
+                      "status": "pass",
+                      "zero_MAE": 148.96131334760886
+                    }
+                  ],
+                  "reasons": [],
+                  "required_passing_seeds": 2,
+                  "status": "pass",
+                  "threshold": {
+                    "required_seeds": 2,
+                    "validation_MAE_improvement_over_Zero": 0.05,
+                    "zero_denominator": "unavailable / all-zero diagnostic, never a pass"
+                  }
+                },
+                "budget_tail_stability": {
+                  "failing_seeds": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "incomplete_seeds": [],
+                  "name": "budget_tail_stability",
+                  "passing_seeds": [],
+                  "per_seed": [
+                    {
+                      "b320": 15537.287142967823,
+                      "b400": 15035.93989472784,
+                      "both_zero": false,
+                      "cutoff_epoch": 320,
+                      "full_budget_epoch": 400,
+                      "relative": 0.032267360680586554,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                      "seed": 0,
+                      "status": "fail"
+                    },
+                    {
+                      "b320": 13898.577799685501,
+                      "b400": 13222.052960290619,
+                      "both_zero": false,
+                      "cutoff_epoch": 320,
+                      "full_budget_epoch": 400,
+                      "relative": 0.048675832099180014,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                      "seed": 1,
+                      "status": "fail"
+                    },
+                    {
+                      "b320": 14064.127608380912,
+                      "b400": 12816.565999828832,
+                      "both_zero": false,
+                      "cutoff_epoch": 320,
+                      "full_budget_epoch": 400,
+                      "relative": 0.08870522532863317,
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                      "seed": 2,
+                      "status": "fail"
+                    }
+                  ],
+                  "reasons": [
+                    "seed 0: budget-tail relative change 0.0322674 exceeds 0.01; the block remains budget-limited",
+                    "seed 1: budget-tail relative change 0.0486758 exceeds 0.01; the block remains budget-limited",
+                    "seed 2: budget-tail relative change 0.0887052 exceeds 0.01; the block remains budget-limited"
+                  ],
+                  "required_passing_seeds": 2,
+                  "status": "fail",
+                  "threshold": {
+                    "best_through_epoch": 320,
+                    "full_budget_epoch": 400,
+                    "relative": 0.01,
+                    "required_seeds": 2
+                  }
+                },
+                "complete_and_finite_trajectories": {
+                  "failing_seeds": [],
+                  "incomplete_seeds": [],
+                  "name": "complete_and_finite_trajectories",
+                  "passing_seeds": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "per_seed": [
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "repeat_role": "a",
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                      "seed": 0,
+                      "status": "pass"
+                    },
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "repeat_role": "a",
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                      "seed": 1,
+                      "status": "pass"
+                    },
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "repeat_role": "a",
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                      "seed": 2,
+                      "status": "pass"
+                    }
+                  ],
+                  "reasons": [],
+                  "required_passing_seeds": 3,
+                  "status": "pass",
+                  "threshold": "every required a run covers all 400 epochs finitely"
+                },
+                "definite_learning": {
+                  "failing_seeds": [],
+                  "incomplete_seeds": [],
+                  "name": "definite_learning",
+                  "passing_seeds": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "per_seed": [
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                      "seed": 0,
+                      "status": "pass",
+                      "values": {
+                        "train_best_MSE": 24038.661729052023,
+                        "train_initial_MSE": 482724.5591000712,
+                        "train_reduction": 0.9502021157285501,
+                        "validation_best_MSE": 15035.93989472784,
+                        "validation_initial_MSE": 586877.6169491495,
+                        "validation_reduction": 0.9743797693752722
+                      }
+                    },
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                      "seed": 1,
+                      "status": "pass",
+                      "values": {
+                        "train_best_MSE": 24753.754833665575,
+                        "train_initial_MSE": 475693.4300331446,
+                        "train_reduction": 0.9479627985781919,
+                        "validation_best_MSE": 13222.052960290619,
+                        "validation_initial_MSE": 576445.610781122,
+                        "validation_reduction": 0.9770627918523418
+                      }
+                    },
+                    {
+                      "incomplete": [],
+                      "problems": [],
+                      "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                      "seed": 2,
+                      "status": "pass",
+                      "values": {
+                        "train_best_MSE": 24713.2753131599,
+                        "train_initial_MSE": 483204.2219255781,
+                        "train_reduction": 0.9488554234590976,
+                        "validation_best_MSE": 12816.565999828832,
+                        "validation_initial_MSE": 587841.7296621564,
+                        "validation_reduction": 0.9781972504619657
+                      }
+                    }
+                  ],
+                  "reasons": [],
+                  "required_passing_seeds": 2,
+                  "status": "pass",
+                  "threshold": {
+                    "required_seeds": 2,
+                    "train_MSE_reduction": 0.1,
+                    "validation_MSE_reduction": 0.05
+                  }
+                },
+                "frozen_evidence_identity": {
+                  "incomplete": [],
+                  "name": "frozen_evidence_identity",
+                  "per_seed": [],
+                  "problems": [],
+                  "reasons": [],
+                  "status": "pass"
+                }
+              },
+              "status": "fail"
+            },
+            "a_stage_status": "fail",
+            "completed_tier_fits": {
+              "count": 4,
+              "fits": [
+                {
+                  "role": "a",
+                  "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                  "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                  "seed": 0
+                },
+                {
+                  "role": "screening",
+                  "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+                  "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+                  "seed": 0
+                },
+                {
+                  "role": "a",
+                  "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                  "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                  "seed": 1
+                },
+                {
+                  "role": "a",
+                  "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                  "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                  "seed": 2
+                }
+              ]
+            },
+            "cost": {
+              "batch_id": "p02-t006-effective-20261108-01",
+              "checks": {
+                "predecessor_complete": {
+                  "required": 400,
+                  "status": "pass",
+                  "value": 400
+                },
+                "projection": {
+                  "epochs": 600,
+                  "outstanding_fits": 7,
+                  "projected_seconds": 17308.378343609314,
+                  "remaining_seconds": 35882.721267609035,
+                  "status": "pass",
+                  "tier_fit_limit": 7
+                },
+                "steady_state": {
+                  "epochs": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                  ],
+                  "median_epoch_seconds": 1.5514370999990206,
+                  "status": "pass"
+                }
+              },
+              "completed_tier_fits": 4,
+              "estimate_definition": "1.3 * (setup + 2*E_successor*t), t = predecessor median complete-epoch wall time over epochs 6..10",
+              "estimate_seconds": 2472.6254776584733,
+              "estimated": {
+                "fit_seconds": 2472.6254776584733
+              },
+              "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+              "ledger_path": "E:\\\u5927\u521b\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json",
+              "measured": {
+                "epoch_median_seconds": 1.5514370999990206
+              },
+              "outstanding_fits": 7,
+              "predecessor_epochs": 400,
+              "predecessor_measured_seconds": 0.0,
+              "predecessor_steady_state_median_seconds": 1.5514370999990206,
+              "projected_seconds": 17308.378343609314,
+              "reasons": [],
+              "remaining_balance_seconds": 35882.721267609035,
+              "remaining_seconds": 35882.721267609035,
+              "setup_seconds": 40.29507820000072,
+              "status": "ok",
+              "successor_epochs": 600,
+              "tier_fit_limit": 7
+            },
+            "gates": {
+              "baseline_compatibility": "pass",
+              "beyond_zero_baseline": "pass",
+              "budget_tail_stability": "fail",
+              "complete_and_finite_trajectories": "pass",
+              "definite_learning": "pass",
+              "frozen_evidence_identity": "pass"
+            },
+            "learning_ready": false,
+            "next": "next-tier",
+            "next_tier": {
+              "epochs": 600,
+              "tier_id": "600"
+            },
+            "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+            "readiness": "fail",
+            "reasons": [],
+            "tail_only_failure": true,
+            "test_scores_used": false,
+            "tier": {
+              "diagnostic_epochs": [
+                10,
+                50,
+                100,
+                200,
+                300,
+                320,
+                400
+              ],
+              "epochs": 400,
+              "id": "400",
+              "tail_end_epoch": 400,
+              "tail_start_epoch": 320
+            },
+            "tier_id": "400",
+            "transition": {
+              "cost": {
+                "batch_id": "p02-t006-effective-20261108-01",
+                "checks": {
+                  "predecessor_complete": {
+                    "required": 400,
+                    "status": "pass",
+                    "value": 400
+                  },
+                  "projection": {
+                    "epochs": 600,
+                    "outstanding_fits": 7,
+                    "projected_seconds": 17308.378343609314,
+                    "remaining_seconds": 35882.721267609035,
+                    "status": "pass",
+                    "tier_fit_limit": 7
+                  },
+                  "steady_state": {
+                    "epochs": [
+                      6,
+                      7,
+                      8,
+                      9,
+                      10
+                    ],
+                    "median_epoch_seconds": 1.5514370999990206,
+                    "status": "pass"
+                  }
+                },
+                "completed_tier_fits": 4,
+                "estimate_definition": "1.3 * (setup + 2*E_successor*t), t = predecessor median complete-epoch wall time over epochs 6..10",
+                "estimate_seconds": 2472.6254776584733,
+                "estimated": {
+                  "fit_seconds": 2472.6254776584733
+                },
+                "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+                "ledger_path": "E:\\\u5927\u521b\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json",
+                "measured": {
+                  "epoch_median_seconds": 1.5514370999990206
+                },
+                "outstanding_fits": 7,
+                "predecessor_epochs": 400,
+                "predecessor_measured_seconds": 0.0,
+                "predecessor_steady_state_median_seconds": 1.5514370999990206,
+                "projected_seconds": 17308.378343609314,
+                "reasons": [],
+                "remaining_balance_seconds": 35882.721267609035,
+                "remaining_seconds": 35882.721267609035,
+                "setup_seconds": 40.29507820000072,
+                "status": "ok",
+                "successor_epochs": 600,
+                "tier_fit_limit": 7
+              },
+              "from_tier_id": "400",
+              "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+              "predecessor_data": {
+                "dataset": "region",
+                "mode": "count",
+                "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+                "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+                "split": {
+                  "fitting_month_count": 27,
+                  "horizon": 3,
+                  "input_length": 6,
+                  "months": [
+                    "2021-01",
+                    "2021-02",
+                    "2021-03",
+                    "2021-04",
+                    "2021-05",
+                    "2021-06",
+                    "2021-07",
+                    "2021-08",
+                    "2021-09",
+                    "2021-10",
+                    "2021-11",
+                    "2021-12",
+                    "2022-01",
+                    "2022-02",
+                    "2022-03",
+                    "2022-04",
+                    "2022-05",
+                    "2022-06",
+                    "2022-07",
+                    "2022-08",
+                    "2022-09",
+                    "2022-10",
+                    "2022-11",
+                    "2022-12",
+                    "2023-01",
+                    "2023-02",
+                    "2023-03",
+                    "2023-04",
+                    "2023-05",
+                    "2023-06",
+                    "2023-07",
+                    "2023-08",
+                    "2023-09",
+                    "2023-10",
+                    "2023-11",
+                    "2023-12"
+                  ],
+                  "name": "main",
+                  "omitted_reasons": {
+                    "19": "train_validation_target_overlap",
+                    "20": "train_validation_target_overlap",
+                    "22": "validation_eval_target_overlap",
+                    "23": "validation_eval_target_overlap"
+                  },
+                  "omitted_starts": [
+                    19,
+                    20,
+                    22,
+                    23
+                  ],
+                  "test_starts": [
+                    24,
+                    25,
+                    26,
+                    27
+                  ],
+                  "test_target_months": [
+                    "2023-07",
+                    "2023-08",
+                    "2023-09",
+                    "2023-10",
+                    "2023-11",
+                    "2023-12"
+                  ],
+                  "train_starts": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "train_target_months": [
+                    "2021-07",
+                    "2021-08",
+                    "2021-09",
+                    "2021-10",
+                    "2021-11",
+                    "2021-12",
+                    "2022-01",
+                    "2022-02",
+                    "2022-03",
+                    "2022-04",
+                    "2022-05",
+                    "2022-06",
+                    "2022-07",
+                    "2022-08",
+                    "2022-09",
+                    "2022-10",
+                    "2022-11",
+                    "2022-12",
+                    "2023-01",
+                    "2023-02",
+                    "2023-03"
+                  ],
+                  "validation_starts": [
+                    21
+                  ],
+                  "validation_target_months": [
+                    "2023-04",
+                    "2023-05",
+                    "2023-06"
+                  ]
+                }
+              },
+              "to_epochs": 600,
+              "to_tier_id": "600",
+              "transition_id": "stage-transition:a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600"
+            }
+          },
+          "decision_sha256": "5f3594acae03fd01ebe59147e472345e8b30dc865c16b8119a1a3147f373a587",
+          "declares_research_acceptance": false,
+          "diagnostics_sha256": "d9a7e058f56b31943bf75464c9830ad14656722061e7a2048837b5e91b627c3c",
+          "inputs": {
+            "a_runs": {
+              "0": {
+                "condition_id": "e8b84de39a2bd6f03b09e11cf35b78259d0b6f448df6131a047d551c6488a88d",
+                "config": {
+                  "device": "cuda",
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "grad_clip": 1.0,
+                  "hidden_size": 32,
+                  "layers": 1,
+                  "learning_rate": 0.001,
+                  "model": "GRU",
+                  "node_chunk": 2048,
+                  "seed": 0,
+                  "threads": 1
+                },
+                "evidence_sha256": "625c6e0e0e187ddf5689379eb20958a7763246846d869ec07429beca72a5af55",
+                "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+                "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+                "state": "completed",
+                "tier": {
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "id": "400",
+                  "tail_end_epoch": 400,
+                  "tail_start_epoch": 320
+                },
+                "tier_id": "400",
+                "validation": {
+                  "MAE": 33.757661399503625,
+                  "MSE": 15035.93989472784,
+                  "epoch": 346,
+                  "updates": 6574
+                }
+              },
+              "1": {
+                "condition_id": "82fb337fefd7443eab7f0c3b6a0de331b6acc40ee228295086a302d4c3fa0aef",
+                "config": {
+                  "device": "cuda",
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "grad_clip": 1.0,
+                  "hidden_size": 32,
+                  "layers": 1,
+                  "learning_rate": 0.001,
+                  "model": "GRU",
+                  "node_chunk": 2048,
+                  "seed": 1,
+                  "threads": 1
+                },
+                "evidence_sha256": "97f3e540f7b5be440c5025280f8adc2527ff91671ee46adac20a87bffe93665e",
+                "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+                "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+                "state": "completed",
+                "tier": {
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "id": "400",
+                  "tail_end_epoch": 400,
+                  "tail_start_epoch": 320
+                },
+                "tier_id": "400",
+                "validation": {
+                  "MAE": 27.63637972461666,
+                  "MSE": 13222.052960290619,
+                  "epoch": 361,
+                  "updates": 6859
+                }
+              },
+              "2": {
+                "condition_id": "d51d3372991110343648a6bb3668826f4a3c67f01074ae0cc0d54ff63ae6e1ba",
+                "config": {
+                  "device": "cuda",
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "grad_clip": 1.0,
+                  "hidden_size": 32,
+                  "layers": 1,
+                  "learning_rate": 0.001,
+                  "model": "GRU",
+                  "node_chunk": 2048,
+                  "seed": 2,
+                  "threads": 1
+                },
+                "evidence_sha256": "1ad62f2470e56d9df06c60fc28f6eb01858713556535a10b1b22bb8bb730a299",
+                "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+                "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+                "state": "completed",
+                "tier": {
+                  "diagnostic_epochs": [
+                    10,
+                    50,
+                    100,
+                    200,
+                    300,
+                    320,
+                    400
+                  ],
+                  "epochs": 400,
+                  "id": "400",
+                  "tail_end_epoch": 400,
+                  "tail_start_epoch": 320
+                },
+                "tier_id": "400",
+                "validation": {
+                  "MAE": 29.370495267087644,
+                  "MSE": 12816.565999828832,
+                  "epoch": 400,
+                  "updates": 7600
+                }
+              }
+            },
+            "b_runs": {}
+          },
+          "kind": "stage-decision",
+          "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+          "purpose": "formal",
+          "ridge": {
+            "path": "E:\\\u5927\u521b\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ridge-region-validation.json",
+            "sha256": "ad2080fa491d85302dc11064553a34308c1002e919d4ca976f4be411be289fb2"
+          },
+          "selection_sha256": "3350f40f928028f88cde1c76da9558d2847fe7549e0b0583f87fa8603d8aadac",
+          "test_scores_used": false,
+          "tier": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              320,
+              400
+            ],
+            "epochs": 400,
+            "id": "400",
+            "tail_end_epoch": 400,
+            "tail_start_epoch": 320
+          },
+          "tier_id": "400",
+          "transition": {
+            "from_tier_id": "400",
+            "to_tier_id": "600",
+            "transition_id": "stage-transition:a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600"
+          },
+          "version": 1
+        },
+        "decision_sha256": "5f3594acae03fd01ebe59147e472345e8b30dc865c16b8119a1a3147f373a587",
+        "destination": "E:\\\u5927\u521b\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\stage-region-gru-v5-cuda-400-a-20261203-01.json",
+        "from_epochs": 400,
+        "from_tier_id": "400",
+        "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "projected_seconds": 17308.378343609314,
+        "remaining_seconds": 35882.721267609035,
+        "to_epochs": 600,
+        "to_tier_id": "600"
+      }
+    },
+    {
+      "execution_id": "publish_stage@af172c418aad4c87bd6a84e008240ea6",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T20:21:15+08:00",
+      "run_id": "publish_stage",
+      "seconds": 3.1511161999951582,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-a-20261203-01@885ca5cf6b09460daf9e4e7b9d500d99",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "e9467643634d94e788d28cbdab0dac9706657b8079f916fbb55778fcedf49aca",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s0-lr1e3-a-20261203-01",
+        "slot": "screening:0.001",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T20:42:42+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-a-20261203-01",
+      "seconds": 885.6648320999957,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s0-lr3e3-a-20261203-01@2323cb64b16d4ffebb25ff4d7413de9a",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "0f3b13c9defa2a828c69f551801a2e2e9d8ee6f756fa1fdba6dbe6517be51009",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s0-lr3e3-a-20261203-01",
+        "slot": "screening:0.003",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T20:53:57+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s0-lr3e3-a-20261203-01",
+      "seconds": 674.3642150000014,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select@dd9a3e37d7df4ead80035c0f8242e9e0",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T20:54:08+08:00",
+      "run_id": "run_select",
+      "seconds": 6.685617499999353,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s1-lr1e3-a-20261203-01@d9deec81518a41dbad3306bc867238fb",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "da9903dd164db64626addab3e6652fa0fc8b5abbd768f58a145658a23e772307",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s1-lr1e3-a-20261203-01",
+        "slot": "a:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T21:53:26+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s1-lr1e3-a-20261203-01",
+      "seconds": 663.230429999996,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-a-20261203-01@3fe18943a7304901ba067e9f1c217d80",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "2e16b1aaf14c03bfb29a43251f817cc98e32c9af43d553ae22571a7ca9314829",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s2-lr1e3-a-20261203-01",
+        "slot": "a:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T22:06:02+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-a-20261203-01",
+      "seconds": 754.7876183000044,
+      "status": "completed"
+    },
+    {
+      "execution_id": "publish_stage@70587da1f98245dabd62b84534ec91db",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:06:08+08:00",
+      "run_id": "publish_stage",
+      "seconds": 4.34645250000176,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-20261203-01@a35266d85a204d14b7595244fe4dd03c",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-kwzkq_37.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-03T22:08:38+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-20261203-01",
+      "seconds": 86.52477119999821,
+      "status": "paused"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-resume-20261203-01@0f432c790c3e4c15bac322cb7010c204",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "2a5b52d1e7807a742b1ca77cabbba6084fd5b9a974d4f4416d86910faa299480",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-resume-20261203-01",
+        "slot": "b:0",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T22:27:20+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s0-lr1e3-b-resume-20261203-01",
+      "seconds": 631.2525866999931,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s1-lr1e3-b-20261203-01@e25b5d1db81a419f84bbcfc5ea261ba0",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "65b324b7fe699100c848a2cfc7daf9ca03fedcfaad3d4781bab7af010b1b2788",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s1-lr1e3-b-20261203-01",
+        "slot": "b:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T22:39:42+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s1-lr1e3-b-20261203-01",
+      "seconds": 740.5889224000057,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-b-20261203-01@0b7ee25688fe4f0eb993da2c41aab891",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-x4lztpmu.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-03T22:41:14+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-b-20261203-01",
+      "seconds": 89.83882099999755,
+      "status": "paused"
+    },
+    {
+      "execution_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-b-resume-20261203-01@9947fff167314d448c169893570433ae",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "5ccde140ce4d1040db0bb7e11b115f4b099914782b07ab35ca8bc1a261b7f437",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-600-s2-lr1e3-b-resume-20261203-01",
+        "slot": "b:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-03T22:51:32+08:00",
+      "run_id": "p02-t006-region-gru-v5-cuda-600-s2-lr1e3-b-resume-20261203-01",
+      "seconds": 350.87086499999714,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose@2d39727a98204e938b4a2b199cd68b54",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:51:34+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.49744449999707285,
+      "status": "pass"
+    },
+    {
+      "execution_id": "run_report@1b79f4bb707844e1834575bebe06f95a",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:51:37+08:00",
+      "run_id": "run_report",
+      "seconds": 0.010216900001978502,
+      "status": "failed"
+    },
+    {
+      "execution_id": "publish_stage@75c5555e47f6421181b5a2aec4731ce7",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:57:45+08:00",
+      "run_id": "publish_stage",
+      "seconds": 3.3328203999990365,
+      "status": "completed"
+    },
+    {
+      "execution_id": "publish_verified_diagnosis@4bb07b6a378a47b9ac8cf7d5034b381f",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:58:54+08:00",
+      "run_id": "publish_verified_diagnosis",
+      "seconds": 0.026914800000668038,
+      "status": "pass"
+    },
+    {
+      "execution_id": "run_report@2ef0672c8a98461794dfb7b4458c3045",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:59:32+08:00",
+      "run_id": "run_report",
+      "seconds": 8.309183199999097,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_recompute@2e69f762303845afafa0e59f420389c9",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-03T22:59:34+08:00",
+      "run_id": "run_recompute",
+      "seconds": 0.3880665000033332,
+      "status": "pass"
+    },
+    {
+      "execution_id": "run_preflight@9b4fa9ef58d343c6a00b9b56b3c54e5e",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T12:20:34+08:00",
+      "run_id": "run_preflight",
+      "seconds": 4.334182100000362,
+      "status": "fail"
+    },
+    {
+      "execution_id": "validation-baselines@p02-t006-r1-gru-v5-cuda-preflight-20261204-01",
+      "kind": "measured",
+      "note": "r1 validation LastValue and Zero evidence",
+      "recorded": "2026-12-04T12:21:56+08:00",
+      "run_id": "helper:r1 validation LastValue and Zero evidence",
+      "seconds": 1.606470299999728,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@3a7b6220a1534729add1793462548426",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T18:22:16+08:00",
+      "run_id": "run_preflight",
+      "seconds": 3.5834695999983524,
+      "status": "pass"
+    },
+    {
+      "execution_id": "ridge-validation@p02-t006-r1-gru-v5-cuda-preflight-20261204-01",
+      "kind": "measured",
+      "note": "r1 shared Ridge validation reference",
+      "recorded": "2026-12-04T18:40:02+08:00",
+      "run_id": "helper:r1 shared Ridge validation reference",
+      "seconds": 1.7360520000001998,
+      "status": "completed"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01@d8c369b47ec24e9595990b43130861e8",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "f135eb3f445a809ab92e95f371e42ff32934cb8ca343567c3187640807eaf8da",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01",
+        "slot": "screening:0.001",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:02:23+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-a-20261204-01",
+      "seconds": 1242.6275653000012,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@bca198b5e268487e8ae6f61f23689d3f",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:05:48+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.9030173999999533,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01@8961807c75f64f66a18cd6dc88a85c84",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "b65bc4e90b3360848c1bd7a101e29feebe103eff7c56c544fdb4076305be0ef9",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01",
+        "slot": "screening:0.003",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:25:46+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr3e3-a-20261204-01",
+      "seconds": 1148.884440599999,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select@02111d3fb24549bc83836626347ddbfb",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T19:26:36+08:00",
+      "run_id": "run_select",
+      "seconds": 6.126604099998076,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "run_preflight@3d79620803e14f8fb8e488d5226b6ac9",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:31:30+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.6753754000019399,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-20261204-01@ddb70de9ae324e39bec69094863dabc7",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-v4n8i67p.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T19:39:18+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-20261204-01",
+      "seconds": 447.50430380000034,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@355c141251a042c596aa3711dc8ed7dd",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:40:09+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4305798999994295,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01@a1acae160c8d4f3496b68fab6d8c658e",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "7bc3bf42562a71702dc2b007c95ea52be7026a219f8c1589e9455936d0665df9",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01",
+        "slot": "a:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T19:46:34+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-a-resume-20261204-01",
+      "seconds": 365.5481734999994,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@776365d59950454bb9b8d5b1ac4fe2f8",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:47:50+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4164180000007036,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-20261204-01@cab492c081884fc19c00fbf15fc6ef78",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-4qyq046n.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T19:56:46+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-20261204-01",
+      "seconds": 513.4503291000001,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@c49f7a284b174f29b2bb4cb868582521",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T19:57:30+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.9816953000008652,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01@b7e611ccd74e49de8da7311c0c8d8627",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "d1b771502c23f409db20de3802f1dfaee0661023a311338fd938d43d14f698d4",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01",
+        "slot": "a:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:05:40+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-a-resume-20261204-01",
+      "seconds": 465.25261840000167,
+      "status": "completed"
+    },
+    {
+      "execution_id": "publish_stage@2d69b843188a4703a16d481db2d93aaf",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T20:05:57+08:00",
+      "run_id": "publish_stage",
+      "seconds": 2.2608225000003586,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@179e9b1bf09d486c8f3972af49a4e4ec",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:09:29+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.4142155000008643,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01@5a0a4ce22c73420186625c17eab4bdf8",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "36f906b0b4380bc13c0c086e300979b0eae06d74f08ca1f6a2caa2d660ef5f37",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01",
+        "slot": "b:0",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:21:10+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s0-lr1e3-b-20261204-01",
+      "seconds": 699.7619416999987,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@5fc0216913e64dba9b5804a700cb7ab4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:21:23+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.3941721999981382,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-20261204-01@6843aef317f84a4d979c0e9fed475ee9",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\.ledger-po60x47y.tmp' -> 'E:\\\\\u5927\u521b\\\\benchmark\\\\research\\\\reports\\\\p02-t006-execution-20261108-01\\\\ledger.json'",
+      "recorded": "2026-12-04T20:31:52+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-20261204-01",
+      "seconds": 628.4731524999988,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@0255391bace34a41aaae1ab63fa245c5",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:34:12+08:00",
+      "run_id": "run_preflight",
+      "seconds": 2.0196172000032675,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01@a21486eb2df14b2e82c2486046ab8bb5",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "217c1db5593982de7f2341951af92b3f2cf9a94c33ec794ad4bd223de702c876",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01",
+        "slot": "b:1",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:39:59+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s1-lr1e3-b-resume-20261204-01",
+      "seconds": 345.8542529000006,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@aff404dabd494d94867ee81a15651204",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-04T20:40:15+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.8318550999974832,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01@cec82c17a03142cdb61db7e6091f1360",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "2f540a450911c14ffcc8583a0715bb52712db19e076f342d100f2d7d92bf35de",
+        "plan_sha256": "1fcd8e14449e8e9a6c8ca29c0db42d3ff51e9c3e17a3a02eab5b2ea2e3358a9b",
+        "run_dir": "E:\\\u5927\u521b\\benchmark\\research\\runs\\p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01",
+        "slot": "b:2",
+        "tier_id": "600"
+      },
+      "note": null,
+      "recorded": "2026-12-04T20:59:49+08:00",
+      "run_id": "p02-t006-r1-gru-v5-cuda-600-s2-lr1e3-b-20261204-01",
+      "seconds": 1173.0128722000009,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose@7f9d0daba041468b8d207fe3d1c3d869",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:00:18+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.46739350000279956,
+      "status": "pass"
+    },
+    {
+      "execution_id": "publish_stage@d5ecf42ae4d948cd98ba701faa5cb6d2",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:00:20+08:00",
+      "run_id": "publish_stage",
+      "seconds": 2.1551309999995283,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report@ae8e96d75e4d400db39801e0da1eafeb",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:04:49+08:00",
+      "run_id": "run_report",
+      "seconds": 21.808042399999977,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_recompute@0ee59eec669e4cda82b3725faf67c724",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-04T21:05:36+08:00",
+      "run_id": "run_recompute",
+      "seconds": 0.46157680000032997,
+      "status": "pass"
+    }
+  ],
+  "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+  "updated": "2026-12-04T21:05:36+08:00",
+  "version": 1
+}

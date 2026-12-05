@@ -1,0 +1,130 @@
+{
+  "accounting": {
+    "limit_seconds": 43200,
+    "mode": "live-batch"
+  },
+  "artifact_format_version": 2,
+  "b_used_for_selection": false,
+  "block_id": "p02-t006-r0-gru-v3-20261129-01",
+  "candidates": [
+    {
+      "condition_id": "b5fe6b0893bab6471748630a5f6ed1be5f431cf59666eea3d54501dd1e04acdb",
+      "config": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "model": "GRU",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+      "dataset": "r0",
+      "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "learning_rate": 0.001,
+      "message": null,
+      "mode": "count",
+      "model": "GRU",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+      "run_sha256": "a7f562fbc34e870a03d896f9ed9b8195bdfff349",
+      "seed": 0,
+      "selected_epoch": 240,
+      "status": "complete",
+      "validation_MAE": 110.15310179537617,
+      "validation_MSE": 193911.81336462768
+    },
+    {
+      "condition_id": "07cd24a24088b1fd191e712839588429f8ec331bc1331b3fab42f1b52923018e",
+      "config": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.003,
+        "model": "GRU",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+      "dataset": "r0",
+      "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "learning_rate": 0.003,
+      "message": null,
+      "mode": "count",
+      "model": "GRU",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr3e3-a-resume-20261129-01",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-resume-20261129-01",
+      "run_sha256": "a7f562fbc34e870a03d896f9ed9b8195bdfff349",
+      "seed": 0,
+      "selected_epoch": 70,
+      "status": "complete",
+      "validation_MAE": 125.69942065619709,
+      "validation_MSE": 243982.36912072205
+    }
+  ],
+  "eliminated": [
+    {
+      "learning_rate": 0.003,
+      "reason": "higher validation MSE 243982 than 193912",
+      "run_id": "p02-t006-r0-gru-v3-s0-lr3e3-a-resume-20261129-01"
+    }
+  ],
+  "kind": "selection-report",
+  "purpose": "formal",
+  "scientific_version": "P2-effective-training-L6-H3-v3",
+  "selection_sha256": "9060bf76a07f2c5bf80f39e5750776f222ff6753d390d5a7e8f2ec3a8d43de27",
+  "status": "frozen",
+  "test_scores_used": false,
+  "tie": false,
+  "winner": {
+    "learning_rate": 0.001,
+    "reason": "lowest best-validation original-unit MSE",
+    "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+    "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+    "selected_epoch": 240,
+    "selection_metric": "best validation original-unit MSE",
+    "validation_MAE": 110.15310179537617,
+    "validation_MSE": 193911.81336462768
+  },
+  "winner_as_a": {
+    "condition_id": "b5fe6b0893bab6471748630a5f6ed1be5f431cf59666eea3d54501dd1e04acdb",
+    "note": "the winning seed-0 screening trajectory is reused as repetition a by link; it is not refitted",
+    "repeat_role": "a",
+    "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+    "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02"
+  }
+}

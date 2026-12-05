@@ -43,6 +43,17 @@ class CanonicalIdentityTests(unittest.TestCase):
         self.assertEqual(demand.audit["skill_id_nunique"], 2)
         self.assertTrue(demand.audit["is_complete_context_skill_grid"])
 
+    def test_r1_schema_uses_r1_id(self) -> None:
+        keys = [(occupation, skill) for occupation in range(3) for skill in range(2)]
+        signal = fx.synthetic_signal(len(keys), seed=12)
+        path = fx.write_demand(self.root / "r1.parquet", "r1", keys, signal, allow_r1=True)
+        with self.assertRaises(protocol.ProtocolError):
+            nb_data.load_demand("r1", demand_path=path)
+        demand = nb_data.load_demand("r1", demand_path=path, allow_r1=True)
+        self.assertEqual(demand.key_columns, ("r1_id", "skill_id"))
+        self.assertEqual(demand.keys, keys)
+        self.assertEqual(demand.audit["context_id_counts"], {"r1_id": 3})
+
     def test_audit_describes_activity_and_zero_fractions(self) -> None:
         keys = fx.r0_keys(4)
         signal = fx.synthetic_signal(

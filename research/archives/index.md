@@ -1,6 +1,6 @@
 # 实验与归档索引
 
-更新日期：2026-10-18。研究交接见[当前状态](../state.md)，任务验收见[阶段计划](../phases/P01/plan.md)。运行成功、已封存、已入库和已备份分别记录。
+研究交接见[当前状态](../state.md)，任务验收见 [P01 阶段计划](../phases/P01/plan.md)与 [P02 阶段计划](../phases/P02/plan.md)。运行成功、已封存、已入库和已备份分别记录。
 
 ## 已有运行
 
@@ -320,14 +320,70 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 ## P02-T009 构图审计软件交付与研究侧回收（2026-11-07）
 
-对象：新增 `benchmark/occupation_skill_graph/`、README 使用说明、[归档变更与独立验证](../../openspec/changes/archive/2026-11-07-add-occupation-skill-graph-audit/verification.md)及[研究侧回收核对](../reports/p02-t009-software-acceptance-20261107-01/report.md)。软件接受决定见 D040；真实图与预测产物尚未产生。
+对象：新增 `benchmark/occupation_skill_graph/`、README 使用说明、[归档变更与独立验证](../../openspec/changes/archive/2026-11-07-add-occupation-skill-graph-audit/verification.md)及[研究侧回收核对](../reports/p02-t009-software-acceptance-20261107-01/report.md)。软件接受决定见 D050；真实图与预测产物尚未产生。
 
 已核对本地保存：实现提交 `67c25073460a7e90bae2e9b8de3dd73de602196b`、修复提交 `3039f9c1176ccfcfb156b6aafdf7a92456530a6d` 和归档提交 `4bacc5e621d8ff16240d2021a55cac064cd24f2d` 在当前历史中；归档提交保存独立 PASS、验证清单及主规格。软件验证开发产物据其报告使用 scratch／临时 fixture，不能作为真实图实验保存。远端备份未核验。
 
-回收报告随本次用户授权的文档提交入库，提交身份从 Git 历史追溯；未封存／推送。OpenSpec 的归档是软件流程归档，不等于研究实验封存包；本次无实验封存或恢复核验。记录文件自身提交身份从 Git 历史追溯，不追加自指提交回执。
+回收报告随图审计记录提交 `7e41819` 入库。OpenSpec 的归档属于软件流程。研究实验未封存，恢复未核验。
 
 ## P02-T009 真实构图与审计（2026-11-07）
 
-对象：[真实 run](../runs/p02-t009-occupation-20261107-01/summary.md)、同 run 的 report／command／provenance、完整 `artifacts/` 数值与身份材料、[研究侧审计](../reports/p02-t009-20261107-01/report.md)及其预检／检查／分析脚本与 JSON。接受及冻结决定见 D041，不能以冻结身份代替实验封存或预测结论。
+对象：[真实 run](../runs/p02-t009-occupation-20261107-01/summary.md)、同 run 的 report／command／provenance、完整 `artifacts/` 数值与身份材料、[研究侧审计](../reports/p02-t009-20261107-01/report.md)及其预检／检查／分析脚本与 JSON。接受及冻结决定见 D051，不能以冻结身份代替实验封存或预测结论。
 
-存储：run 的 summary／report／command／provenance 以及研究审计报告、预检／检查／分析脚本与 JSON 随本次用户授权的文档提交入库，提交身份从 Git 历史追溯。run manifest 和 saved-only check 记录文件校验；完整数值产物、protocol 快照、environment、manifest、status／supervisor 等仍在本地 run 目录，受通用规则忽略，未修改忽略规则或强制入库。本次未 push 或制作研究封存包，完整图数组尚无已提交或异地副本的依据；备份及恢复未核验。后续跨机器使用须显式携带完整产物或按冻结来源重现，不能假设仅同步 Git 即可取得数组。
+存储：run 的 summary／report／command／provenance 以及研究审计报告、预检／检查／分析脚本与 JSON 随 `7e41819` 入库。run manifest 和 saved-only check 记录文件校验；完整数值产物、protocol 快照、environment、manifest、status／supervisor 等仍在本地 run 目录，受通用规则忽略，未修改忽略规则或强制入库。未制作研究封存包。完整图数组尚无已提交或异地副本的依据，备份及恢复未核验。后续跨机器使用须显式携带完整产物或按冻结来源重现，不能假设仅同步 Git 即可取得数组。
+
+## P02-T006 软件修复交付与旧预实验限制（2026-11-08）
+
+对象：`fix-effective-temporal-training-acceptance` 实现、测试、README、主规格和独立验收交付批次；研究侧接受见 [D039](../decisions.md#d039-t006-软件修复研究侧验收与完成状态纠正)，内容核对和旧实验限制见[收尾报告](../reports/p02-t006-software-closeout-20261108-01/report.md)。
+
+存储：软件交付已随本地提交保存；归档及主规格位于 commit `b347943`（`Archive verified effective temporal training acceptance change`），实现修复位于其祖先 `ca4d5e2`。OpenSpec 工件已归档于 [2026-11-08-fix-effective-temporal-training-acceptance](../../openspec/changes/archive/2026-11-08-fix-effective-temporal-training-acceptance/)，这不表示实验封存包已创建。未核验远端推送、异地备份或恢复。
+
+关联旧实验 [p02-t006-gru-lstm-v2-20261107](../runs/p02-t006-gru-lstm-v2-20261107/summary.md) 在当前本地 Git 中仅含 `summary.md`、`provenance.json`、`metrics.json` 和 `environment.txt`；原 Windows 完整 checkpoint、候选日志与预测／标签本轮未回收、未核验。不因实现已入库或软件独立 PASS 声称这些数组／权重已交付或备份。旧结果适用限制以收尾报告为准，旧 run 与旧归档不改写。本次没有新增真实实验 run 或封存包。
+
+## P02-T006 首个真实 r0/GRU 块（2026-11-08）
+
+对象：batch `p02-t006-effective-20261108-01` 的五条正式轨迹、有限选择、部分独立重复及停止诊断。执行身份、准确 run ID、结果与限制只在[执行报告](../reports/p02-t006-execution-20261108-01/report.md)叙述；执行指导见 [t006-execution-guide](../phases/P02/t006-execution-guide.md)。
+
+存储：五个 run 的完整预测／标签、权重、recovery、历史、监测、成本及数组校验仍在本机 `research/runs/` 对应目录；通用忽略规则仅放行 summary/provenance/command/report，大型与补充机器记录不会因此自动入 Git。选择、诊断、Ridge 来源派生、ledger、预检和终端日志位于上述执行报告目录。上述可读交付随本次用户授权的文档提交入库，提交身份从 Git 历史追溯；完整 run 数组／权重未入库。未 push、未封存，未核验异地备份或恢复；现有 run 内的文件校验不是封存包或异地备份证明。恢复不得覆盖这批证据，未来沿用累计预算身份，不凭新目录重置成本。
+
+## P02-T006 v2 条件与软件验收（2026-11-28）
+
+对象：[v2 科学条件](../phases/P02/protocol-v2.md)、`extend-effective-training-budget-v2` 的[软件归档交付](../../openspec/changes/archive/2026-11-28-extend-effective-training-budget-v2/)与原 T006 batch/ledger 的 v2 预算扣除、Windows fresh preflight、seed 0 学习率筛选、seeds 1/2 a confirmation 和全部 b 重复及 readiness 诊断。软件验收见[研究侧收尾报告](../reports/p02-t006-software-closeout-20261128-01/report.md)，预算记账见[扣除登记报告](../reports/p02-t006-v2-budget-debit-20261128-01/report.md)，预检见[失败记录](../reports/p02-t006-preflight-20261128-01/report.md)和[通过记录](../reports/p02-t006-preflight-20261128-02/report.md)，seed 0 筛选见[执行报告](../reports/p02-t006-v2-execution-20261128-01/report.md)，seed 1/a 执行与恢复见[第二份报告](../reports/p02-t006-v2-execution-20261128-02/report.md)，seed 2/a 见[第三份报告](../reports/p02-t006-v2-execution-20261128-03/report.md)，seed 0/b 见[第四份报告](../reports/p02-t006-v2-execution-20261128-04/report.md)，seed 1/b 见[第五份报告](../reports/p02-t006-v2-execution-20261128-05/report.md)，完整 readiness 门见[诊断报告](../reports/p02-t006-v2-diagnosis-20261128-01/report.md)。T006 因预算末段门失败停止；learning_ready=false，未运行测试。后续候选由已接受的 [D041](../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)限定为 v3 r0/GRU 固定 400 轮有界跟进；v3 软件已验收，但研究协议尚待定稿。
+
+存储：软件实现、归档验证、研究侧验收记录及指定的 T006 证据已提交并推送，身份从 Git 历史追溯；大型 run 数组按提交边界保留于本机。封存、异地备份与恢复未核验。ledger 在原执行报告目录，v2 预算扣除见对应登记报告。
+
+## P02-T006 v3 软件与协议定稿（2026-11-29）
+
+对象：D041 接受的固定 400 轮 r0/GRU 跟进方向、[v3 科学协议](../phases/P02/protocol-v3.md)及 `extend-effective-training-budget-v3` [归档交付](../../openspec/changes/archive/2026-11-29-extend-effective-training-budget-v3/)。研究侧按[验收与回收报告](../reports/p02-t006-software-closeout-20261129-01/report.md)接受独立软件 PASS 并关闭委托；v3 协议于 2026-11-29 定稿。该软件和协议交付只证明正式研究执行的前置条件就绪，不构成 v3 拟合结果或 T006 研究验收。
+
+存储：OpenSpec 归档提交 `a7f562f` 当时没有包含 v3 runtime 实现；原研究提交 `3e01f28` 保存了协议与研究记录。实现后来由 `550c5ce` 正常提交，协议身份测试修正由 `ea74341` 提交；提交后完整 recurrent suite 159/159 通过，恢复审计见[报告](../reports/p02-t006-v3-implementation-recovery-20261130-01/report.md)。两个代码提交已于 2026-11-30 推送至 `origin/zzy_p02_t006`，远端目标为 `ea74341`。本次研究记录更新由后续文档提交保存并同步至同一分支。未封存，异地备份与恢复未核验。
+
+## P02-T006 v3 r0/GRU 执行与测试（2026-11-29）
+
+对象：D041 限定的 v3 r0/count/GRU 有界块，包含七条 400-epoch 矩阵轨迹、暂停/恢复、冻结 selection、section-5 readiness、四窗口 formal test report 和 saved-only recompute。单一权威结果与适用边界见[执行与诊断报告](../reports/p02-t006-v3-r0-gru-20261129-01/report.md)；机器证据分别位于原执行目录下的 v3 preflight/diagnosis/recompute JSON、选择 block、各 run 目录及 ledger。`diagnosis-r0-gru-v3-20261129-01.json` 是漏传既有 Ridge 证据时的 incomplete 尝试，保留不覆盖；带 Ridge 的 `-02.json` 为 section-5 PASS。测试报告中的 neighbor coverage 不可用，其他限制以执行报告为准。
+
+存储：本轮研究报告及仓库规则放行的可读 run 记录随本次 research/ 文档提交保存，提交身份从 Git 历史追溯。大型拟合/测试数组与权重仍在本机且未封存，异地备份与恢复未核验。原 v1/v2 账目及 900 秒预算扣除均保留在原 batch/ledger，未重置。
+
+## P02-T006 v5 参数化 GRU 软件交付（2026-12-03）
+
+对象：[D046/D047 的 v5 协议](../phases/P02/protocol-v5-parametric-gru.md)、[同步的主规格](../../openspec/specs/recurrent-forecasting-entry/spec.md)和[归档验证](../../openspec/changes/archive/2026-12-03-parameterize-effective-temporal-gru/verification.md)。独立验证及研究侧接受依据见归档和[委托回收](../../DELEGATION.md)。
+
+存储：软件、协议和归档随本次交付提交保存，提交身份从 Git 历史追溯。CUDA 安装包和本机 Python 依赖位于忽略的 `scratch/`，安装包来自 PyTorch 官方索引。正式拟合证据单独登记。
+
+## P02-T006 region/count/GRU GPU 600 轮块（2026-12-03）
+
+对象：[GPU 执行与研究验收报告](../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、原 T006 累计账本、两档 selection/阶段证据、600 轮 readiness 与测试复算，以及相关运行目录的可读 `summary.md`、`provenance.json`、`command.json`、`report.json`。报告记录 D046/D047 版本化参数计划、CUDA 环境、筛选、恢复、门槛、四窗口结果和未修复的诊断摘要顺序缺陷。
+
+存储：精选研究记录、可读运行元数据及 batch ledger 随本次 Git 文档/证据提交入库，身份可从 Git 历史追溯。运行完整 epoch history、预测与标签数组、checkpoint、模型权重及 CUDA 依赖留在本机，未封存、未推送，异地备份未核验。不要将这些本机展开工件视为随 Git 交付。
+
+## P02-T006 r1/count/GRU GPU 600 轮块（2026-12-04）
+
+对象：[r1 执行与验收报告](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/report.md)、冻结选择、七条完整拟合轨迹及恢复记录、a/b 诊断、[四窗口测试报告](../runs/p02-t006-r1-gru-v5-cuda-600-test-report-20261204-01/report.json)和[保存产物复算](../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/recompute-r1-test-20261204-01.json)。原 T006 累计账本保留于[原批次目录](../reports/p02-t006-execution-20261108-01/ledger.json)。
+
+存储：r1 计划、研究记录、预检、选模、诊断、测试报告、复算、精选可读运行证据及累计账本纳入本次 Git 证据提交，身份从 Git 历史追溯。同批补入 [region v4 CPU 历史执行记录](../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)及其可读运行证据。完整 epoch 历史、预测与标签数组、checkpoint 及模型权重留在本地工作区，未封存，异地备份未核验。
+
+## P02-T006 基线误差与发布图覆盖补查（2026-12-05）
+
+对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。[本机复算](../analyses/p02-t006-baseline-followup-20261205-01/results.json)包含同口径简单基线及覆盖结果。[原 Windows 执行机回传](../analyses/p02-t006-baseline-followup-20261205-01/results-windows.json)补齐 r1 seed 2 逐轮轨迹、三粒度 GRU 覆盖组误差和逐节点配对计数。
+
+存储：本机补查产物由 `230667e` 保存，Windows 回传文件由 `151562a` 保存，两次提交分别经 PR #22 和 #23 合入 `my-change`。未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组仍按 Windows 原运行目录定位。

@@ -1,0 +1,819 @@
+{
+  "accounting": {
+    "limit_seconds": 43200,
+    "mode": "live-batch"
+  },
+  "checker": {
+    "commit": "a7f562fbc34e870a03d896f9ed9b8195bdfff349",
+    "errors": {},
+    "files": {
+      "benchmark/multivariate_time_series/effective_temporal_training.py": "5098110ff5930599228130156116b1b0f9ccb23970065acc1ae6eb19b503141e",
+      "benchmark/multivariate_time_series/run.py": "fab341c77c520265247ca42e3ef9785d60ce8b0cecff3b00ecd3d7b791be5ea1",
+      "benchmark/multivariate_time_series/temporal/__init__.py": "ce6d33fa1106af65b9dc3ac1708bfa6cfee446411ada8c175a1af05f904ecc89",
+      "benchmark/multivariate_time_series/temporal/artifacts.py": "20b35299ca58e2500e7f5556b318a47cf70b4b5d4a0833512bae4d631bc8acd6",
+      "benchmark/multivariate_time_series/temporal/checkpoints.py": "072be8ff53f36c8d572c8edf5490c817319996996d65cc8e6fdc69ea3143181b",
+      "benchmark/multivariate_time_series/temporal/checks.py": "4ed204662ec4f6e67391e10a5de54c9faddb3277010008490951e7eac415bf8f",
+      "benchmark/multivariate_time_series/temporal/cli.py": "bae17d4ede2df8578924ef516812cf9449d26a33d9fef351038d8e7f6047badb",
+      "benchmark/multivariate_time_series/temporal/data.py": "76dd821ab48e6478835bea557f12f1c144151f796c85eb160c5df5a1cf779eff",
+      "benchmark/multivariate_time_series/temporal/diagnostics.py": "b6ef2cbc26be10f25969a9765a6b95a8e3aa90ce27877ca479e56d277cdf9bfa",
+      "benchmark/multivariate_time_series/temporal/engine.py": "7effd5717a73e09b2f829df0cfa21e4099c7ebbd80dbd053a50d72ec196198dc",
+      "benchmark/multivariate_time_series/temporal/model.py": "c6190ae2fa375b54396686bccb651ac2d3272f026c70b349a1e337a04a651fe1",
+      "benchmark/multivariate_time_series/temporal/protocol.py": "a592f9979fe620829e7c921a9b48e6d02b571295868f1c145e69cd7a8dd193a7",
+      "benchmark/multivariate_time_series/temporal/recovery.py": "58aea07d797bac88ee946e11088b5279e5052b81b71d762bd84c0473122ad294",
+      "benchmark/multivariate_time_series/temporal/report.py": "a2cf800f6c022fb6f54b6768f198a4226daa304992a802ce8101d6c18888edef",
+      "benchmark/multivariate_time_series/temporal/resources.py": "9f2a2fa3e7e033d22a38994b6bb50155b6ee809c4bc70c94d0eeea832abbaa77",
+      "benchmark/multivariate_time_series/temporal/runner.py": "070fcb1e233d2688dc0da01745ddbe9d23d71986fc94939d095622aae556cc41",
+      "benchmark/multivariate_time_series/temporal/selection.py": "51a6b7d3159e4057c368a05d4946f94d9a00ad24ab3ca69ce8c78a023426ddd6",
+      "benchmark/nograph_baseline/__init__.py": "92d002701a50eee29dba7be96aaf74f291d3586bedf2399e0529258e8c6af0ee",
+      "benchmark/nograph_baseline/artifacts.py": "82622865b80ea6a7b3b6e1694c0faa2d76b46d1857d5f0740392e451a5c168f6",
+      "benchmark/nograph_baseline/baselines.py": "baf74b772c39dda9d018e85452e7828d26a2bde8bc8f37472fa6fca51982f8d9",
+      "benchmark/nograph_baseline/coverage.py": "ef21625e4de01569b8e28e80da55a8becb911d78e5b54fcf955eb21a5395e467",
+      "benchmark/nograph_baseline/data.py": "86d088ab3f3b6a14daeb72dd2698e00e3acd65764fc414e6b5208f71af11aba4",
+      "benchmark/nograph_baseline/metrics.py": "b17ee51ca49fed1647260ca85b0b91c2778578380ec3f345a58ae9897ff7781c",
+      "benchmark/nograph_baseline/protocol.py": "d653c2fbf0d20bc5c2af990e4fc31615409c7abeebab37692197bda02a6becd4",
+      "research/phases/P02/protocol-v2.md": "bbe0586805c0b32aad025ff983b78ac02fb56d2de13e47d54a27ee1d9996d92f",
+      "research/phases/P02/protocol-v3.md": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5",
+      "research/phases/P02/protocol.md": "984669a34fbbd36ac99ce59a010a9e4e0b0d106ae170aba1fc87700ea164ce59"
+    },
+    "identity_available": true,
+    "module": "benchmark.multivariate_time_series.effective_temporal_training",
+    "protocol_identity": {
+      "documents": [
+        {
+          "path": "research/phases/P02/protocol-v3.md",
+          "sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5"
+        },
+        {
+          "path": "research/phases/P02/protocol-v2.md",
+          "sha256": "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
+        },
+        {
+          "path": "research/phases/P02/protocol.md",
+          "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+        }
+      ],
+      "scientific_version": "P2-effective-training-L6-H3-v3"
+    },
+    "protocol_sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5",
+    "whole_repository_dirty": true
+  },
+  "command": {
+    "argv": [
+      "C:\\Users\\zhuzhenyu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-m",
+      "benchmark.multivariate_time_series.effective_temporal_training",
+      "diagnose",
+      "--purpose",
+      "formal",
+      "--output-root",
+      "research/runs",
+      "--block",
+      "research/runs/p02-t006-r0-gru-v3-20261129-01",
+      "--a-run",
+      "0=research/runs/p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+      "--a-run",
+      "1=research/runs/p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+      "--a-run",
+      "2=research/runs/p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+      "--b-run",
+      "0=research/runs/p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+      "--b-run",
+      "1=research/runs/p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+      "--b-run",
+      "2=research/runs/p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+      "--remaining-fits",
+      "0",
+      "--dataset",
+      "r0",
+      "--model",
+      "GRU",
+      "--report",
+      "research/reports/p02-t006-execution-20261108-01/diagnosis-r0-gru-v3-20261129-01.json"
+    ],
+    "cwd": "E:\\大创\\benchmark"
+  },
+  "created": "2026-11-29T21:03:48+08:00",
+  "errors": [
+    "no compatible Ridge validation evidence was supplied; neural vs Ridge compatibility remains incomplete"
+  ],
+  "inputs": {
+    "a_runs": {
+      "0": "research/runs/p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+      "1": "research/runs/p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+      "2": "research/runs/p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01"
+    },
+    "b_runs": {
+      "0": "research/runs/p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+      "1": "research/runs/p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+      "2": "research/runs/p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01"
+    },
+    "block_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-20261129-01",
+    "ridge_path": null
+  },
+  "kind": "diagnose",
+  "result": {
+    "appendix": {
+      "input_zeroing": {
+        "MAE_change": 929.6929924022861,
+        "baseline_validation_MAE": 110.15310179537617,
+        "definition": "validation prediction difference when every validation input is replaced by zero; diagnostic only, never used for tuning",
+        "max_absolute_prediction_change": 71724.5683953911,
+        "zeroed_validation_MAE": 1039.8460941976623
+      },
+      "note": "diagnostic appendix only; never used to select a configuration or clip rule",
+      "prediction_scale": {
+        "validation": {
+          "max": 71724.390625,
+          "mean": 1021.8102889309636,
+          "min": -0.7979555726051331,
+          "negative_fraction": 0.04182726623840114,
+          "saturated_above_99th_target_percentile": null,
+          "std": 3663.480908282429,
+          "target_max": 80169.0
+        }
+      },
+      "quantiles": {
+        "percentiles": [
+          0,
+          1,
+          5,
+          25,
+          50,
+          75,
+          95,
+          99,
+          100
+        ],
+        "train_scaled_inputs": {
+          "elements": 266190,
+          "max": 27.160174287647813,
+          "mean": 0.2715984880122903,
+          "min": 0.0,
+          "p1": 0.0,
+          "p25": 0.0031377280831386104,
+          "p5": 0.0,
+          "p50": 0.025101824665108883,
+          "p75": 0.14369368380737046,
+          "p95": 1.222858208401384,
+          "p99": 4.313520370292915,
+          "std": 0.9984517690645036
+        },
+        "train_scaled_targets": {
+          "elements": 133095,
+          "max": 27.160174287647813,
+          "mean": 0.26602116881655297,
+          "min": 0.0,
+          "p1": 0.0,
+          "p25": 0.0031377280831386104,
+          "p5": 0.0,
+          "p50": 0.02538707267266694,
+          "p75": 0.14205350776391162,
+          "p95": 1.1949039036606945,
+          "p99": 4.233816372021014,
+          "std": 0.982782335483676
+        },
+        "validation_scaled_inputs": {
+          "elements": 14010,
+          "max": 25.56592317340584,
+          "mean": 0.24991569489482302,
+          "min": 0.0,
+          "p1": 0.0,
+          "p25": 0.0031377280831386104,
+          "p5": 0.0,
+          "p50": 0.024246080642434716,
+          "p75": 0.1352075555825183,
+          "p95": 1.1056498020957783,
+          "p99": 4.055299611450984,
+          "std": 0.9374309861560903
+        },
+        "validation_scaled_targets": {
+          "elements": 7005,
+          "max": 22.868047517921752,
+          "mean": 0.2974364248494562,
+          "min": 0.0,
+          "p1": 0.0,
+          "p25": 0.003993472105812777,
+          "p5": 0.0,
+          "p50": 0.029951040793595826,
+          "p75": 0.16373235633832386,
+          "p95": 1.3027276505176384,
+          "p99": 4.964102616011026,
+          "std": 1.1012835010161506
+        }
+      },
+      "saturation": {
+        "definition": "fraction of output hidden-sequence elements with abs(h) > 0.99 on validation windows; LSTM cell state is not used",
+        "validation_fraction": 0.0003881156316916488
+      },
+      "source_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02"
+    },
+    "artifact_format_version": 2,
+    "baselines": {
+      "expected": {
+        "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+        "dataset": "r0",
+        "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+        "protocol_sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5",
+        "split_validation_months": [
+          "2023-04",
+          "2023-05",
+          "2023-06"
+        ],
+        "split_validation_starts": [
+          21
+        ]
+      },
+      "naive_validation": {
+        "LastValue": {
+          "MAE": 185.62655246252677,
+          "MSE": 397984.1727337616,
+          "elements": 7005
+        },
+        "SeasonalNaive12": {
+          "MAE": 226.25024982155603,
+          "MSE": 846365.5601713062,
+          "elements": 7005
+        },
+        "TrainMean27": {
+          "MAE": 180.80885082084225,
+          "MSE": 606931.7965286407,
+          "elements": 7005
+        },
+        "WindowMean6": {
+          "MAE": 185.12186533428505,
+          "MSE": 669875.6088746135,
+          "elements": 7005
+        },
+        "Zero": {
+          "MAE": 1042.729193433262,
+          "MSE": 15993006.493647395,
+          "elements": 7005
+        }
+      },
+      "reasons": [
+        "no compatible Ridge validation evidence was supplied; neural vs Ridge compatibility remains incomplete"
+      ],
+      "ridge": null,
+      "status": "incomplete"
+    },
+    "block_id": "p02-t006-r0-gru-v3-20261129-01",
+    "declares_research_acceptance": false,
+    "diagnostics_sha256": "a6aae43aa6170b34239e4cf08e3fc21849c025ec64860cdd7ae63137ce2f0d98",
+    "gates": {
+      "beyond_zero_baseline": {
+        "failing_seeds": [],
+        "incomplete_seeds": [],
+        "name": "beyond_zero_baseline",
+        "passing_seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "improvement": 0.8943607769983988,
+            "model_MAE": 110.15310179537617,
+            "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+            "seed": 0,
+            "status": "pass",
+            "zero_MAE": 1042.729193433262
+          },
+          {
+            "improvement": 0.8888526773883578,
+            "model_MAE": 115.89655805910425,
+            "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+            "seed": 1,
+            "status": "pass",
+            "zero_MAE": 1042.729193433262
+          },
+          {
+            "improvement": 0.893374104716929,
+            "model_MAE": 111.18193378761613,
+            "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+            "seed": 2,
+            "status": "pass",
+            "zero_MAE": 1042.729193433262
+          }
+        ],
+        "reasons": [],
+        "required_passing_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "required_seeds": 2,
+          "validation_MAE_improvement_over_Zero": 0.05,
+          "zero_denominator": "unavailable / all-zero diagnostic, never a pass"
+        }
+      },
+      "budget_tail_stability": {
+        "failing_seeds": [],
+        "incomplete_seeds": [],
+        "name": "budget_tail_stability",
+        "passing_seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "b320": 193911.81336462768,
+            "b400": 193911.81336462768,
+            "both_zero": false,
+            "cutoff_epoch": 320,
+            "full_budget_epoch": 400,
+            "relative": 0.0,
+            "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "b320": 184018.42724020765,
+            "b400": 184018.42724020765,
+            "both_zero": false,
+            "cutoff_epoch": 320,
+            "full_budget_epoch": 400,
+            "relative": 0.0,
+            "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "b320": 185161.09742517097,
+            "b400": 185161.09742517097,
+            "both_zero": false,
+            "cutoff_epoch": 320,
+            "full_budget_epoch": 400,
+            "relative": 0.0,
+            "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_passing_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "best_through_epoch": 320,
+          "full_budget_epoch": 400,
+          "relative": 0.01,
+          "required_seeds": 2
+        }
+      },
+      "complete_and_finite_trajectories": {
+        "failing_seeds": [],
+        "incomplete_seeds": [],
+        "name": "complete_and_finite_trajectories",
+        "passing_seeds": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "per_seed": [
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+            "seed": 2,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_passing_seeds": 6,
+        "status": "pass",
+        "threshold": "every required a/b run covers all 400 epochs finitely"
+      },
+      "definite_learning": {
+        "failing_seeds": [],
+        "incomplete_seeds": [],
+        "name": "definite_learning",
+        "passing_seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "incomplete": [],
+            "problems": [],
+            "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+            "seed": 0,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 575726.7931155853,
+              "train_initial_MSE": 13484870.45609733,
+              "train_reduction": 0.9573057231072424,
+              "validation_best_MSE": 193911.81336462768,
+              "validation_initial_MSE": 16863986.091213536,
+              "validation_reduction": 0.9885014247334052
+            }
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+            "seed": 1,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 605970.5479833945,
+              "train_initial_MSE": 13313565.149762651,
+              "train_reduction": 0.9544847273313416,
+              "validation_best_MSE": 184018.42724020765,
+              "validation_initial_MSE": 16555137.674820013,
+              "validation_reduction": 0.9888845124181543
+            }
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+            "seed": 2,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 610824.0771784374,
+              "train_initial_MSE": 13467335.780363543,
+              "train_reduction": 0.9546440300338344,
+              "validation_best_MSE": 185161.09742517097,
+              "validation_initial_MSE": 16856030.255436182,
+              "validation_reduction": 0.9890151420815435
+            }
+          }
+        ],
+        "reasons": [],
+        "required_passing_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "required_seeds": 2,
+          "train_MSE_reduction": 0.1,
+          "validation_MSE_reduction": 0.05
+        }
+      },
+      "frozen_evidence_identity": {
+        "incomplete": [],
+        "name": "frozen_evidence_identity",
+        "per_seed": [],
+        "problems": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "same_condition_repetition": {
+        "failing_seeds": [],
+        "incomplete_seeds": [],
+        "name": "same_condition_repetition",
+        "passing_seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "a_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+            "b_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+            "incomplete": [],
+            "problems": [],
+            "seed": 0,
+            "status": "pass",
+            "values": {
+              "a_MAE": 110.15310179537617,
+              "b_MAE": 110.15310179537617,
+              "max_absolute_prediction_difference": 0.0,
+              "normalized_MAE_difference": 0.0
+            }
+          },
+          {
+            "a_run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+            "b_run_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+            "incomplete": [],
+            "problems": [],
+            "seed": 1,
+            "status": "pass",
+            "values": {
+              "a_MAE": 115.89655805910425,
+              "b_MAE": 115.89655805910425,
+              "max_absolute_prediction_difference": 0.0,
+              "normalized_MAE_difference": 0.0
+            }
+          },
+          {
+            "a_run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+            "b_run_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+            "incomplete": [],
+            "problems": [],
+            "seed": 2,
+            "status": "pass",
+            "values": {
+              "a_MAE": 111.18193378761613,
+              "b_MAE": 111.18193378761613,
+              "max_absolute_prediction_difference": 0.0,
+              "normalized_MAE_difference": 0.0
+            }
+          }
+        ],
+        "reasons": [],
+        "required_passing_seeds": 3,
+        "status": "pass",
+        "threshold": {
+          "normalized_MAE_difference": 1e-06,
+          "required_pairs": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "incomplete_reasons": [
+      "no compatible Ridge validation evidence was supplied; neural vs Ridge compatibility remains incomplete"
+    ],
+    "inputs": {
+      "a_runs": {
+        "0": {
+          "condition_id": "b5fe6b0893bab6471748630a5f6ed1be5f431cf59666eea3d54501dd1e04acdb",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 0,
+            "threads": 1
+          },
+          "evidence_sha256": "21764bdac43419fe951df96ba3798b62ddb454a11d6a189e9ace746324bd5c23",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+          "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+          "state": "completed",
+          "validation": {
+            "MAE": 110.15310179537617,
+            "MSE": 193911.81336462768,
+            "epoch": 240,
+            "updates": 4560
+          }
+        },
+        "1": {
+          "condition_id": "374eaaccfcfafc0e5f209025776f1fb553dfc3fb7940430ccdab7064380c7591",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 1,
+            "threads": 1
+          },
+          "evidence_sha256": "2eea3a86af90dd29d1d35314920e039d5bdae8f6509539b1568f86ae0c38e8e1",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+          "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+          "state": "completed",
+          "validation": {
+            "MAE": 115.89655805910425,
+            "MSE": 184018.42724020765,
+            "epoch": 257,
+            "updates": 4883
+          }
+        },
+        "2": {
+          "condition_id": "9b1e61ac03373ae006a383eb3238aa54f62538e9101f6e20ed220251e4ce4e52",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 2,
+            "threads": 1
+          },
+          "evidence_sha256": "e5a9ff294d6ae6bdef618ad147421964078b08c8647aeceba09eb625d245e0e5",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+          "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+          "state": "completed",
+          "validation": {
+            "MAE": 111.18193378761613,
+            "MSE": 185161.09742517097,
+            "epoch": 268,
+            "updates": 5092
+          }
+        }
+      },
+      "b_runs": {
+        "0": {
+          "condition_id": "b5fe6b0893bab6471748630a5f6ed1be5f431cf59666eea3d54501dd1e04acdb",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 0,
+            "threads": 1
+          },
+          "evidence_sha256": "3df9a2207bd9a597de347859109aade50d987a21e40ec2456a923b5b31b55254",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+          "run_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+          "state": "completed"
+        },
+        "1": {
+          "condition_id": "374eaaccfcfafc0e5f209025776f1fb553dfc3fb7940430ccdab7064380c7591",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 1,
+            "threads": 1
+          },
+          "evidence_sha256": "ddc96ca06294b3488fd94eb39b2c748e526d3236a4234b36a38b89dd7a87153d",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+          "run_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+          "state": "completed"
+        },
+        "2": {
+          "condition_id": "9b1e61ac03373ae006a383eb3238aa54f62538e9101f6e20ed220251e4ce4e52",
+          "config": {
+            "diagnostic_epochs": [
+              10,
+              50,
+              100,
+              200,
+              300,
+              400
+            ],
+            "epochs": 400,
+            "grad_clip": 1.0,
+            "hidden_size": 32,
+            "layers": 1,
+            "learning_rate": 0.001,
+            "model": "GRU",
+            "node_chunk": 2048,
+            "seed": 2,
+            "threads": 1
+          },
+          "evidence_sha256": "45dc3980cf6e93ea78717195089d4b9e9e035653bda78824d870a8127ebc4f59",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+          "run_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+          "state": "completed"
+        }
+      }
+    },
+    "kind": "diagnostics",
+    "learning_ready": false,
+    "note": "learning_ready states only that the frozen section-5 software gates all evaluated true; it is not research acceptance, graph benefit or a claim of full convergence",
+    "required_epochs": 400,
+    "scientific_version": "P2-effective-training-L6-H3-v3",
+    "selection_sha256": "9060bf76a07f2c5bf80f39e5750776f222ff6753d390d5a7e8f2ec3a8d43de27",
+    "status": "incomplete",
+    "summary": {
+      "complete_comparison": true,
+      "complete_seed_count": 3,
+      "failed_or_incomplete": [],
+      "note": "failed or incomplete seeds are retained here and never dropped from a claimed complete comparison",
+      "per_seed": [
+        {
+          "a_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02",
+          "a_state": "completed",
+          "b_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-b-20261129-01",
+          "b_state": "completed",
+          "seed": 0,
+          "selected_epoch": 240,
+          "validation_MAE": 110.15310179537617,
+          "validation_MSE": 193911.81336462768
+        },
+        {
+          "a_run_id": "p02-t006-r0-gru-v3-s1-lr1e3-a-20261129-01",
+          "a_state": "completed",
+          "b_run_id": "p02-t006-r0-gru-v3-s1-lr1e3-b-20261129-01",
+          "b_state": "completed",
+          "seed": 1,
+          "selected_epoch": 257,
+          "validation_MAE": 115.89655805910425,
+          "validation_MSE": 184018.42724020765
+        },
+        {
+          "a_run_id": "p02-t006-r0-gru-v3-s2-lr1e3-a-resume-20261129-01",
+          "a_state": "completed",
+          "b_run_id": "p02-t006-r0-gru-v3-s2-lr1e3-b-20261129-01",
+          "b_state": "completed",
+          "seed": 2,
+          "selected_epoch": 268,
+          "validation_MAE": 111.18193378761613,
+          "validation_MSE": 185161.09742517097
+        }
+      ],
+      "selected_learning_rate": 0.001,
+      "selection_status": "frozen",
+      "validation_MAE": {
+        "count": 3,
+        "mean": 112.41053121403218,
+        "sample_sd": 3.062500806609924
+      },
+      "validation_MSE": {
+        "count": 3,
+        "mean": 187697.11267666877,
+        "sample_sd": 5412.328728799537
+      },
+      "winner_run_id": "p02-t006-r0-gru-v3-s0-lr1e3-a-20261129-02"
+    },
+    "test_scores_used": false
+  },
+  "status": "incomplete",
+  "tolerances": {
+    "budget_tail_relative": 0.01,
+    "learning_train_reduction": 0.1,
+    "learning_validation_reduction": 0.05,
+    "repetition_normalized_mae": 1e-06,
+    "zero_mae_improvement": 0.05
+  },
+  "version": 1
+}

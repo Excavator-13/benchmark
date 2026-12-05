@@ -654,7 +654,258 @@ clock measurements stay outside deterministic graph identity. Saved checks also
 require consistent generator source hashes and recorded Python/package metadata;
 they validate those saved records without reading the original sources.
 
-### 4.7 Occupation-skill graph audit (`benchmark.occupation_skill_graph`)
+### 4.7 P02 effective recurrent entry (`benchmark.multivariate_time_series`)
+
+`benchmark/multivariate_time_series/effective_temporal_training.py` is the
+protocol-isolated CPU recurrent entry for `P2-effective-training-L6-H3-v3`
+(`research/phases/P02/protocol-v3.md`, its immutable v2 ancestor and the
+inherited v1/P01 basis). New evidence binds the ordered v3, v2 and v1 protocol
+identities. Formal v3 scope is r0/count/GRU only, and formal operations reject
+v1/v2 evidence and require the research-owned v3 protocol to be finalized.
+It is intentionally **staged**
+instead of one implicit train-then-test call:
+
+```text
+preflight -> fit -> select -> diagnose -> report
+                          \-> recompute / compare (saved evidence only)
+preflight -> resume (parent-linked recovery)
+budget-debit (existing-ledger accounting only)
+```
+
+`fit` receives only training and validation observations; the four rolling test
+windows 24..27 are constructed exclusively by the explicit `report` stage after
+the frozen selection and the section-5 validation diagnostics.
+
+**Dedicated environment.** This entry needs a CPU PyTorch build plus NumPy,
+pandas, PyArrow and psutil. It does not need the root CUDA/DGL requirements:
+
+```bash
+conda activate job-sdf-baseline
+python -m pip install --no-cache-dir numpy pandas pyarrow torch psutil
+```
+
+The CLI forces `OMP/OPENBLAS/MKL/NUMEXPR/VECLIB` and torch to one thread before
+torch is imported, and fits use CPU float32 with deterministic algorithms.
+
+**Purpose and namespaces.** `--purpose development` is the default and writes the
+ignored `scratch/effective-temporal/`; `--purpose formal` writes
+`research/runs/`. A development output that resolves inside `research/runs/`
+(including through a symlink alias) is rejected before any directory or worker is
+created. Purpose never changes a scientific calculation. Formal operation
+requires a complete 400-epoch / 7,600-update protocol trajectory and is a research-side
+authorization decision, not an implementation action.
+
+Commands (run from the repository root; one worker at a time, fresh
+non-overwriting run identity):
+
+```bash
+# machine-readable preflight; works without real data
+python -m benchmark.multivariate_time_series.effective_temporal_training preflight \
+    --data-name r0 --model GRU --seed 0 --purpose development \
+    --run-id probe-r0-preflight --output-root scratch/effective-temporal
+
+# two seed-0 learning-rate screening candidates (1e-3 and 3e-3)
+python -m benchmark.multivariate_time_series.effective_temporal_training fit \
+    --data-name r0 --model GRU --seed 0 --learning-rate 1e-3 \
+    --candidate-role screening --repeat-role a \
+    --run-id p02-r0-gru-s0-lr1e-3 --purpose development \
+    --output-root scratch/effective-temporal
+python -m benchmark.multivariate_time_series.effective_temporal_training fit \
+    --data-name r0 --model GRU --seed 0 --learning-rate 3e-3 \
+    --candidate-role screening --repeat-role a \
+    --run-id p02-r0-gru-s0-lr3e-3 --purpose development \
+    --output-root scratch/effective-temporal
+
+# freeze the selection (winner is reused as repetition a by link, not refitted)
+python -m benchmark.multivariate_time_series.effective_temporal_training select \
+    --block-id p02-r0-gru --purpose development \
+    --output-root scratch/effective-temporal/blocks \
+    --candidate scratch/effective-temporal/p02-r0-gru-s0-lr1e-3 \
+    --candidate scratch/effective-temporal/p02-r0-gru-s0-lr3e-3
+
+# repetitions a for seeds 1/2 (seed 0 comes from the linked winner) and b for 0/1/2
+python -m benchmark.multivariate_time_series.effective_temporal_training fit \
+    --data-name r0 --model GRU --seed 1 --learning-rate 1e-3 \
+    --candidate-role confirmation --repeat-role a \
+    --run-id p02-r0-gru-s1-a --purpose development \
+    --output-root scratch/effective-temporal
+# ... and the equivalent b runs with --repeat-role b
+
+# section-5 gates from saved evidence (incomplete evidence never becomes a pass);
+# write one exclusive external JSON report; saved block/runs stay read-only
+python -m benchmark.multivariate_time_series.effective_temporal_training diagnose \
+    --block scratch/effective-temporal/blocks/p02-r0-gru --purpose development \
+    --a-run 0=scratch/effective-temporal/p02-r0-gru-s0-lr1e-3 \
+    --a-run 1=scratch/effective-temporal/p02-r0-gru-s1-a \
+    --a-run 2=scratch/effective-temporal/p02-r0-gru-s2-a \
+    --b-run 0=scratch/effective-temporal/p02-r0-gru-s0-b \
+    --b-run 1=scratch/effective-temporal/p02-r0-gru-s1-b \
+    --b-run 2=scratch/effective-temporal/p02-r0-gru-s2-b \
+    --ridge <identity-checked Ridge validation evidence.json> \
+    --report scratch/effective-temporal/reports/p02-r0-gru-diagnose.json
+
+# explicit four-window test report after the selection/diagnostics are frozen
+python -m benchmark.multivariate_time_series.effective_temporal_training report \
+    --data-name r0 \
+    --block scratch/effective-temporal/blocks/p02-r0-gru \
+    --run scratch/effective-temporal/p02-r0-gru-s0-lr1e-3 \
+    --diagnostics scratch/effective-temporal/reports/p02-r0-gru-diagnose.json \
+    --run-id p02-r0-gru-test-report --purpose development \
+    --output-root scratch/effective-temporal
+# optional coverage evidence: --graph <raw graph parquet> or --mask-bundle <npz>
+
+# saved-only checks (no source demand/graph read, no fitting, no torch needed)
+python -m benchmark.multivariate_time_series.effective_temporal_training recompute \
+    --run-dir scratch/effective-temporal/p02-r0-gru-test-report \
+    --report scratch/effective-temporal/reports/p02-r0-gru-recompute.json
+python -m benchmark.multivariate_time_series.effective_temporal_training compare \
+    --run-a scratch/effective-temporal/p02-r0-gru-s0-a \
+    --run-b scratch/effective-temporal/p02-r0-gru-s0-b \
+    --report scratch/effective-temporal/reports/p02-r0-gru-repeat.json
+
+# parent-linked recovery from the last complete epoch
+python -m benchmark.multivariate_time_series.effective_temporal_training resume \
+    --parent scratch/effective-temporal/p02-r0-gru-s1-a \
+    --run-id p02-r0-gru-s1-a-resume --purpose development \
+    --output-root scratch/effective-temporal --data-name r0
+```
+
+`fit` accepts `--model`, `--seed`, `--learning-rate`, `--epochs` (frozen at 400
+for formal runs), `--hidden-size`, `--layers`, `--node-chunk`, `--grad-clip`,
+`--threads` (only 1), `--candidate-role`, `--repeat-role`, and `--setup-seconds`
+for a conservative development timing injection. Measured setup time is always
+included.
+
+`resume` takes the parent run through `--parent` and inherits its model, seed,
+training controls, candidate and repeat roles, ledger, and batch. Both commands
+accept `--ledger`, `--batch-id`, `--remaining-fits`, `--monitor-interval`,
+`--memory-limit-bytes`, and `--takeover-stale`. If supplied to `resume`,
+`--ledger` and `--batch-id` must match the parent. For software rehearsal only,
+both commands accept `--memory-available-bytes` and `--disk-free-bytes` to inject
+the preflight resource readings. Formal preflight measures the machine.
+The RSS limit must be a positive integer. Formal `fit`/`resume` reject values
+above 8 GiB before starting a worker; smaller conservative limits are allowed.
+Development RSS overrides are recorded in effective protocol controls and make
+those controls incomplete, including when inherited by a resumed trajectory.
+
+Formal `fit` and `resume` validate the training configuration against the frozen
+protocol, including its 400-epoch target, before starting a worker. The
+configuration comes from the parent for `resume`. Training controls that depart
+from the frozen protocol are labelled development overrides and are ineligible
+for formal reporting. Fixed-parameter score blocks are saved at initialization and
+epochs 10, 50, 100, 200, 300 and 400. The budget-tail gate uses the best validation MSE
+through epoch 320 and through epoch 400, reported as `b320` and `b400`; v2
+`b160`/`b200` evidence is not reinterpreted.
+The conservative full-fit estimate is `1.3*(setup + 2*400*t)`, where `t` is
+the median complete-epoch duration over epochs 6 through 10.
+
+The explicit `budget-debit` operation registers conservative prior preparation
+time without opening data or starting a worker. It requires an existing matching
+ledger and stable debit identity:
+
+```bash
+python -m benchmark.multivariate_time_series.effective_temporal_training budget-debit \
+    --ledger scratch/effective-temporal/ledger.json --batch-id p02-t006 \
+    --debit-id preparation-2026-11 --seconds 900 \
+    --reason "conservative prior preparation allowance"
+```
+
+Ledger and budget reports keep measured/replayed execution, debits and forecasts
+separate. Effective cumulative usage is measured/replayed time plus debits.
+Forecasts remain nonbinding. Public standalone preflight is measured against an
+explicit existing ledger. Research-side helpers can record measured duration
+with `temporal.resources.record_helper_cost`, supplying the existing ledger path,
+batch ID, unique execution ID, elapsed seconds and reason.
+
+**Exit codes.** `0` pass/completed, `1` failed, `2` usage or protocol violation,
+`3` paused (resource/cost/batch stop, recovery point preserved), `4` incomplete
+(unfrozen selection, incomplete gates, or a labelled development report).
+
+**Outputs (artifact format v2).** A fit/resume directory contains
+`config.json`, `command.json`, `provenance.json`, `status.json`, `report.json`,
+`summary.md`, `keys.npy`, `months.json`, `splits.json`, `preprocessing.json`,
+`masks.npz`, `history.json`, `scores.json`, `gradients.json`, `baselines.json`,
+`fit-diagnostics.json`, `validation/{prediction,gold}.npy`,
+`validation/metrics.json`, `weights/best.pt`, `recovery/last.pt`, `cost.json`,
+`monitor.json`, `epoch-timing.json`, `billing.json`, `arrays-sha256.json` and `events.jsonl`.
+`diagnose` writes its complete frozen gate evidence into the single external
+`--report` JSON. It leaves the block, all trajectories and Ridge evidence unchanged.
+A report directory adds
+`test/{prediction,gold}.npy`, `test/windows.json`, copied validation/selection/
+diagnostics evidence and `coverage.json`; `report --diagnostics <report.json>`
+consumes the explicitly frozen diagnose report. Formal reporting requires this
+report and accepts each linked seed 0/1/2 repetition a/b at the selected rate;
+it verifies membership and unchanged evidence before constructing test arrays. Only `summary.md`, `provenance.json`,
+`command.json` and `report.json` are Git-readable entries under the existing
+generic ignore policy; full arrays/checkpoints remain local evidence and their
+delivery/sealing is research-side.
+
+**Check contract.** `diagnose`, `recompute` and `compare` read saved evidence and write
+exactly one exclusive JSON report; the destination is refused when it exists or
+resolves inside a consumed run. `compare` validates the scientific condition
+first (dataset, data contents, canonical keys, split, protocol content, model,
+seed, learning rate, effective configuration and environment) and only then the
+normalized MAE bound `|a-b|/max(1,a,b) <= 1e-6` plus the maximum absolute
+prediction difference; test predictions are compared after final reporting.
+A usable destination retains a failure report and exits nonzero. Saved checks
+need NumPy and the saved artifacts; torch, pandas, Arrow, demand and graph readers
+are not required. Recompute derives sample counts from arrays and canonical keys.
+This current entry rejects v1 evidence rather than inferring a version from
+matching arrays. Historical v1 operations remain tied to runner `3bd9fa4` or its
+run-source baseline `bf5abed8`; v1/v2 checkpoints cannot resume under v3.
+When saved evidence links to an available active batch ledger, select, diagnose,
+report, recompute and compare enforce its cumulative 12-hour budget before work
+and at cancellation points between saved reads, metric units, seeds and inference
+chunks. Exhaustion retains paused/failed output and bills consumed time, including
+failure publication, outside the consumed directories. A native array or file
+operation finishes before the next cancellation point. Offline copies remain
+checkable without the original ledger; reports identify `live-batch` or `offline`
+accounting. An explicitly requested live ledger must exist. The effective budget
+gate includes conservative debits. Ledger summaries expose measured/replayed,
+estimated, debited and effective-used totals independently.
+
+Ridge validation JSON must supply `dataset`, `data_sha256`, `node_keys_sha256`,
+`split.validation_starts` and `split.validation_target_months` matching the
+neural evidence. Its `preprocessing` records `definition: "per-node standardization"`,
+the 27 `training_months`, `ddof: 0` and `constant_node_std: 1`. Its `selection`
+records a protocol-grid `lambda`, `selected_on: "validation"`,
+`metric: "validation original-unit MSE"` and `tie_break: "larger lambda"`.
+Finite `validation.MAE` and `validation.MSE` are required. Missing compatibility
+evidence keeps readiness incomplete.
+
+**Recovery contract.** `recovery/last.pt` is published atomically at every
+complete epoch and contains model/optimizer, RNG, epoch/update, next-window
+position, history, best snapshot, condition/data identity, bound source/environment
+and ledger/batch identity. `epoch-timing.json` records complete epoch durations
+including diagnostic and atomic checkpoint publication time. `resume` reserves a new output identity linked to the parent,
+validates data/protocol/configuration/source/environment/budget, and restarts only
+from the last complete epoch; the parent directory is never modified. Resume
+inherits the original ledger path, ledger ID, batch and total trajectory time;
+a missing/replaced ledger or a different path cannot reset either time budget.
+A stop is checked between bounded model operations, retaining the preceding
+complete checkpoint. The controller also terminates on sampled RSS/monitor
+failure and persists active cost through worker termination. Setup, complete
+epochs, final writes and failed/replayed work all count toward active time. Legacy
+checkpoints without `artifact_format_version` (and the old single-window
+`checkpoint.pt` format), and earlier v2 recovery files without bound execution
+and budget evidence, are rejected rather than upgraded.
+
+**Diagnostics.** `fit` saves fixed-parameter original-unit train/validation MSE
+and MAE at initialization, epochs 10/50/100/200 and the selected checkpoint, the
+complete per-epoch validation history, and mixed-parameter online training loss
+(clearly labelled as different-parameter). `diagnose` implements P02 section 5
+without changing thresholds and reports per-seed and aggregate gate evidence,
+including the all-zero diagnostic when a denominator is zero. `learning_ready`
+is a computed software state; it is not research acceptance, graph benefit or a
+claim of convergence.
+
+**Tests** (CPU, synthetic fixtures, no source data):
+
+```bash
+python -m unittest discover -s benchmark/multivariate_time_series/tests
+```
+
+### 4.8 Occupation-skill graph audit (`benchmark.occupation_skill_graph`)
 
 `benchmark/occupation_skill_graph/` is an independent CPU entry implementing
 `P2-occupation-skill-graph-v1` from `research/phases/P02/t009-graph-protocol.md`.
@@ -748,6 +999,11 @@ accept a scientific candidate, constitute real-data auditing or predict any
 benefit. Real published-data construction, real-data auditing and research-side
 acceptance are separate actions; prediction training and benefit comparisons
 remain T010 work.
+
+The shared graph is fitted from r2 demand and is keyed by skill ID. This
+version audits mappings to r0, region and r2. A comparison on r1 would need
+an audited mapping to the r1 forecast nodes under the T010 protocol.
+
 The older no-graph and published-graph entries keep their existing interfaces
 and scientific behavior.
 
@@ -776,6 +1032,10 @@ Job-SDF
  |    |    |-- cli.py                 # run / recompute / compare / align-v2 commands
  |    |    |-- requirements.txt       # NumPy + pandas + PyArrow only
  |    |    |-- tests/                 # CPU unittest suite with synthetic fixtures
+ |    |-- multivariate_time_series    # P02 effective recurrent entry (L6/H3, staged CLI)
+ |    |    |-- effective_temporal_training.py  # preflight/fit/select/diagnose/report checks
+ |    |    |-- temporal/              # protocol, data adapter, engine, diagnostics, recovery
+ |    |    |-- tests/                 # CPU fixture suite (synthetic Parquet + saved evidence)
  |-- dataset  # Job-SDF_data
  |    |-- demand
  |    |-- entity_map

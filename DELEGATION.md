@@ -33,18 +33,15 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 - 本文件是指针，不是进度表：不要把 `tasks.md` 的勾选状态镜像到这里、`research/state.md` 或阶段计划。
   研究任务状态以阶段计划为准，变更级进度以变更目录为准；OpenSpec 的 PASS 是研究验收的**证据**，不是验收本身。
 - 研究侧收尾属于常规记录维护；若收尾包含需要新授权的动作（正式运行实验、封存、commit、push），只报告并等待授权。
-- 本文件不改变任何 skill 的行为；`.agents/skills/` 下的 skill 通过各自的更新流程维护，并对各自的流程保持权威。
+- 本文件不改变任何 skill；`.agents/skills/` 下的 skill 保持未修改，并对各自的流程保持权威。
 
 ## 当前委托
 
 | 字段 | 值 |
 | --- | --- |
 | Status | `closed` |
-| 变更名 | `add-occupation-skill-graph-audit` |
-| 研究任务 | P02-T009（见 [P02 计划](research/phases/P02/plan.md) §3.1） |
-| 登记时间 | 2026-11-07 |
-| 委派给 | OpenSpec；本轮完整提案，后续 apply → 独立 verify → archive；研究侧不代跑 |
-| 结束判据 | 本文件 §结束判据两条；独立验证覆盖构图协议的训练期边界、两个分数、全零／平分、稀疏化、共享图映射、趋势未知、预算终态与来源证据；旧 runner 定义不变 |
-| 研究侧收尾 | 核对归档 PASS 与当前实现后接受软件就绪并关闭指针，更新 T009 证据与 state；随后按 D039 在本机预检、构造并审计两候选，依据实际结构／成本／限制决定冻结或修订，另存分析证据。软件 PASS 不代表 T009 完成，不启动预测训练，不封存、commit 或 push |
-| 上次核对 | 2026-11-07：活跃变更不存在、归档独立 PASS、当前相关实现与验证依据一致；详见[研究侧回收核对](research/reports/p02-t009-software-acceptance-20261107-01/report.md) |
-| 回收记录 | 按 D040 接受软件就绪并关闭。T009 保持进行中，真实源／目标预检、构图、审计和冻结未执行；D039 后续授权保留，本轮在回收处结束，无代码修改、训练、封存、commit 或 push |
+| 变更名 | `repair-temporal-diagnostics-identity` |
+| 研究任务 | P02-T006 |
+| 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
+| 研究侧收尾 | 对照 [D046 参数化协议](research/decisions.md#d046-t006-参数化训练族与同配置延长)、[v5 协议](research/phases/P02/protocol-v5-parametric-gru.md)及 [region GPU 执行报告](research/reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)，核对诊断摘要完整内容身份和报告入口校验修复，记录软件就绪证据。保持 T006 `in_progress`，正式拟合、学习与重复检查、四窗口结果及 T006 整体研究验收仍由研究侧负责；保留原始诊断与已生成修补副本作为历史证据。 |
+| Recycle record | 2026-12-04 研究侧核对[归档验证](openspec/changes/archive/2026-12-04-repair-temporal-diagnostics-identity/verification.md) Verdict PASS、状态文件哈希与当前实现内容，确认主规格已同步，并按 D046/v5 接受诊断摘要完整内容身份修复的软件就绪。研究侧记录见[软件就绪验收](research/reports/p02-t006-diagnostics-identity-closeout-20261204-01/report.md)；T006 保持 `in_progress`，原始诊断和已生成修补副本保留，后续 r1 研究与整体验收仍待完成。 |

@@ -64,11 +64,12 @@ def write_demand(
     signal: np.ndarray,
     *,
     shuffle_seed: Optional[int] = None,
+    allow_r1: bool = False,
 ) -> Path:
     """Write a demand Parquet table, optionally shuffling the rows."""
     import pandas as pd
 
-    key_columns = list(protocol.node_key_columns(data_name))
+    key_columns = list(protocol.node_key_columns(data_name, allow_r1=allow_r1))
     frame = pd.DataFrame(np.asarray(keys, dtype=np.int64), columns=key_columns)
     for index, month in enumerate(MONTHS):
         frame[month] = np.asarray(signal, dtype=np.float64)[:, index]

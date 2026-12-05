@@ -1,0 +1,76 @@
+{
+  "batch_active_seconds": 14682.942911790953,
+  "batch_debited_seconds": 900.0,
+  "batch_effective_used_seconds": 14682.942911790953,
+  "batch_limit_seconds": 43200,
+  "batch_measured_replayed_seconds": 13782.942911790953,
+  "checks": {
+    "batch": {
+      "debited_seconds": 900.0,
+      "deducted_seconds": 52.188663000000815,
+      "effective_used_seconds": 14682.942911790953,
+      "estimated_seconds": 3004.3546477098403,
+      "limit": 43200,
+      "measured_replayed_seconds": 13782.942911790953,
+      "projected_fits": 5,
+      "projected_seconds": 29652.527487340154,
+      "projection_fit_seconds": 3004.3546477098403,
+      "remaining_fits": 5,
+      "status": "pass",
+      "tier_fit_limit": 7,
+      "tier_fits_completed": 2
+    },
+    "sample_complete": {
+      "required": 10,
+      "status": "pass",
+      "value": 10
+    },
+    "sample_duration": {
+      "limit": 900,
+      "status": "pass",
+      "value": 52.188663000000815
+    },
+    "single_fit": {
+      "estimated_seconds": 3004.3546477098403,
+      "limit": 3600,
+      "spent_seconds": 52.188663000000815,
+      "status": "pass",
+      "value": 3056.543310709841
+    },
+    "steady_state": {
+      "epochs": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "median_epoch_seconds": 1.8990002999998978,
+      "status": "pass"
+    }
+  },
+  "deducted_seconds": 52.188663000000815,
+  "epochs": 600,
+  "estimate_definition": "1.3 * (setup + 2*epochs*t), t = median complete-epoch wall time over epochs 6..10",
+  "estimate_seconds": 3004.3546477098403,
+  "estimated": {
+    "fit_seconds": 3004.3546477098403
+  },
+  "fit_limit_seconds": 3600,
+  "measured": {
+    "epoch_median_seconds": 1.8990002999998978,
+    "sample_seconds": 52.188663000000815
+  },
+  "projected_fits": 5,
+  "reasons": [],
+  "remaining_fits": 5,
+  "sample_epochs": 10,
+  "sample_measured_seconds": 52.188663000000815,
+  "setup_seconds": 32.241676699999516,
+  "spent_seconds": 52.188663000000815,
+  "status": "ok",
+  "steady_state_median_seconds": 1.8990002999998978,
+  "tier_fit_limit": 7,
+  "tier_fits_completed": 2,
+  "unknown": []
+}

@@ -1,0 +1,843 @@
+{
+  "block_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-20261203-01",
+  "created": "2026-12-03T20:21:15+08:00",
+  "decision": {
+    "a_stage": {
+      "gates": {
+        "baseline_compatibility": {
+          "evidence": {
+            "expected": {
+              "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+              "dataset": "region",
+              "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+              "protocol_sha256": "93562314a26fd8e49f9e3cfcfd905be50d41fb5555606779c2a14638a4d83da0",
+              "split_validation_months": [
+                "2023-04",
+                "2023-05",
+                "2023-06"
+              ],
+              "split_validation_starts": [
+                21
+              ]
+            },
+            "naive_validation": {
+              "LastValue": {
+                "MAE": 33.379300499643115,
+                "MSE": 19084.344447843378,
+                "elements": 49035
+              },
+              "SeasonalNaive12": {
+                "MAE": 40.61170592433976,
+                "MSE": 40094.88599979606,
+                "elements": 49035
+              },
+              "TrainMean27": {
+                "MAE": 30.898112837013628,
+                "MSE": 24060.93747449227,
+                "elements": 49035
+              },
+              "WindowMean6": {
+                "MAE": 30.769933041025116,
+                "MSE": 24205.08079942898,
+                "elements": 49035
+              },
+              "Zero": {
+                "MAE": 148.96131334760886,
+                "MSE": 561031.2225553177,
+                "elements": 49035
+              }
+            },
+            "reasons": [],
+            "ridge": {
+              "compatibility": [
+                "node",
+                "month",
+                "source-data",
+                "split",
+                "selection",
+                "preprocessing"
+              ],
+              "mismatches": [],
+              "note": "neural RMS and Ridge per-node standardization are different preprocessing conditions; compatibility is checked on node/month/source/split identity, not on a shared scaler",
+              "provided": {
+                "data_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+                "dataset": "region",
+                "keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+                "preprocessing": {
+                  "constant_node_std": 1.0,
+                  "ddof": 0,
+                  "definition": "per-node standardization",
+                  "training_months": [
+                    "2021-01",
+                    "2021-02",
+                    "2021-03",
+                    "2021-04",
+                    "2021-05",
+                    "2021-06",
+                    "2021-07",
+                    "2021-08",
+                    "2021-09",
+                    "2021-10",
+                    "2021-11",
+                    "2021-12",
+                    "2022-01",
+                    "2022-02",
+                    "2022-03",
+                    "2022-04",
+                    "2022-05",
+                    "2022-06",
+                    "2022-07",
+                    "2022-08",
+                    "2022-09",
+                    "2022-10",
+                    "2022-11",
+                    "2022-12",
+                    "2023-01",
+                    "2023-02",
+                    "2023-03"
+                  ]
+                },
+                "selection": {
+                  "lambda": 0.0001,
+                  "metric": "validation original-unit MSE",
+                  "selected_on": "validation",
+                  "tie_break": "larger lambda"
+                },
+                "split": {
+                  "validation_starts": [
+                    21
+                  ],
+                  "validation_target_months": [
+                    "2023-04",
+                    "2023-05",
+                    "2023-06"
+                  ]
+                },
+                "validation": {
+                  "MAE": 27.92989489877838,
+                  "MSE": 18138.51807131165
+                }
+              }
+            },
+            "status": "pass"
+          },
+          "name": "baseline_compatibility",
+          "reasons": [],
+          "status": "pass"
+        },
+        "beyond_zero_baseline": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "beyond_zero_baseline",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "improvement": 0.7733796739511258,
+              "model_MAE": 33.757661399503625,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+              "seed": 0,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            },
+            {
+              "improvement": 0.8144727707916636,
+              "model_MAE": 27.63637972461666,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+              "seed": 1,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            },
+            {
+              "improvement": 0.8028313888549701,
+              "model_MAE": 29.370495267087644,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+              "seed": 2,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "validation_MAE_improvement_over_Zero": 0.05,
+            "zero_denominator": "unavailable / all-zero diagnostic, never a pass"
+          }
+        },
+        "budget_tail_stability": {
+          "failing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "incomplete_seeds": [],
+          "name": "budget_tail_stability",
+          "passing_seeds": [],
+          "per_seed": [
+            {
+              "b320": 15537.287142967823,
+              "b400": 15035.93989472784,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.032267360680586554,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+              "seed": 0,
+              "status": "fail"
+            },
+            {
+              "b320": 13898.577799685501,
+              "b400": 13222.052960290619,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.048675832099180014,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+              "seed": 1,
+              "status": "fail"
+            },
+            {
+              "b320": 14064.127608380912,
+              "b400": 12816.565999828832,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.08870522532863317,
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+              "seed": 2,
+              "status": "fail"
+            }
+          ],
+          "reasons": [
+            "seed 0: budget-tail relative change 0.0322674 exceeds 0.01; the block remains budget-limited",
+            "seed 1: budget-tail relative change 0.0486758 exceeds 0.01; the block remains budget-limited",
+            "seed 2: budget-tail relative change 0.0887052 exceeds 0.01; the block remains budget-limited"
+          ],
+          "required_passing_seeds": 2,
+          "status": "fail",
+          "threshold": {
+            "best_through_epoch": 320,
+            "full_budget_epoch": 400,
+            "relative": 0.01,
+            "required_seeds": 2
+          }
+        },
+        "complete_and_finite_trajectories": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "complete_and_finite_trajectories",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 3,
+          "status": "pass",
+          "threshold": "every required a run covers all 400 epochs finitely"
+        },
+        "definite_learning": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "definite_learning",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+              "seed": 0,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 24038.661729052023,
+                "train_initial_MSE": 482724.5591000712,
+                "train_reduction": 0.9502021157285501,
+                "validation_best_MSE": 15035.93989472784,
+                "validation_initial_MSE": 586877.6169491495,
+                "validation_reduction": 0.9743797693752722
+              }
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+              "seed": 1,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 24753.754833665575,
+                "train_initial_MSE": 475693.4300331446,
+                "train_reduction": 0.9479627985781919,
+                "validation_best_MSE": 13222.052960290619,
+                "validation_initial_MSE": 576445.610781122,
+                "validation_reduction": 0.9770627918523418
+              }
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+              "seed": 2,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 24713.2753131599,
+                "train_initial_MSE": 483204.2219255781,
+                "train_reduction": 0.9488554234590976,
+                "validation_best_MSE": 12816.565999828832,
+                "validation_initial_MSE": 587841.7296621564,
+                "validation_reduction": 0.9781972504619657
+              }
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "train_MSE_reduction": 0.1,
+            "validation_MSE_reduction": 0.05
+          }
+        },
+        "frozen_evidence_identity": {
+          "incomplete": [],
+          "name": "frozen_evidence_identity",
+          "per_seed": [],
+          "problems": [],
+          "reasons": [],
+          "status": "pass"
+        }
+      },
+      "status": "fail"
+    },
+    "a_stage_status": "fail",
+    "completed_tier_fits": {
+      "count": 4,
+      "fits": [
+        {
+          "role": "a",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+          "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+          "seed": 0
+        },
+        {
+          "role": "screening",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+          "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr3e3-a-20261203-01",
+          "seed": 0
+        },
+        {
+          "role": "a",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+          "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+          "seed": 1
+        },
+        {
+          "role": "a",
+          "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+          "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+          "seed": 2
+        }
+      ]
+    },
+    "cost": {
+      "batch_id": "p02-t006-effective-20261108-01",
+      "checks": {
+        "predecessor_complete": {
+          "required": 400,
+          "status": "pass",
+          "value": 400
+        },
+        "projection": {
+          "epochs": 600,
+          "outstanding_fits": 7,
+          "projected_seconds": 17308.378343609314,
+          "remaining_seconds": 35882.721267609035,
+          "status": "pass",
+          "tier_fit_limit": 7
+        },
+        "steady_state": {
+          "epochs": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "median_epoch_seconds": 1.5514370999990206,
+          "status": "pass"
+        }
+      },
+      "completed_tier_fits": 4,
+      "estimate_definition": "1.3 * (setup + 2*E_successor*t), t = predecessor median complete-epoch wall time over epochs 6..10",
+      "estimate_seconds": 2472.6254776584733,
+      "estimated": {
+        "fit_seconds": 2472.6254776584733
+      },
+      "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+      "ledger_path": "E:\\大创\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json",
+      "measured": {
+        "epoch_median_seconds": 1.5514370999990206
+      },
+      "outstanding_fits": 7,
+      "predecessor_epochs": 400,
+      "predecessor_measured_seconds": 0.0,
+      "predecessor_steady_state_median_seconds": 1.5514370999990206,
+      "projected_seconds": 17308.378343609314,
+      "reasons": [],
+      "remaining_balance_seconds": 35882.721267609035,
+      "remaining_seconds": 35882.721267609035,
+      "setup_seconds": 40.29507820000072,
+      "status": "ok",
+      "successor_epochs": 600,
+      "tier_fit_limit": 7
+    },
+    "gates": {
+      "baseline_compatibility": "pass",
+      "beyond_zero_baseline": "pass",
+      "budget_tail_stability": "fail",
+      "complete_and_finite_trajectories": "pass",
+      "definite_learning": "pass",
+      "frozen_evidence_identity": "pass"
+    },
+    "learning_ready": false,
+    "next": "next-tier",
+    "next_tier": {
+      "epochs": 600,
+      "tier_id": "600"
+    },
+    "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+    "readiness": "fail",
+    "reasons": [],
+    "tail_only_failure": true,
+    "test_scores_used": false,
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        320,
+        400
+      ],
+      "epochs": 400,
+      "id": "400",
+      "tail_end_epoch": 400,
+      "tail_start_epoch": 320
+    },
+    "tier_id": "400",
+    "transition": {
+      "cost": {
+        "batch_id": "p02-t006-effective-20261108-01",
+        "checks": {
+          "predecessor_complete": {
+            "required": 400,
+            "status": "pass",
+            "value": 400
+          },
+          "projection": {
+            "epochs": 600,
+            "outstanding_fits": 7,
+            "projected_seconds": 17308.378343609314,
+            "remaining_seconds": 35882.721267609035,
+            "status": "pass",
+            "tier_fit_limit": 7
+          },
+          "steady_state": {
+            "epochs": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "median_epoch_seconds": 1.5514370999990206,
+            "status": "pass"
+          }
+        },
+        "completed_tier_fits": 4,
+        "estimate_definition": "1.3 * (setup + 2*E_successor*t), t = predecessor median complete-epoch wall time over epochs 6..10",
+        "estimate_seconds": 2472.6254776584733,
+        "estimated": {
+          "fit_seconds": 2472.6254776584733
+        },
+        "ledger_id": "f93290f346bc47e9914be45203c5edc3",
+        "ledger_path": "E:\\大创\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ledger.json",
+        "measured": {
+          "epoch_median_seconds": 1.5514370999990206
+        },
+        "outstanding_fits": 7,
+        "predecessor_epochs": 400,
+        "predecessor_measured_seconds": 0.0,
+        "predecessor_steady_state_median_seconds": 1.5514370999990206,
+        "projected_seconds": 17308.378343609314,
+        "reasons": [],
+        "remaining_balance_seconds": 35882.721267609035,
+        "remaining_seconds": 35882.721267609035,
+        "setup_seconds": 40.29507820000072,
+        "status": "ok",
+        "successor_epochs": 600,
+        "tier_fit_limit": 7
+      },
+      "from_tier_id": "400",
+      "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+      "predecessor_data": {
+        "dataset": "region",
+        "mode": "count",
+        "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+        "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+        "split": {
+          "fitting_month_count": 27,
+          "horizon": 3,
+          "input_length": 6,
+          "months": [
+            "2021-01",
+            "2021-02",
+            "2021-03",
+            "2021-04",
+            "2021-05",
+            "2021-06",
+            "2021-07",
+            "2021-08",
+            "2021-09",
+            "2021-10",
+            "2021-11",
+            "2021-12",
+            "2022-01",
+            "2022-02",
+            "2022-03",
+            "2022-04",
+            "2022-05",
+            "2022-06",
+            "2022-07",
+            "2022-08",
+            "2022-09",
+            "2022-10",
+            "2022-11",
+            "2022-12",
+            "2023-01",
+            "2023-02",
+            "2023-03",
+            "2023-04",
+            "2023-05",
+            "2023-06",
+            "2023-07",
+            "2023-08",
+            "2023-09",
+            "2023-10",
+            "2023-11",
+            "2023-12"
+          ],
+          "name": "main",
+          "omitted_reasons": {
+            "19": "train_validation_target_overlap",
+            "20": "train_validation_target_overlap",
+            "22": "validation_eval_target_overlap",
+            "23": "validation_eval_target_overlap"
+          },
+          "omitted_starts": [
+            19,
+            20,
+            22,
+            23
+          ],
+          "test_starts": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "test_target_months": [
+            "2023-07",
+            "2023-08",
+            "2023-09",
+            "2023-10",
+            "2023-11",
+            "2023-12"
+          ],
+          "train_starts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "train_target_months": [
+            "2021-07",
+            "2021-08",
+            "2021-09",
+            "2021-10",
+            "2021-11",
+            "2021-12",
+            "2022-01",
+            "2022-02",
+            "2022-03",
+            "2022-04",
+            "2022-05",
+            "2022-06",
+            "2022-07",
+            "2022-08",
+            "2022-09",
+            "2022-10",
+            "2022-11",
+            "2022-12",
+            "2023-01",
+            "2023-02",
+            "2023-03"
+          ],
+          "validation_starts": [
+            21
+          ],
+          "validation_target_months": [
+            "2023-04",
+            "2023-05",
+            "2023-06"
+          ]
+        }
+      },
+      "to_epochs": 600,
+      "to_tier_id": "600",
+      "transition_id": "stage-transition:a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600"
+    }
+  },
+  "decision_sha256": "5f3594acae03fd01ebe59147e472345e8b30dc865c16b8119a1a3147f373a587",
+  "declares_research_acceptance": false,
+  "diagnostics_sha256": "d9a7e058f56b31943bf75464c9830ad14656722061e7a2048837b5e91b627c3c",
+  "inputs": {
+    "a_runs": {
+      "0": {
+        "condition_id": "e8b84de39a2bd6f03b09e11cf35b78259d0b6f448df6131a047d551c6488a88d",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "GRU",
+          "node_chunk": 2048,
+          "seed": 0,
+          "threads": 1
+        },
+        "evidence_sha256": "625c6e0e0e187ddf5689379eb20958a7763246846d869ec07429beca72a5af55",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+        "run_id": "p02-t006-region-gru-v5-cuda-400-s0-lr1e3-a-20261203-02",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 33.757661399503625,
+          "MSE": 15035.93989472784,
+          "epoch": 346,
+          "updates": 6574
+        }
+      },
+      "1": {
+        "condition_id": "82fb337fefd7443eab7f0c3b6a0de331b6acc40ee228295086a302d4c3fa0aef",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "GRU",
+          "node_chunk": 2048,
+          "seed": 1,
+          "threads": 1
+        },
+        "evidence_sha256": "97f3e540f7b5be440c5025280f8adc2527ff91671ee46adac20a87bffe93665e",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+        "run_id": "p02-t006-region-gru-v5-cuda-400-s1-lr1e3-a-resume-20261203-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 27.63637972461666,
+          "MSE": 13222.052960290619,
+          "epoch": 361,
+          "updates": 6859
+        }
+      },
+      "2": {
+        "condition_id": "d51d3372991110343648a6bb3668826f4a3c67f01074ae0cc0d54ff63ae6e1ba",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "GRU",
+          "node_chunk": 2048,
+          "seed": 2,
+          "threads": 1
+        },
+        "evidence_sha256": "1ad62f2470e56d9df06c60fc28f6eb01858713556535a10b1b22bb8bb730a299",
+        "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+        "run_dir": "E:\\大创\\benchmark\\research\\runs\\p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+        "run_id": "p02-t006-region-gru-v5-cuda-400-s2-lr1e3-a-20261203-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 29.370495267087644,
+          "MSE": 12816.565999828832,
+          "epoch": 400,
+          "updates": 7600
+        }
+      }
+    },
+    "b_runs": {}
+  },
+  "kind": "stage-decision",
+  "plan_sha256": "a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe",
+  "purpose": "formal",
+  "ridge": {
+    "path": "E:\\大创\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ridge-region-validation.json",
+    "sha256": "ad2080fa491d85302dc11064553a34308c1002e919d4ca976f4be411be289fb2"
+  },
+  "selection_sha256": "3350f40f928028f88cde1c76da9558d2847fe7549e0b0583f87fa8603d8aadac",
+  "test_scores_used": false,
+  "tier": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400
+    ],
+    "epochs": 400,
+    "id": "400",
+    "tail_end_epoch": 400,
+    "tail_start_epoch": 320
+  },
+  "tier_id": "400",
+  "transition": {
+    "from_tier_id": "400",
+    "to_tier_id": "600",
+    "transition_id": "stage-transition:a7622f28aca62505557cf469466236a9c3ee9448542f639d881bbb391808d8fe:400->600"
+  },
+  "version": 1
+}

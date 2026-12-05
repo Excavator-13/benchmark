@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "plan_sha256": "a0309a4a3cf1d7dba80c326bc104360a8589d6e76fa8cc98c31dd4582129e7f4",
+  "protocol_identity": {
+    "scientific_version": "P2-effective-training-L6-H3-v4-region",
+    "documents": [
+      {
+        "path": "research/phases/P02/protocol-v4-region.md",
+        "sha256": "ce7535aa7791143aca8f20e0eb1380b4408434d71fb0358add3b4527d044448c"
+      },
+      {
+        "path": "research/phases/P02/protocol-v3.md",
+        "sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5"
+      },
+      {
+        "path": "research/phases/P02/protocol-v2.md",
+        "sha256": "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
+      },
+      {
+        "path": "research/phases/P02/protocol.md",
+        "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+      }
+    ]
+  }
+}

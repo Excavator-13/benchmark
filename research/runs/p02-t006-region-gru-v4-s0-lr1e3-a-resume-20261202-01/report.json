@@ -1,0 +1,93 @@
+{
+  "artifact_format_version": 2,
+  "config": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "epochs": 400,
+    "grad_clip": 1.0,
+    "hidden_size": 32,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "model": "GRU",
+    "node_chunk": 2048,
+    "seed": 0,
+    "threads": 1
+  },
+  "cost": {
+    "reason": "cost sample does not apply to this short development trajectory",
+    "status": "not_measured"
+  },
+  "history_epochs": 400,
+  "kind": "fit-summary",
+  "parameter_count": 3459,
+  "paused": null,
+  "plan": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "epochs": 400,
+    "plan_sha256": "a0309a4a3cf1d7dba80c326bc104360a8589d6e76fa8cc98c31dd4582129e7f4",
+    "tail_end_epoch": 400,
+    "tail_start_epoch": 320,
+    "tier_id": "400",
+    "updates": 7600
+  },
+  "preprocessing_scale": 665.4296994753548,
+  "protocol_controls": {
+    "complete": true,
+    "deviations": [],
+    "resources": {
+      "complete": true,
+      "conservative_limit": false,
+      "development_override": false,
+      "protocol_rss_stop_bytes": 8589934592,
+      "rss_stop_bytes": 8589934592
+    }
+  },
+  "purpose": "formal",
+  "recovery_sha256": "66bdb1cee96e0d7dd81719dac8a88bf1ac6d4a61668d127c8e9d258f7b53ca6c",
+  "reproduction": {
+    "absolute_differences": {
+      "MAE": 0.0,
+      "MSE": 0.0
+    },
+    "reevaluated": {
+      "MAE": 33.75786338114854,
+      "MSE": 15035.969013564903
+    },
+    "saved": {
+      "MAE": 33.75786338114854,
+      "MSE": 15035.969013564903
+    },
+    "status": "pass",
+    "tolerance": 1e-06
+  },
+  "scientific_version": "P2-effective-training-L6-H3-v4-region",
+  "selected_epoch": 346,
+  "selected_updates": 6574,
+  "status": "completed",
+  "total_updates": 7600,
+  "validation": {
+    "best": {
+      "MAE": 33.75786338114854,
+      "MSE": 15035.969013564903,
+      "epoch": 346
+    },
+    "initial": {
+      "MAE": 193.53278222219754,
+      "MSE": 586877.6210189647
+    }
+  },
+  "warnings": []
+}
