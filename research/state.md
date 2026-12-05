@@ -14,8 +14,8 @@ region/count/GRU 已按 [GPU 运行计划](phases/P02/t006-region-gru-v5-cuda.js
 
 r1/count/GRU 已按 [v5 CUDA 运行计划](phases/P02/t006-r1-gru-v5-cuda.json)完成筛选及三组同 seed a/b 重复，完整 readiness、四窗口测试报告及保存产物复算通过。r0、region 和 r1 的证据已按阶段计划完成 T006 研究侧验收。原账本已入账，worker 锁已释放。[r1 执行与验收](reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/report.md)
 
-T006 验收后补齐四窗口 LastValue/Ridge 同口径结果和三粒度发布图覆盖掩码。r1 seed 2 逐轮轨迹、GRU 覆盖组误差和逐节点差值需原执行根保存的数组与历史。恢复命令及文件身份见[基线补查](analyses/p02-t006-baseline-followup-20261205-01/report.md)。
+T006 验收后的补查已收齐。原 Windows 执行机回传 r1 seed 2 的逐轮轨迹、三粒度 GRU 覆盖组误差和逐节点配对计数，均已与本机证据核对。[基线补查](analyses/p02-t006-baseline-followup-20261205-01/report.md)
 
 ## 下一可执行动作
 
-按 [P02 §4.3](phases/P02/plan.md#43-t007-基线误差与覆盖对照) 核对 T007 的发布图和节点顺序，准备固定融合强度、真实图与保度打乱对照。可在原执行根补算 T006 的逐轮诊断及 GRU 覆盖组误差。T008 的 LSTM 与 EvolveGCN-H 架构参照按 D043/D044 准备。
+按 [P02 §4.3](phases/P02/plan.md#43-t007-基线误差与覆盖对照) 核对 T007 的发布图和节点顺序，准备固定融合强度、真实图与保度打乱对照，并验证正式入口对 r1 覆盖掩码的接入。T008 的 LSTM 与 EvolveGCN-H 架构参照按 D043/D044 准备。

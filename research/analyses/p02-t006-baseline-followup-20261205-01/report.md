@@ -12,7 +12,7 @@
 
 改善率以截至第 480 轮的历史最优值为分母。seed 0、1 满足 ≤1%，区块达到预定的 2/3 门槛。seed 2 单独未通过末段门。seed 2/a 在第 297 轮后恢复，独立的 2/b 连续跑完。两条轨迹均在第 600 轮选中 checkpoint，最终验证预测最大绝对差为 0，现有证据不支持把末段改善归因于续跑。原正式测试使用 seed 0 第 552 轮。[阶段判定](../../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/stage-r1-a-20261204-01.json) · [a/b 诊断](../../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/diagnose-r1-ab-20261204-01.json)
 
-本机缺少两个原运行的 `history.json`，无法区分持续下降与最后几轮的低点。下文命令在原执行根可提取第 400–600 轮的逐轮验证 MSE、MAE、累计最优 MSE 和 a/b 最大差。定位末段收益的节点还需要同一验证集上较早 checkpoint 的预测，单靠逐轮标量和最优点预测无法分解。
+原 Windows 执行机已回传两条轨迹。第 400–600 轮共 201 个点，a/b 的验证 MSE、MAE 和历史最优 MSE 逐轮完全一致。第 481–600 轮每轮都刷新最优验证 MSE，最后 10 轮的下降为 117.92，占末段总降幅的 7.72%。同期验证 MAE 从第 480 轮的 29.65 降至 27.99。由此可将末段 MSE 改善描述为持续下降。定位改善来自哪些节点仍需同一验证集上较早 checkpoint 的预测。[Windows 回传](results-windows.json)
 
 ## 训练、选择、评价与验收
 
@@ -57,7 +57,7 @@ r1 seed 0 的两个学习率在各自 MSE 最优 checkpoint 上，`1e-3` 的验�
 | r1 | Ridge | MAE | +4.74 | +5.05 | +1.95 | −6.47 |
 | r1 | Ridge | MSE | +95.36 | +98.46 | +39.39 | −102,062.44 |
 
-r1 相对 Ridge 的平方误差下降集中在高活动组。其余三组占 60.54% 的元素，合计增加约 11.74 点总体 MAE，超过高活动组减少的 6.47 点。region 相对 Ridge 有相同分组方向，但高活动组的 MAE 改善足以抵消其他组。两粒度相对 LastValue 的四组 MAE/MSE 贡献全部为正。现有分组汇总无法确定误差变化是否集中在少数节点。
+r1 相对 Ridge 的平方误差下降集中在高活动组。其余三组占 60.54% 的元素，合计增加约 11.74 点总体 MAE，超过高活动组减少的 6.47 点。region 相对 Ridge 有相同分组方向，但高活动组的 MAE 改善足以抵消其他组。两粒度相对 LastValue 的四组 MAE/MSE 贡献全部为正。回传的逐节点配对结果显示，r1 相对 Ridge 有 29,945 / 32,690 个节点的 MAE 上升（91.60%），30,053 个节点的 MSE 上升（91.93%）。其余 2,637 个节点的平方误差降幅足以使总体 MSE 下降。[逐节点配对计数](results-windows.json)
 
 原报告还记录了负预测的影响。r1、region 的原始 GRU 负预测比例分别为 79.66%、57.88%。冻结模型直接裁剪至非负后，MAE 分别从 32.75 降到 18.51、从 42.44 降到 35.30，接近 LastValue 的 18.58、35.31。两组裁剪后 MSE 仍高于 LastValue。这是原报告中既有的附加敏感性结果，主表采用冻结的原始输出。[r1 测试报告](../../runs/p02-t006-r1-gru-v5-cuda-600-test-report-20261204-01/report.json) · [region 测试报告](../../runs/p02-t006-region-gru-v5-cuda-600-test-report-20261203-01/report.json) · [分组、逐窗、各 horizon 明细](results.json)
 
@@ -71,23 +71,37 @@ r1 相对 Ridge 的平方误差下降集中在高活动组。其余三组占 60.
 | region | 2,185 | 26,220 | 14,160 | 169,920 | 13.37% |
 | r1 | 3,756 | 45,072 | 28,934 | 347,208 | 11.49% |
 
-三份掩码包含 `mask`、`node_keys`、`metadata`，保存了图源、图 SHA-256、节点顺序哈希及覆盖定义。LastValue/Ridge 的覆盖组误差已重算。GRU 各组误差仍为未知，本机缺少原四窗口预测数组。脚本可在原执行根验证其回执哈希并补算，也会输出逐节点配对误差变化的计数。[覆盖组误差](results.json) · [r0 掩码](r0-neighbors.npz) · [region 掩码](region-neighbors.npz) · [r1 掩码](r1-neighbors.npz)
+原 Windows 执行机上的复算入口核对了三份 GRU 四窗口预测的原回执 SHA-256，并回传两组覆盖误差。本机核对了回传的数据、节点、图源哈希和覆盖样本数。三种方法的分组绝对误差和、平方误差和均能在 `1e-12` 容差内加总回各自的总体结果，LastValue/Ridge 的分组 MAE、MSE 也与本机复算一致。原预测数组与逐轮历史仍留在执行机。
+
+| 粒度 | 方法 | 有邻居 MAE | 有邻居 MSE | 无邻居 MAE | 无邻居 MSE |
+| --- | --- | ---: | ---: | ---: | ---: |
+| r0 | GRU | 96.18 | 369,297.94 | 195.23 | 1,073,892.70 |
+| r0 | LastValue | 99.27 | 362,871.31 | 203.95 | 932,743.37 |
+| r0 | Ridge | 151.77 | 1,521,067.41 | 293.87 | 2,647,607.40 |
+| region | GRU | 27.58 | 20,813.59 | 44.74 | 56,987.77 |
+| region | LastValue | 20.91 | 19,051.32 | 37.53 | 40,435.20 |
+| region | Ridge | 27.53 | 69,811.63 | 50.70 | 112,046.60 |
+| r1 | GRU | 26.65 | 33,450.67 | 33.54 | 39,723.31 |
+| r1 | LastValue | 11.82 | 28,037.26 | 19.46 | 35,085.27 |
+| r1 | Ridge | 17.03 | 127,778.52 | 28.83 | 142,526.31 |
+
+三份本机掩码包含 `mask`、`node_keys` 和 `metadata`。Windows 回传里的掩码包 SHA-256 对应 Windows 生成的文件，和本机包的文件哈希有差异。两边的源图哈希、节点顺序哈希和分组样本数一致，图路径元数据使用各自平台的路径分隔符。[Windows 回传](results-windows.json) · [r0 掩码](r0-neighbors.npz) · [region 掩码](region-neighbors.npz) · [r1 掩码](r1-neighbors.npz)
 
 T007 复用掩码时，核验发布图哈希和预测节点顺序，统一对自身分支、真实图、打乱图、LastValue 和 Ridge 分组。r1 已完成离线映射与评分，正式图入口仍需接入 r1 并做独立验证。发布图构建截止时间仍未知，覆盖解释适用于固定评测期比较。[D015](../../decisions.md#d015-发布图使用范围与重建时机)
 
 ## 复算与恢复
 
-在仓库根目录运行。此次使用 NumPy 1.26.4、pandas 2.2.3、PyArrow 17.0.0，在 CPU 复算。r0 GRU 原执行为 CPU，region、r1 GRU 原执行为 CUDA float32、关闭 TF32。设备口径见 [D047](../../decisions.md#d047-t006-gru-的-gpu-执行环境)。
+在仓库根目录运行。本机使用 NumPy 1.26.4、pandas 2.2.3、PyArrow 17.0.0，在 CPU 复算并保存 [本机结果](results.json)。r0 GRU 原执行为 CPU，region、r1 GRU 原执行为 CUDA float32、关闭 TF32。设备口径见 [D047](../../decisions.md#d047-t006-gru-的-gpu-执行环境)。
 
 ```sh
 PYTHONPATH=. python research/analyses/p02-t006-baseline-followup-20261205-01/recompute.py --out scratch/t006-baseline-followup
 ```
 
-原 Windows 执行机可在仓库根目录运行下列命令。若原运行存于另一目录，用 `--runs` 指向包含原 run ID 子目录的根。目录和缺失文件名见本次结果，逐轮检查需要原 seed 2/a 恢复子运行和 2/b 完成运行的完整诊断输入，避免换入同名重跑结果。
+原 Windows 执行机从仓库根目录用以下命令补算。若原运行存于另一目录，用 `--runs` 指向包含原 run ID 子目录的根。逐轮检查使用原 seed 2/a 恢复子运行和 2/b 完成运行的完整诊断输入。
 
 ```powershell
 $env:PYTHONPATH = "."
 python research/analyses/p02-t006-baseline-followup-20261205-01/recompute.py --runs research/runs --out scratch/t006-baseline-followup
 ```
 
-补算后的 `results.json` 给出可用的逐轮轨迹、GRU 覆盖组误差与逐节点配对计数。获取同哈希原数组即可补齐，本轮结果不要求延长训练。
+回传文件按原字节保存为 [results-windows.json](results-windows.json)，SHA-256 为 `f4b867e6f48a8dd4b9654e9d3e3a401c760f635510bd6515534f909a4018c68b`。逐轮轨迹、GRU 覆盖组误差与逐节点配对计数均已收齐。
