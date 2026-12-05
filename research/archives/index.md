@@ -370,6 +370,6 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 
 ## P02-T006 基线误差与发布图覆盖补查（2026-12-05）
 
-对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。同口径四窗口简单基线及覆盖结果见 [results.json](../analyses/p02-t006-baseline-followup-20261205-01/results.json)。
+对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。[本机复算](../analyses/p02-t006-baseline-followup-20261205-01/results.json)包含同口径简单基线及覆盖结果。[原 Windows 执行机回传](../analyses/p02-t006-baseline-followup-20261205-01/results-windows.json)补齐 r1 seed 2 逐轮轨迹、三粒度 GRU 覆盖组误差和逐节点配对计数。
 
-存储：补查产物已写入当前工作区，未提交、未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组按原运行目录定位，当前检出缺少对应展开文件。
+存储：原有本机补查产物的提交身份可从 Git 历史追溯。Windows 回传文件已保存于当前工作区，未提交、未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组仍按 Windows 原运行目录定位。
