@@ -55,10 +55,11 @@ def require_formal_controls(
     if plan.scientific_version == protocol.REGION_SCIENTIFIC_VERSION:
         temporal_plan.require_formal_region_plan(plan)
         protocol.require_formal_scope(dataset, config.model, mode, region=True)
-    elif plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+    elif protocol.is_parametric_version(plan.scientific_version):
         temporal_plan.require_formal_region_plan(plan)
-        if (dataset != plan.dataset or mode != "count" or config.model != "GRU"):
-            raise protocol.ProtocolError("formal v5 run differs from its parameterized plan")
+        if (dataset != plan.dataset or mode != "count" or config.model != plan.model):
+            label = "v5" if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION else "v6"
+            raise protocol.ProtocolError(f"formal {label} run differs from its parameterized plan")
     else:
         raise protocol.ProtocolError(
             "formal work supports the v3 r0 profile or the frozen D045 region "
@@ -444,9 +445,10 @@ def run_fit(
     accounting_batch = str(request.get("batch_id", "p02-t006"))
     ledger = None
     if plan is not None and purpose == "formal":
-        ledger = resources.require_t006_ledger(
-            Path(accounting_path or resources.T006_LEDGER_PATH),
-            str(request.get("batch_id", resources.T006_BATCH_ID)),
+        ledger = resources.require_formal_ledger(
+            plan,
+            Path(accounting_path or resources.formal_ledger_path(plan)),
+            str(request.get("batch_id") or resources.formal_batch_id(plan)),
         )
     elif plan is not None and accounting_path:
         ledger = resources.Ledger(
@@ -482,7 +484,7 @@ def run_fit(
             expected_parent_config["diagnostic_epochs"] = list(config.diagnostic_epochs)
         if expected_parent_config != config.to_payload():
             raise RunnerError(
-                "resume configuration must match the parent except for an explicit v5 target-epoch extension"
+                "resume configuration must match the parent except for an explicit v5/v6 target-epoch extension"
             )
         restore = recovery.build_restore_state(parent["payload"])
         parent_lineage = parent["parent_config_doc"].get("parent") or {}
@@ -505,7 +507,7 @@ def run_fit(
         if continuation_start is not None:
             condition_extra["parent"]["continuation_start_epoch"] = continuation_start
             if (not parent.get("extending") and plan is not None
-                    and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
+                    and protocol.is_parametric_version(plan.scientific_version)):
                 condition_extra["parent"]["continuation_origin"] = (
                     parent_lineage.get("continuation_origin") or parent_lineage
                 )
@@ -541,7 +543,7 @@ def run_fit(
     )
     v5_recovery = bool(
         parent and plan is not None
-        and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+        and protocol.is_parametric_version(plan.scientific_version)
     )
     sampling_pending = (
         v5_recovery
@@ -591,7 +593,7 @@ def run_fit(
                 raise RunnerError("a confirmation must use the frozen screening conditions")
         previous = (
             plan.previous_tier(tier.id)
-            if plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            if not protocol.is_parametric_version(plan.scientific_version)
             else None
         )
         if previous is not None:
@@ -892,7 +894,7 @@ def run_fit(
                 inherited_payload["config"] = config.to_payload()
                 inherited_payload["condition"] = condition
             elif (plan is not None
-                    and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                    and protocol.is_parametric_version(plan.scientific_version)
                     and parent["completed_epoch"] >= protocol.COST_SAMPLE_EPOCHS):
                 if parent_cost.get("status") == "ok":
                     cost_payload = {**parent_cost, "inherited_from_run": parent["parent_config_doc"]["run_id"]}
@@ -1170,9 +1172,11 @@ def run_preflight(request: Mapping[str, Any]) -> Dict[str, Any]:
     plan, tier = (resolved[0], resolved[1]) if resolved is not None else (None, None)
     device = str(request.get("device", "cpu"))
     if device == "cuda" and (
-        plan is None or plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+        plan is None or not protocol.is_parametric_version(plan.scientific_version)
     ):
-        raise protocol.ProtocolError("CUDA execution is enabled only for a resolved v5 parametric GRU plan")
+        raise protocol.ProtocolError(
+            "CUDA execution is enabled only for a resolved v5 parametric GRU plan or v6 parametric LSTM plan"
+        )
     if str(request["purpose"]) == "formal":
         if request.get("data_name") is None:
             raise protocol.ProtocolError(
@@ -1186,17 +1190,22 @@ def run_preflight(request: Mapping[str, Any]) -> Dict[str, Any]:
         else:
             if plan.scientific_version not in {
                 protocol.REGION_SCIENTIFIC_VERSION,
-                protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                *protocol.PARAMETRIC_SCIENTIFIC_VERSIONS,
             }:
                 raise protocol.ProtocolError(
                     "formal work supports the v3 r0 profile, frozen D045 region "
-                    "configuration, or bound v5 parametric GRU profile"
+                    "configuration, or bound v5/v6 parametric profile"
                 )
             temporal_plan.require_formal_region_plan(plan)
-            if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+            if protocol.is_parametric_version(plan.scientific_version):
                 if (request["data_name"] != plan.dataset
                         or str(request.get("model", "GRU")) != plan.model):
-                    raise protocol.ProtocolError("formal data/model differs from v5 plan")
+                    label = (
+                        "v5"
+                        if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                        else "v6"
+                    )
+                    raise protocol.ProtocolError(f"formal data/model differs from {label} plan")
             else:
                 protocol.require_formal_scope(
                     str(request["data_name"]), str(request.get("model", "GRU")),
@@ -1640,7 +1649,7 @@ def run_report(
         if purpose == "formal":
             for run in (*a_runs.values(), *b_runs.values()):
                 budget = checks.read_json(Path(run["run_dir"]) / "config.json").get("budget") or {}
-                resources.require_t006_budget(budget)
+                resources.require_formal_budget(plan, budget)
             available = resources.resource_availability(
                 output_path=request.get("output_root") or artifacts.default_root(purpose, repo),
             )

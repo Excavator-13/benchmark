@@ -147,7 +147,7 @@ def load_best(
         snapshot = (payload.get("plan") or {}).get("snapshot") or {}
         rates = (
             snapshot.get("learning_rates") or ()
-            if snapshot.get("scientific_version") == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            if protocol.is_parametric_version(snapshot.get("scientific_version"))
             else ()
         )
         stored = protocol.FitConfig.from_payload(

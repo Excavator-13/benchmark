@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -19,6 +20,7 @@ import torch
 import temporal_fixtures as fx
 import temporal_plan_fixtures as pfx
 from benchmark.multivariate_time_series.temporal import (
+    checks,
     cli,
     checkpoints,
     data as temporal_data,
@@ -30,6 +32,7 @@ from benchmark.multivariate_time_series.temporal import (
     resources,
     runner,
     selection as temporal_selection,
+    stages,
 )
 
 
@@ -937,6 +940,782 @@ class ParametricContinuationTests(unittest.TestCase):
             self.assertEqual(child_config["parent"]["parent_plan_sha256"], original.sha256)
             self.assertEqual(child_config["parent"]["target_plan_sha256"], plan.sha256)
             self.assertEqual(child_config["plan"]["tier_id"], "400")
+        finally:
+            if sys.exc_info()[0] is None:
+                shutil.rmtree(root)
+
+
+class T008ParametricLstmTests(unittest.TestCase):
+    REPO_ROOT = Path(__file__).resolve().parents[3]
+
+    @staticmethod
+    def _v6_plan_payload(
+        *,
+        dataset: str = "r0",
+        mode: str = "count",
+        model: str = "LSTM",
+        learning_rates: Sequence[float] = (1e-3, 3e-3),
+        tiers: Optional[Sequence[Mapping[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "scientific_version": protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION,
+            "dataset": dataset,
+            "mode": mode,
+            "model": model,
+            "protocol_documents": [
+                path for path, _ in protocol.P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS
+            ],
+            "learning_rates": list(learning_rates),
+            "tiers": [
+                dict(tier)
+                for tier in (
+                    tiers
+                    or [
+                        {
+                            "id": "200",
+                            "epochs": 200,
+                            "diagnostic_epochs": [10, 50, 100, 150, 160, 200],
+                            "tail_start_epoch": 160,
+                            "tail_end_epoch": 200,
+                        },
+                        {
+                            "id": "400",
+                            "epochs": 400,
+                            "diagnostic_epochs": [10, 50, 100, 200, 300, 320, 400],
+                            "tail_start_epoch": 320,
+                            "tail_end_epoch": 400,
+                        },
+                    ]
+                )
+            ],
+        }
+
+    def test_v6_research_plan_resolves_and_validates_binding(self):
+        plan_path = self.REPO_ROOT / "research" / "phases" / "P02" / "t008-r0-lstm-v6-cuda.json"
+        plan = temporal_plan.ExperimentPlan.load(plan_path)
+        self.assertEqual(plan.scientific_version, protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION)
+        self.assertEqual((plan.dataset, plan.mode, plan.model), ("r0", "count", "LSTM"))
+        self.assertEqual(plan.learning_rates, (1e-3, 3e-3))
+        self.assertEqual(plan.tier_fit_limit, 7)
+        tier = plan.tier("400")
+        self.assertEqual(tier.epochs, 400)
+        self.assertEqual(tier.diagnostic_epochs, (10, 50, 100, 200, 300, 320, 400))
+        self.assertEqual((tier.tail_start_epoch, tier.tail_end_epoch), (320, 400))
+        self.assertEqual(
+            plan.sha256,
+            temporal_plan.ExperimentPlan.from_snapshot(plan.snapshot()).sha256,
+        )
+        temporal_plan.require_formal_region_plan(plan)
+        cuda_config = protocol.FitConfig(
+            model="LSTM",
+            learning_rate=1e-3,
+            epochs=400,
+            device="cuda",
+            diagnostic_epochs=tier.diagnostic_epochs,
+        ).validate(tier=tier)
+        self.assertEqual(cuda_config.device, "cuda")
+
+    def test_v6_plan_rejects_invalid_scope_and_tampered_binding(self):
+        invalid_cases = [
+            {"model": "GRU"},
+            {"dataset": "r2"},
+            {"mode": "value"},
+            {"learning_rates": [2e-3]},
+            {
+                "tiers": [
+                    {
+                        "id": "199",
+                        "epochs": 199,
+                        "diagnostic_epochs": [10, 199],
+                        "tail_start_epoch": 159,
+                        "tail_end_epoch": 199,
+                    }
+                ]
+            },
+            {
+                "tiers": [
+                    {
+                        "id": "1201",
+                        "epochs": 1201,
+                        "diagnostic_epochs": [10, 960, 1201],
+                        "tail_start_epoch": 960,
+                        "tail_end_epoch": 1201,
+                    }
+                ]
+            },
+            {
+                "tiers": [
+                    {
+                        "id": "200",
+                        "epochs": 200,
+                        "diagnostic_epochs": [50, 160, 200],
+                        "tail_start_epoch": 160,
+                        "tail_end_epoch": 200,
+                    }
+                ]
+            },
+            {
+                "tiers": [
+                    {
+                        "id": "200",
+                        "epochs": 200,
+                        "diagnostic_epochs": [10, 161, 200],
+                        "tail_start_epoch": 161,
+                        "tail_end_epoch": 200,
+                    }
+                ]
+            },
+        ]
+        for overrides in invalid_cases:
+            with self.subTest(overrides=overrides):
+                with self.assertRaises((temporal_plan.PlanError, protocol.ProtocolError)):
+                    temporal_plan.ExperimentPlan.from_payload(self._v6_plan_payload(**overrides))
+
+        v5_lstm = {
+            "schema_version": 1,
+            "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            "dataset": "r0",
+            "mode": "count",
+            "model": "LSTM",
+            "learning_rates": [1e-3, 3e-3],
+            "tiers": self._v6_plan_payload()["tiers"][:1],
+        }
+        with self.assertRaises(temporal_plan.PlanError):
+            temporal_plan.ExperimentPlan.from_payload(v5_lstm)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            plan = temporal_plan.ExperimentPlan.from_payload(self._v6_plan_payload())
+            binding_copy = root / "protocol-v6-t008-lstm.binding.json"
+            original_binding = json.loads(
+                protocol.P02_PARAMETRIC_LSTM_BINDING_PATH.read_text(encoding="utf-8")
+            )
+            tampered_binding = {
+                **original_binding,
+                "allowed_plan": {**original_binding["allowed_plan"], "model": "GRU"},
+            }
+            binding_copy.write_text(json.dumps(tampered_binding), encoding="utf-8")
+            with patch.object(protocol, "P02_PARAMETRIC_LSTM_BINDING_PATH", binding_copy):
+                with self.assertRaises(protocol.ProtocolError):
+                    temporal_plan.require_formal_region_plan(plan)
+
+            tampered_doc = root / "protocol-v6-t008-lstm.md"
+            tampered_doc.write_text("# tampered v6 protocol\n", encoding="utf-8")
+            altered_docs = (
+                (protocol.P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS[0][0], tampered_doc),
+                *protocol.P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS[1:],
+            )
+            with patch.object(protocol, "P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS", altered_docs):
+                with self.assertRaises(protocol.ProtocolError):
+                    temporal_plan.require_formal_region_plan(plan)
+
+    def test_v6_lstm_parameter_count_ab_diagnostics_and_saved_only_recompute(self):
+        root = Path("scratch") / f"temporal-v6-e2e-{uuid.uuid4().hex}"
+        root.mkdir(parents=True, exist_ok=False)
+        try:
+            plan = temporal_plan.ExperimentPlan.from_payload({
+                **self._v6_plan_payload(),
+                "tiers": [self._v6_plan_payload()["tiers"][0]],
+            })
+            tier = plan.tier("200")
+            source = fx.write_demand(
+                root / "r0.parquet", "r0", fx.r0_keys(2), fx.synthetic_signal(2, seed=81)
+            )
+            data = fx.load_data("r0", source)
+            ledger = resources.Ledger(root / "ledger.json", batch_id="p02-t008-test")
+            source_file = Path("benchmark/multivariate_time_series/temporal/protocol.py")
+            source_file_path = self.REPO_ROOT / source_file
+            source_record = {
+                "commit": "synthetic-test-source",
+                "dirty": False,
+                "files": {
+                    source_file.as_posix(): {
+                        "path": source_file.as_posix(),
+                        "sha256": protocol.sha256_file(source_file_path),
+                    }
+                },
+                "runtime_scope": [source_file.as_posix()],
+                "errors": {},
+            }
+
+            def fit_request(run_id, lr, repeat_role, candidate_role, *, b_admission=None):
+                payload = {
+                    "run_id": run_id,
+                    "purpose": "development",
+                    "operation": "fit",
+                    "data_name": "r0",
+                    "data_path": str(source),
+                    "output_root": str(root / "runs"),
+                    "config": protocol.FitConfig(
+                        model="LSTM",
+                        seed=0,
+                        learning_rate=lr,
+                        epochs=tier.epochs,
+                        hidden_size=32,
+                        layers=1,
+                        node_chunk=3,
+                        grad_clip=1.0,
+                        threads=1,
+                        diagnostic_epochs=tier.diagnostic_epochs,
+                    ).to_payload(),
+                    "roles": {"candidate_role": candidate_role, "repeat_role": repeat_role},
+                    "monitor_interval": 1.0,
+                    "argv": ["fixture"],
+                    "plan": plan.snapshot(),
+                    "tier_id": tier.id,
+                    "ledger_path": str(ledger.path),
+                    "batch_id": "p02-t008-test",
+                }
+                if b_admission is not None:
+                    payload["b_admission"] = b_admission
+                return payload
+
+            with patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                cand_a0 = runner.run_fit(
+                    fit_request("v6-a0", 1e-3, "a", "screening"),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                cand_high = runner.run_fit(
+                    fit_request("v6-high", 3e-3, "a", "screening"),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+            run_a0 = Path(cand_a0["run_dir"])
+            run_high = Path(cand_high["run_dir"])
+            prov_a0 = fx.read_json(run_a0 / "provenance.json")
+            rep_a0 = fx.read_json(run_a0 / "report.json")
+            best_a0 = checkpoints.load_best(run_a0 / "weights" / "best.pt")
+            self.assertEqual(rep_a0["parameter_count"], 4579)
+            self.assertTrue(best_a0["parameter_report"]["matches_protocol_architecture"])
+            self.assertEqual(prov_a0["scientific_version"], protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION)
+            preproc = fx.read_json(run_a0 / "preprocessing.json")
+            self.assertGreaterEqual(preproc["scale"], 1.0)
+            gradients = fx.read_json(run_a0 / "gradients.json")
+            self.assertIn("clipped_updates", gradients)
+            fit_recompute = checks.run_recompute(
+                run_dir=run_a0,
+                report_path=root / "recompute-fit.json",
+                argv=["fixture"],
+            )
+            self.assertEqual(fit_recompute["status"], "pass")
+
+            real_sel_block = root / "real-sel-block"
+            real_sel = pfx.build_selection(real_sel_block, [run_a0, run_high], plan, tier.id)
+            winner_lr = float(real_sel["winner"]["learning_rate"])
+            winner_a0 = Path(real_sel["winner"]["run_dir"])
+            winner_prov = fx.read_json(winner_a0 / "provenance.json")
+            winner_budget = fx.read_json(winner_a0 / "config.json")["budget"]
+            data_id = data.identity()
+            real_a_paths = {0: winner_a0}
+            for seed in (1, 2):
+                a_path = pfx.synthetic_plan_run(
+                    root / "real-a", f"a-{seed}", plan, tier.id, seed=seed, learning_rate=winner_lr,
+                    repeat_role="a", best_validation=17.0,
+                    data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                    node_count=data_id["nodes"], environment=winner_prov["environment"],
+                    budget=winner_budget,
+                )
+                prov_path = a_path / "provenance.json"
+                pfx._write(prov_path, {**fx.read_json(prov_path), "source": winner_prov["source"]})
+                real_a_paths[seed] = a_path
+            real_a_ev = {
+                seed: diagnostics.load_run_evidence(path, resolved_plan=plan, tier_id=tier.id)
+                for seed, path in real_a_paths.items()
+            }
+            ridge = pfx.compatible_ridge(
+                dataset="r0",
+                data_sha=data_id["source_sha256"],
+                keys_sha=data_id["node_keys_sha256"],
+            )
+            ridge_path = pfx._write(root / "ridge.json", ridge)
+            stage_decision = stages.evaluate_stage(
+                plan=plan,
+                tier=tier,
+                selection=real_sel,
+                a_runs=real_a_ev,
+                b_runs={},
+                ridge=ridge,
+                diagnostics=None,
+                ledger_path=ledger.path,
+                batch_id="p02-t008-test",
+            )
+            self.assertEqual(stage_decision["next"], "b", stage_decision)
+            b_admission = {
+                "version": protocol.REPORT_VERSION,
+                "kind": "stage-decision",
+                "purpose": "development",
+                "plan_sha256": plan.sha256,
+                "tier_id": tier.id,
+                "selection_sha256": real_sel["selection_sha256"],
+                "block_dir": str(real_sel_block.resolve()),
+                "inputs": {
+                    "a_runs": {
+                        str(seed): {
+                            "run_id": ev["run_id"],
+                            "run_dir": ev["run_dir"],
+                            "state": ev["state"],
+                            "condition_id": ev["condition_id"],
+                            "evidence_sha256": ev["evidence_sha256"],
+                        }
+                        for seed, ev in real_a_ev.items()
+                    },
+                    "b_runs": {},
+                },
+                "ridge": {"path": str(ridge_path), "sha256": protocol.content_sha256(ridge)},
+                "decision": stage_decision,
+            }
+            b_admission["decision_sha256"] = stages.decision_sha256(b_admission)
+
+            with patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                cand_b0 = runner.run_fit(
+                    fit_request("v6-b0", winner_lr, "b", "confirmation", b_admission=b_admission),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+            run_b0 = Path(cand_b0["run_dir"])
+            cmp_ab = checks.run_compare(
+                run_a=winner_a0,
+                run_b=run_b0,
+                report_path=root / "compare-ab.json",
+                argv=["fixture"],
+            )
+            self.assertEqual(cmp_ab["status"], "pass")
+
+            # Parameter count mismatch must be rejected in engine when observed != 4579.
+            bad_cfg = protocol.FitConfig(
+                model="LSTM",
+                seed=0,
+                learning_rate=1e-3,
+                epochs=tier.epochs,
+                hidden_size=32,
+                layers=1,
+                node_chunk=3,
+                grad_clip=1.0,
+                threads=1,
+                diagnostic_epochs=tier.diagnostic_epochs,
+            )
+            with patch.object(
+                engine.temporal_model,
+                "parameter_count_report",
+                return_value={
+                    "observed": 3459,
+                    "protocol_expected": 4579,
+                    "matches_protocol_architecture": False,
+                },
+            ):
+                with self.assertRaisesRegex(protocol.ProtocolError, "4579"):
+                    engine.Trajectory(
+                        data.fit_arrays(),
+                        bad_cfg,
+                        tier=tier,
+                    )
+
+            # Ready cohort for selection -> diagnose -> report (gate + recompute).
+            budget = ledger.payload_view()
+            s_dir = root / "synth"
+            env = {
+                "python_version_info": [3, 11, 9],
+                "platform": "fixture-platform",
+                "machine": "fixture-machine",
+                "device": "cpu",
+                "threads": 1,
+                "packages": {"torch": "fixture-torch"},
+                "thread_environment": {},
+                "determinism": {"num_threads": 1},
+            }
+            c_low = pfx.synthetic_plan_run(
+                s_dir, "c-low", plan, tier.id, seed=0, learning_rate=1e-3,
+                candidate_role="screening", best_validation=17.0,
+                data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                node_count=data_id["nodes"], environment=env, budget=budget,
+            )
+            c_high = pfx.synthetic_plan_run(
+                s_dir, "c-high", plan, tier.id, seed=0, learning_rate=3e-3,
+                candidate_role="screening", best_validation=19.0,
+                data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                node_count=data_id["nodes"], environment=env, budget=budget,
+            )
+            sel_block = root / "sel-block"
+            sel_payload = pfx.build_selection(sel_block, [c_low, c_high], plan, tier.id)
+            self.assertEqual(sel_payload["winner"]["run_id"], "c-low")
+
+            a_runs = {0: c_low}
+            b_runs = {}
+            for seed in protocol.SEEDS:
+                if seed != 0:
+                    a_runs[seed] = pfx.synthetic_plan_run(
+                        s_dir, f"a-{seed}", plan, tier.id, seed=seed, learning_rate=1e-3,
+                        repeat_role="a", best_validation=17.0,
+                        data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                        node_count=data_id["nodes"], environment=env, budget=budget,
+                    )
+                b_runs[seed] = pfx.synthetic_plan_run(
+                    s_dir, f"b-{seed}", plan, tier.id, seed=seed, learning_rate=1e-3,
+                    repeat_role="b", best_validation=17.0,
+                    data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                    node_count=data_id["nodes"], environment=env, budget=budget,
+                )
+
+            # Before diagnostics exist, report must refuse test access (using unready block).
+            with self.assertRaises(Exception):
+                runner.run_report(
+                    {
+                        "block_dir": str(sel_block),
+                        "run_dir": str(c_low),
+                        "run_id": "v6-report-blocked",
+                        "purpose": "development",
+                        "output_root": str(root / "reports-out"),
+                        "data_name": "r0",
+                        "data_path": str(source),
+                        "plan": plan.snapshot(),
+                        "tier_id": tier.id,
+                    },
+                    data=data,
+                )
+
+            # Supplying v5 selection/run to v6 diagnose must fail.
+            v5_plan = temporal_plan.ExperimentPlan.from_payload({
+                "schema_version": 1,
+                "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                "dataset": "r0",
+                "mode": "count",
+                "model": "GRU",
+                "protocol_documents": [
+                    path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS
+                ],
+                "learning_rates": [1e-3, 3e-3],
+                "tiers": [tier.to_payload()],
+            })
+            v5_run = pfx.synthetic_plan_run(
+                s_dir, "v5-a0", v5_plan, tier.id, seed=0, learning_rate=1e-3,
+                data_sha=data_id["source_sha256"], keys_sha=data_id["node_keys_sha256"],
+                node_count=data_id["nodes"], environment=env, budget=budget,
+            )
+            with self.assertRaises(diagnostics.DiagnosticsError):
+                diagnostics.load_run_evidence(v5_run, resolved_plan=plan, tier_id=tier.id)
+
+            # Attach real best checkpoint weights, masks, and preprocessing to c_low before diagnose.
+            shutil.copytree(run_a0 / "weights", c_low / "weights", dirs_exist_ok=True)
+            shutil.copy2(run_a0 / "preprocessing.json", c_low / "preprocessing.json")
+            shutil.copy2(run_a0 / "masks.npz", c_low / "masks.npz")
+
+            diag_path = root / "v6-diagnose.json"
+            diag = diagnostics.run_diagnose({
+                "block_dir": str(sel_block),
+                "purpose": "development",
+                "a_runs": {str(k): str(v) for k, v in a_runs.items()},
+                "b_runs": {str(k): str(v) for k, v in b_runs.items()},
+                "ridge_path": str(ridge_path),
+                "report_path": str(diag_path),
+                "plan": plan.snapshot(),
+                "tier_id": tier.id,
+                "ledger_path": str(ledger.path),
+                "batch_id": "p02-t008-test",
+                "argv": ["fixture"],
+            })
+            self.assertEqual(diag["status"], "pass", diag)
+            self.assertTrue(diag["learning_ready"])
+
+            report_result = runner.run_report(
+                {
+                    "block_dir": str(sel_block),
+                    "run_dir": str(c_low),
+                    "run_id": "v6-report-pass",
+                    "purpose": "development",
+                    "output_root": str(root / "reports-out"),
+                    "data_name": "r0",
+                    "data_path": str(source),
+                    "diagnostics_dir": str(diag_path),
+                    "plan": plan.snapshot(),
+                    "tier_id": tier.id,
+                },
+                data=data,
+            )
+            report_dir = Path(report_result["run_dir"])
+            report_json = fx.read_json(report_dir / "report.json")
+            self.assertEqual(report_json["test_windows"]["starts"], [24, 25, 26, 27])
+            report_recompute = checks.run_recompute(
+                run_dir=report_dir,
+                report_path=root / "recompute-report.json",
+                argv=["fixture"],
+            )
+            self.assertEqual(report_recompute["status"], "pass")
+        finally:
+            if sys.exc_info()[0] is None:
+                shutil.rmtree(root)
+
+    def test_v6_continuation_and_cross_version_rejection(self):
+        root = Path("scratch") / f"temporal-v6-continuation-{uuid.uuid4().hex}"
+        root.mkdir(parents=True, exist_ok=False)
+        try:
+            plan = temporal_plan.ExperimentPlan.from_payload(self._v6_plan_payload())
+            first_tier = plan.tier("200")
+            target_tier = plan.tier("400")
+            original = temporal_plan.ExperimentPlan.from_payload({
+                **plan.snapshot(),
+                "tiers": [first_tier.to_payload()],
+            })
+            v5_plan = temporal_plan.ExperimentPlan.from_payload({
+                "schema_version": 1,
+                "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                "dataset": "r0",
+                "mode": "count",
+                "model": "GRU",
+                "protocol_documents": [
+                    path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS
+                ],
+                "learning_rates": [1e-3, 3e-3],
+                "tiers": plan.snapshot()["tiers"],
+            })
+            data = fx.in_memory("r0", 2, seed=79)
+            ledger = resources.Ledger(root / "ledger.json", batch_id="p02-t008-cont")
+            source_file = Path("benchmark/multivariate_time_series/temporal/protocol.py")
+            source_record = {
+                "commit": "synthetic-test-source",
+                "dirty": False,
+                "files": {
+                    source_file.as_posix(): {
+                        "path": source_file.as_posix(),
+                        "sha256": protocol.sha256_file(self.REPO_ROOT / source_file),
+                    }
+                },
+                "runtime_scope": [source_file.as_posix()],
+                "errors": {},
+            }
+
+            def req(run_id, tier, *, operation="fit", parent=None, frozen_plan=plan):
+                return {
+                    "run_id": run_id,
+                    "purpose": "development",
+                    "operation": operation,
+                    "data_name": "r0",
+                    "output_root": str(root / "runs"),
+                    "config": protocol.FitConfig(
+                        model=frozen_plan.model,
+                        seed=0,
+                        learning_rate=1e-3,
+                        epochs=tier.epochs,
+                        hidden_size=4,
+                        layers=1,
+                        node_chunk=2,
+                        grad_clip=1.0,
+                        threads=1,
+                        diagnostic_epochs=tier.diagnostic_epochs,
+                    ).to_payload(),
+                    "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
+                    "monitor_interval": 1.0,
+                    "argv": ["fixture"],
+                    "plan": frozen_plan.snapshot(),
+                    "tier_id": tier.id,
+                    "ledger_path": str(ledger.path),
+                    "batch_id": "p02-t008-cont",
+                    **({"parent_dir": parent} if parent else {}),
+                }
+
+            with patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                parent = runner.run_fit(
+                    req("v6-parent-200", first_tier, frozen_plan=original),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                self.assertEqual(parent["status"], "completed")
+                parent_digest = fx.tree_digest(Path(parent["run_dir"]))
+                reference = runner.run_fit(
+                    req("v6-reference-400", target_tier),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                continued = runner.run_fit(
+                    req("v6-child-400", target_tier, operation="resume", parent=parent["run_dir"]),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+            self.assertEqual(continued["status"], "completed")
+            self.assertEqual(continued["validation"]["MSE"], reference["validation"]["MSE"])
+            self.assertEqual(fx.tree_digest(Path(parent["run_dir"])), parent_digest)
+            child_config = fx.read_json(Path(continued["run_dir"]) / "config.json")
+            self.assertTrue(child_config["parent"]["continuation"])
+            self.assertEqual(child_config["parent"]["completed_epoch"], 200)
+
+            # Cross-version continuation (v6 parent -> v5 target, and v5 parent -> v6 target) must fail.
+            with self.assertRaises(recovery.RecoveryError):
+                recovery.load_parent(
+                    Path(parent["run_dir"]),
+                    ledger_path=ledger.path,
+                    batch_id="p02-t008-cont",
+                    resolved_plan=v5_plan,
+                    tier_id="400",
+                )
+
+            v5_first = v5_plan.tier("200")
+            v5_original = temporal_plan.ExperimentPlan.from_payload({
+                **v5_plan.snapshot(),
+                "tiers": [v5_first.to_payload()],
+            })
+            with patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                v5_parent = runner.run_fit(
+                    req("v5-parent-200", v5_first, frozen_plan=v5_original),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+            with self.assertRaises(recovery.RecoveryError):
+                recovery.load_parent(
+                    Path(v5_parent["run_dir"]),
+                    ledger_path=ledger.path,
+                    batch_id="p02-t008-cont",
+                    resolved_plan=plan,
+                    tier_id="400",
+                )
+
+            # Mixing v5 and v6 in selection or diagnostics cohort must fail.
+            s_dir = root / "mix"
+            budget = ledger.payload_view()
+            v6_low = pfx.synthetic_plan_run(
+                s_dir, "v6-low", plan, "400", candidate_role="screening",
+                learning_rate=1e-3, budget=budget,
+            )
+            v5_high = pfx.synthetic_plan_run(
+                s_dir, "v5-high", v5_plan, "400", candidate_role="screening",
+                learning_rate=3e-3, budget=budget,
+            )
+            c_v6 = temporal_selection.load_candidate(v6_low)
+            c_v5 = temporal_selection.load_candidate(v5_high)
+            with self.assertRaises(temporal_selection.SelectionError):
+                temporal_selection.build_selection(
+                    [c_v6, c_v5],
+                    block_id="mix-block",
+                    purpose="development",
+                    model="LSTM",
+                    dataset="r0",
+                    mode="count",
+                    plan=plan,
+                    tier=target_tier,
+                )
+            v6_high = pfx.synthetic_plan_run(
+                s_dir, "v6-high", plan, "400", candidate_role="screening",
+                learning_rate=3e-3, budget=budget,
+            )
+            frozen = pfx.build_selection(root / "v6-block", [v6_low, v6_high], plan, "400")
+            ev_v6 = diagnostics.load_run_evidence(v6_low)
+            ev_v5 = diagnostics.load_run_evidence(v5_high)
+            gate = diagnostics.gate_evidence_identity(frozen, {0: ev_v6, 1: ev_v5}, {}, tier=target_tier)
+            self.assertEqual(gate["status"], "fail")
+        finally:
+            if sys.exc_info()[0] is None:
+                shutil.rmtree(root)
+
+    def test_v6_lstm_cuda_smoke_and_rng_recovery(self):
+        if not torch.cuda.is_available():
+            self.skipTest("CUDA unavailable")
+        root = Path("scratch") / f"temporal-v6-cuda-{uuid.uuid4().hex}"
+        root.mkdir(parents=True, exist_ok=False)
+        try:
+            plan = temporal_plan.ExperimentPlan.from_payload({
+                **self._v6_plan_payload(),
+                "tiers": [self._v6_plan_payload()["tiers"][0]],
+            })
+            tier = plan.tier("200")
+            data = fx.in_memory("r0", 2, seed=91)
+            ledger = resources.Ledger(root / "ledger.json", batch_id="p02-t008-cuda")
+            source_file = Path("benchmark/multivariate_time_series/temporal/protocol.py")
+            source_record = {
+                "commit": "synthetic-test-source",
+                "dirty": False,
+                "files": {
+                    source_file.as_posix(): {
+                        "path": source_file.as_posix(),
+                        "sha256": protocol.sha256_file(self.REPO_ROOT / source_file),
+                    }
+                },
+                "runtime_scope": [source_file.as_posix()],
+                "errors": {},
+            }
+
+            def req(run_id, *, operation="fit", parent=None, device="cuda"):
+                return {
+                    "run_id": run_id,
+                    "purpose": "development",
+                    "operation": operation,
+                    "data_name": "r0",
+                    "output_root": str(root / "runs"),
+                    "config": protocol.FitConfig(
+                        model="LSTM",
+                        seed=0,
+                        learning_rate=1e-3,
+                        epochs=tier.epochs,
+                        hidden_size=32,
+                        layers=1,
+                        node_chunk=3,
+                        grad_clip=1.0,
+                        threads=1,
+                        device=device,
+                        diagnostic_epochs=tier.diagnostic_epochs,
+                    ).to_payload(),
+                    "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
+                    "monitor_interval": 1.0,
+                    "argv": ["fixture"],
+                    "plan": plan.snapshot(),
+                    "tier_id": tier.id,
+                    "ledger_path": str(ledger.path),
+                    "batch_id": "p02-t008-cuda",
+                    **({"parent_dir": parent} if parent else {}),
+                }
+
+            def pause_at_3(_trajectory, epoch, window):
+                if epoch == 3 and window == 0:
+                    raise engine.PauseRequest("synthetic cuda interruption")
+
+            with patch.dict(os.environ, {"CUBLAS_WORKSPACE_CONFIG": ":4096:8"}), \
+                 patch.object(runner.artifacts, "capture_source", return_value=source_record):
+                resources.configure_threads()
+                pre = runner.run_preflight({
+                    "purpose": "development",
+                    "operation": "preflight",
+                    "data_name": "r0",
+                    "model": "LSTM",
+                    "device": "cuda",
+                    "plan": plan.snapshot(),
+                    "tier_id": tier.id,
+                    "data_identity": data.identity(),
+                    "memory_available_bytes": 16 * protocol.GIB,
+                    "disk_free_bytes": 32 * protocol.GIB,
+                })
+                self.assertEqual(pre["status"], "pass", pre)
+                ref = runner.run_fit(
+                    req("v6-cuda-ref"),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                parent = runner.run_fit(
+                    req("v6-cuda-parent"),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                    after_update=pause_at_3,
+                )
+                self.assertEqual((parent["status"], parent["completed_epoch"]), ("paused", 2))
+                resumed = runner.run_fit(
+                    req("v6-cuda-resumed", operation="resume", parent=parent["run_dir"]),
+                    data=data,
+                    sampler=lambda: {"rss_bytes": 0},
+                )
+                with self.assertRaises(runner.RunnerError):
+                    runner.run_fit(
+                        req("v6-cuda-to-cpu", operation="resume", parent=parent["run_dir"], device="cpu"),
+                        data=data,
+                        sampler=lambda: {"rss_bytes": 0},
+                    )
+            self.assertEqual(resumed["status"], "completed")
+            self.assertEqual(resumed["validation"]["MSE"], ref["validation"]["MSE"])
+            ref_pred = np.load(Path(ref["run_dir"]) / "validation" / "prediction.npy")
+            resumed_pred = np.load(Path(resumed["run_dir"]) / "validation" / "prediction.npy")
+            self.assertTrue(np.array_equal(ref_pred, resumed_pred))
+            prov = fx.read_json(Path(resumed["run_dir"]) / "provenance.json")
+            rep = fx.read_json(Path(resumed["run_dir"]) / "report.json")
+            self.assertEqual(rep["parameter_count"], 4579)
+            self.assertEqual(prov["environment"]["device"], "cuda")
+            self.assertIsNotNone(prov["environment"].get("cuda"))
         finally:
             if sys.exc_info()[0] is None:
                 shutil.rmtree(root)

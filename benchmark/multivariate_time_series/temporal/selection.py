@@ -161,7 +161,7 @@ def load_candidate(
     except protocol.ProtocolError as exc:
         raise SelectionError(f"candidate {directory}: {exc}") from exc
     cohort_identity = None
-    if scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+    if protocol.is_parametric_version(scientific_version):
         try:
             cohort_identity = checks.v5_cohort_identity(config_doc, provenance)
         except protocol.ProtocolError as exc:
@@ -246,7 +246,7 @@ def validate_candidates(
         f"candidates must cover exactly {list(expected_rates)}, got {rates}",
     )
     first = candidates[0]
-    v5 = first.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    v5 = protocol.is_parametric_version(first.scientific_version)
     continuation_states = {candidate.continuation for candidate in candidates}
     _require(len(continuation_states) == 1,
              "selection cannot mix fresh and continued trajectories")

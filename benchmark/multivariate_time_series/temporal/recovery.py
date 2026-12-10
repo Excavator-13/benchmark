@@ -64,7 +64,7 @@ def load_parent(
         if binding is None:
             raise RecoveryError("a staged resume parent must carry its frozen plan binding")
         extending = bool(
-            parent_plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+            protocol.is_parametric_version(parent_plan.scientific_version)
             and resolved_plan.scientific_version == parent_plan.scientific_version
             and target_tier is not None
             and target_tier.epochs > parent_tier.epochs

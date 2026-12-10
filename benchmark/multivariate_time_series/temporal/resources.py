@@ -1485,6 +1485,29 @@ T006_LEDGER_PATH = (
     protocol.p01.REPO_ROOT / "research" / "reports"
     / "p02-t006-execution-20261108-01" / "ledger.json"
 )
+T008_BATCH_ID = "p02-t008-lstm-v6-20261210-01"
+T008_LEDGER_PATH = (
+    protocol.p01.REPO_ROOT / "research" / "reports"
+    / "p02-t008-execution-20261210-01" / "ledger.json"
+)
+
+
+def _scientific_version_of(plan_or_version: Any) -> str:
+    if isinstance(plan_or_version, str):
+        return plan_or_version
+    return str(getattr(plan_or_version, "scientific_version", ""))
+
+
+def formal_ledger_path(plan_or_version: Any) -> Path:
+    if _scientific_version_of(plan_or_version) == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION:
+        return T008_LEDGER_PATH
+    return T006_LEDGER_PATH
+
+
+def formal_batch_id(plan_or_version: Any) -> str:
+    if _scientific_version_of(plan_or_version) == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION:
+        return T008_BATCH_ID
+    return T006_BATCH_ID
 
 
 def require_t006_ledger(path: Path, batch_id: str) -> Ledger:
@@ -1503,6 +1526,58 @@ def require_t006_budget(budget: Mapping[str, Any]) -> None:
         raise ResourceError("saved evidence does not belong to the original T006 ledger")
 
 
+def require_t008_ledger(
+    path: Path, batch_id: str, *, allow_create: bool = False
+) -> Ledger:
+    resolved = Path(path).resolve()
+    if resolved != T008_LEDGER_PATH.resolve() or batch_id != T008_BATCH_ID:
+        raise ResourceError("formal v6 T008 work requires the T008 ledger path and batch")
+    if not resolved.is_file():
+        if not allow_create:
+            raise ResourceError(
+                "formal v6 T008 ledger does not exist; run formal preflight first"
+            )
+        ledger = Ledger(resolved, batch_id=batch_id, require_existing=False)
+        resolved.parent.mkdir(parents=True, exist_ok=True)
+        with _file_lock(ledger._lock_path):
+            if resolved.is_file():
+                return Ledger(resolved, batch_id=batch_id, require_existing=True)
+            ledger._write(ledger.payload)
+        return ledger
+    return Ledger(resolved, batch_id=batch_id, require_existing=True)
+
+
+def require_t008_budget(budget: Mapping[str, Any]) -> None:
+    ledger_id = budget.get("ledger_id")
+    if (
+        not budget.get("path")
+        or Path(budget["path"]).resolve() != T008_LEDGER_PATH.resolve()
+        or budget.get("batch_id") != T008_BATCH_ID
+        or not isinstance(ledger_id, str)
+        or not ledger_id.strip()
+    ):
+        raise ResourceError("saved evidence does not belong to the T008 ledger")
+    if T008_LEDGER_PATH.is_file():
+        ledger = Ledger(T008_LEDGER_PATH, batch_id=T008_BATCH_ID, require_existing=True)
+        if ledger_id != ledger.payload["ledger_id"]:
+            raise ResourceError("saved evidence does not belong to the T008 ledger")
+
+
+def require_formal_ledger(
+    plan_or_version: Any, path: Path, batch_id: str, *, allow_create: bool = False
+) -> Ledger:
+    if _scientific_version_of(plan_or_version) == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION:
+        return require_t008_ledger(path, batch_id, allow_create=allow_create)
+    return require_t006_ledger(path, batch_id)
+
+
+def require_formal_budget(plan_or_version: Any, budget: Mapping[str, Any]) -> None:
+    if _scientific_version_of(plan_or_version) == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION:
+        require_t008_budget(budget)
+        return
+    require_t006_budget(budget)
+
+
 def account_stage(function):
     """Enforce and bill live stages; absent original ledgers mean offline checks."""
     import functools
@@ -1515,14 +1590,36 @@ def account_stage(function):
         formal_region = (
             request.get("purpose") == "formal" and bool(request.get("plan"))
         )
+        plan = None
         if formal_region:
             from . import plan as temporal_plan
 
             plan, _ = temporal_plan.resolve_request(request)
             temporal_plan.require_formal_region_plan(plan)
-            official = require_t006_ledger(
-                Path(request.get("ledger_path") or T006_LEDGER_PATH),
-                request.get("batch_id", T006_BATCH_ID),
+            if (
+                function.__name__ == "run_preflight"
+                and not request.get("internal_preflight")
+                and protocol.is_parametric_version(plan.scientific_version)
+                and (
+                    request.get("data_name") != plan.dataset
+                    or str(request.get("model", "GRU")) != plan.model
+                )
+            ):
+                label = (
+                    "v5"
+                    if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                    else "v6"
+                )
+                raise protocol.ProtocolError(f"formal data/model differs from {label} plan")
+            allow_create = (
+                function.__name__ == "run_preflight"
+                and not request.get("internal_preflight")
+            )
+            official = require_formal_ledger(
+                plan,
+                Path(request.get("ledger_path") or formal_ledger_path(plan)),
+                request.get("batch_id") or formal_batch_id(plan),
+                allow_create=allow_create,
             )
             request = {
                 **request, "ledger_path": str(official.path),
@@ -1559,7 +1656,7 @@ def account_stage(function):
                 except (OSError, ValueError):
                     continue
                 if formal_region and (document.get("operation") in {"fit", "resume", "report"}):
-                    require_t006_budget(document.get("budget") or {})
+                    require_formal_budget(plan, document.get("budget") or {})
                 if document.get("budget"):
                     budgets.append(document["budget"])
         explicit = request.get("ledger_path")

@@ -22,8 +22,12 @@ from benchmark.nograph_baseline import protocol as p01
 SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v3"
 REGION_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v4-region"
 PARAMETRIC_GRU_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v5-parametric-gru"
+PARAMETRIC_LSTM_SCIENTIFIC_VERSION = "P2-effective-training-L6-H3-v6-t008-lstm"
 SCIENTIFIC_VERSIONS: Tuple[str, ...] = (
-    SCIENTIFIC_VERSION, REGION_SCIENTIFIC_VERSION, PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    SCIENTIFIC_VERSION,
+    REGION_SCIENTIFIC_VERSION,
+    PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+    PARAMETRIC_LSTM_SCIENTIFIC_VERSION,
 )
 ARTIFACT_FORMAT_VERSION = 2
 REPORT_VERSION = 1
@@ -40,6 +44,10 @@ P02_PARAMETRIC_GRU_PROTOCOL_PATH = (
     p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v5-parametric-gru.md"
 )
 P02_PARAMETRIC_GRU_BINDING_PATH = P02_PARAMETRIC_GRU_PROTOCOL_PATH.with_suffix(".binding.json")
+P02_PARAMETRIC_LSTM_PROTOCOL_PATH = (
+    p01.REPO_ROOT / "research" / "phases" / "P02" / "protocol-v6-t008-lstm.md"
+)
+P02_PARAMETRIC_LSTM_BINDING_PATH = P02_PARAMETRIC_LSTM_PROTOCOL_PATH.with_suffix(".binding.json")
 P02_INHERITED_PROTOCOL_SHA256 = "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
 P02_V2_PROTOCOL_SHA256 = "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
 P02_PROTOCOL_DOCUMENTS = (
@@ -58,13 +66,24 @@ P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS = (
     ("research/phases/P02/protocol-v5-parametric-gru.md", P02_PARAMETRIC_GRU_PROTOCOL_PATH),
     *P02_PROTOCOL_DOCUMENTS,
 )
+P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS = (
+    ("research/phases/P02/protocol-v6-t008-lstm.md", P02_PARAMETRIC_LSTM_PROTOCOL_PATH),
+    ("research/phases/P02/protocol-v5-parametric-gru.md", P02_PARAMETRIC_GRU_PROTOCOL_PATH),
+    *P02_PROTOCOL_DOCUMENTS,
+)
 #: Default ordered document lists per scientific version.  A staged experiment
 #: configuration may declare its own ordered list; nothing else registers one.
 PROFILE_DOCUMENTS: Mapping[str, Tuple[Tuple[str, Path], ...]] = {
     SCIENTIFIC_VERSION: P02_PROTOCOL_DOCUMENTS,
     REGION_SCIENTIFIC_VERSION: P02_REGION_PROTOCOL_DOCUMENTS,
     PARAMETRIC_GRU_SCIENTIFIC_VERSION: P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS,
+    PARAMETRIC_LSTM_SCIENTIFIC_VERSION: P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS,
 }
+PARAMETRIC_PROFILE_MODELS: Mapping[str, str] = {
+    PARAMETRIC_GRU_SCIENTIFIC_VERSION: "GRU",
+    PARAMETRIC_LSTM_SCIENTIFIC_VERSION: "LSTM",
+}
+PARAMETRIC_SCIENTIFIC_VERSIONS: Tuple[str, ...] = tuple(PARAMETRIC_PROFILE_MODELS)
 
 MODELS: Tuple[str, ...] = ("GRU", "LSTM")
 DATASETS: Tuple[str, ...] = ("r0", "region", "r1", "r2")
@@ -325,35 +344,67 @@ def require_finalized_region_protocol(plan_sha256: str, identity: Mapping[str, A
         raise ProtocolError("the frozen region protocol binding differs from the plan or its ancestry")
 
 
-def require_finalized_parametric_gru_protocol(identity: Mapping[str, Any]) -> None:
-    """Check the research freeze for the parameterized T006 GRU profile."""
+def is_parametric_version(scientific_version: Any) -> bool:
+    """Return whether ``scientific_version`` is a registered parametric profile."""
+    return str(scientific_version) in PARAMETRIC_PROFILE_MODELS
+
+
+def parametric_model_for(scientific_version: str) -> str:
+    """Return the frozen model architecture bound to a parametric profile."""
+    model = PARAMETRIC_PROFILE_MODELS.get(str(scientific_version))
+    if model is None:
+        raise ProtocolError(f"unsupported parametric scientific version {scientific_version!r}")
+    return model
+
+
+def require_finalized_parametric_protocol(
+    scientific_version: str, identity: Mapping[str, Any]
+) -> None:
+    """Check the research freeze for one parameterized formal profile (v5 GRU or v6 LSTM)."""
+    version = str(scientific_version)
+    if version == PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        binding_path = P02_PARAMETRIC_GRU_BINDING_PATH
+        protocol_docs = P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS
+        label = "v5"
+    elif version == PARAMETRIC_LSTM_SCIENTIFIC_VERSION:
+        binding_path = P02_PARAMETRIC_LSTM_BINDING_PATH
+        protocol_docs = P02_PARAMETRIC_LSTM_PROTOCOL_DOCUMENTS
+        label = "v6"
+    else:
+        raise ProtocolError(f"unsupported parametric scientific version {scientific_version!r}")
+    model = PARAMETRIC_PROFILE_MODELS[version]
     try:
-        binding = json.loads(P02_PARAMETRIC_GRU_BINDING_PATH.read_text(encoding="utf-8"))
+        binding = json.loads(binding_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise ProtocolError(
-            f"formal v5 work requires a frozen binding at {P02_PARAMETRIC_GRU_BINDING_PATH}"
+            f"formal {label} work requires a frozen binding at {binding_path}"
         ) from exc
     documents = protocol_document_identities(
-        require_v3=True, documents=P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS,
+        require_v3=True, documents=protocol_docs,
         pin_inherited=False,
     )
     expected_identity = {
-        "scientific_version": PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+        "scientific_version": version,
         "documents": documents,
     }
     expected_plan = {
         "datasets": ["r0", "region", "r1"],
         "mode": "count",
-        "model": "GRU",
+        "model": model,
         "learning_rates": [0.0001, 0.0003, 0.001, 0.003, 0.01],
         "target_epochs": {"minimum": 200, "maximum": 1200},
         "maximum_target_epoch": 1200,
         "continuation": "same-condition-parent-linked",
     }
-    if (binding != {"version": 1, "scientific_version": PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+    if (binding != {"version": 1, "scientific_version": version,
                     "protocol_identity": expected_identity, "allowed_plan": expected_plan}
             or identity != expected_identity):
-        raise ProtocolError("the v5 research binding differs from its frozen protocol or plan ranges")
+        raise ProtocolError(f"the {label} research binding differs from its frozen protocol or plan ranges")
+
+
+def require_finalized_parametric_gru_protocol(identity: Mapping[str, Any]) -> None:
+    """Check the research freeze for the parameterized T006 GRU profile."""
+    require_finalized_parametric_protocol(PARAMETRIC_GRU_SCIENTIFIC_VERSION, identity)
 
 
 def validate_protocol_identity(
@@ -531,7 +582,7 @@ class FitConfig:
             raise ProtocolError("device must be 'cpu' or 'cuda'")
         if self.device == "cuda" and not getattr(tier, "allowed_learning_rates", ()):
             raise ProtocolError(
-                "CUDA execution is enabled only for a resolved v5 parametric GRU plan"
+                "CUDA execution is enabled only for a resolved v5 parametric GRU plan or v6 parametric LSTM plan"
             )
         if not isinstance(self.seed, int) or self.seed < 0:
             raise ProtocolError(f"seed must be a nonnegative integer, got {self.seed!r}")

@@ -39,9 +39,9 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `open` |
+| Status | `closed` |
 | 变更名 | `extend-effective-temporal-lstm-t008` |
 | 研究任务 | P02-T008 |
 | 结束判据 | 活跃变更目录 `openspec/changes/extend-effective-temporal-lstm-t008` 已不存在；对应归档 `openspec/changes/archive/*-extend-effective-temporal-lstm-t008/verification.md` 存在、`Verdict: PASS`，且其 Verification Basis 与当前实现一致 |
 | 研究侧收尾 | 对照 [D043](research/decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照)、[D044](research/decisions.md#d044-p02-后续实验粒度)、[D053](research/decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托) 及 [v6 LSTM 协议](research/phases/P02/protocol-v6-t008-lstm.md)与其冻结绑定，核对归档独立验证 PASS、主规格 `recurrent-forecasting-entry` 同步及当前实现内容指纹，验收 T008 LSTM 软件就绪并关闭本委托。保持 T008 的正式实验与研究验收由研究侧负责；软件 PASS 后进入 `r0/count/LSTM` 正式预检与执行，随后筹备第二条委托 `add-t008-evolvegcn-h-comparison`。 |
-| Recycle record | （待回收） |
+| Recycle record | 2026-12-10 回收关闭：活跃变更目录已移除，归档 `2026-12-10-extend-effective-temporal-lstm-t008/verification.md` 为 `Verdict: PASS`（2026-12-10T19:05:50+08:00），2,745 项验证快照全量比对及主规格 `recurrent-forecasting-entry` 同步一致；验收报告见 [v6 LSTM 软件就绪验收](research/reports/p02-t008-lstm-software-closeout-20261210-01/report.md)。T008 保持 `todo`，尚未启动正式实验，第二条委托 `add-t008-evolvegcn-h-comparison` 待后续登记；本次未 commit/push。 |
