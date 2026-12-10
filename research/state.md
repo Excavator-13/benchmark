@@ -1,7 +1,7 @@
 # 当前状态
 
-更新时间：2026-12-05，Asia/Shanghai。
-当前阶段：[P02](phases/P02/plan.md) 进行中。T006 三粒度 GRU 自身历史基线已验收，T009 首批共享图已验收。当前准备 T007 发布图对照，无在途[软件委托](../DELEGATION.md)。
+更新时间：2026-12-10，Asia/Shanghai。
+当前阶段：[P02](phases/P02/plan.md) 进行中。T006 三粒度 GRU 自身历史基线与 T009 首批共享图已验收；T008 架构比较协议已按 [D053](decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托) 定稿并登记在途[软件委托](../DELEGATION.md) `extend-effective-temporal-lstm-t008`（归属 `P02-T008`）。T007 发布图对照可按 §4.3 并行准备。
 
 ## 恢复位置
 
@@ -17,6 +17,9 @@ T006 验收后的补查已收齐。原 Windows 执行机回传的 r1 seed 2 逐�
 
 T009 已冻结基于 r2 训练期职业需求的 cosine 共享技能图。冻结身份及 Jaccard 审计见[真实图审计](reports/p02-t009-20261107-01/report.md)，完整数组位置见[归档索引](archives/index.md#p02-t009-真实构图与审计2026-11-07)。T010 依赖 T007，若选 r1 目标先补核对映射，见 [P02 §4.4](phases/P02/plan.md#44-t010-共享图适用边界)。
 
+P02-T008 已完成本机 `RTX 4060 Laptop GPU` 独立 CUDA 环境（`D:\venvs\benchmark-t008`，Python 3.11.9、PyTorch `2.4.0+cu121`、`PyG 2.8.1`、`PyG-Temporal 0.54.0`）配置与严格确定性前向冒烟验证；并冻结 [v6 LSTM 协议](phases/P02/protocol-v6-t008-lstm.md)、[绑定文件](phases/P02/protocol-v6-t008-lstm.binding.json)、[r0 400 轮计划](phases/P02/t008-r0-lstm-v6-cuda.json)及 [EvolveGCN-H 协议](phases/P02/protocol-t008-evolvegcn-h.md)。
+
 ## 下一可执行动作
 
-按 [P02 §4.3](phases/P02/plan.md#43-t007-基线误差与覆盖对照) 核对 T007 的发布图和节点顺序，准备固定融合强度、真实图与保度打乱对照，并验证正式入口对 r1 覆盖掩码的接入。T008 的 LSTM 与 EvolveGCN-H 架构参照按 D043/D044 准备。
+1. 在独立 OpenSpec 会话中执行 `extend-effective-temporal-lstm-t008`（`propose → apply → verify-change → archive-change`）；归档 PASS 后回到研究侧核对验证basis 并回收 [DELEGATION](../DELEGATION.md)，随即启动 `r0/count/LSTM` 正式预检与拟合，之后再登记第二条委托 `add-t008-evolvegcn-h-comparison`。
+2. T007（与 T008 无串行阻塞）可同时按 [P02 §4.3](phases/P02/plan.md#43-t007-基线误差与覆盖对照) 核对发布图和节点顺序，准备固定融合强度、真实图与保度打乱对照，并验证正式入口对 r1 覆盖掩码的接入。

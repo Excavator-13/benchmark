@@ -738,3 +738,17 @@ GPU 计划仍遵守数据粒度、学习率、epoch、seed、学习、末段、�
 | 发布图与自建图融合：硬 mask 会排除仅出现在另一张图上的边 | 沿用 T010 先分别检验两图的顺序。若结果支持讨论互补性，再查看取交集会排除哪些节点的邻居、涉及多少需求。用趋势修正边权也是候选，须考虑历史不足和职业间方向差异。两图的角色及是否使用 EvolveGCN-H 均留待届时决定。 |
 
 范围决定：这些重访条件供相应研究决定参考，不构成阶段待办。P02 继续以同条件下真实图相对自身分支和打乱图的增量为主问题。T006 沿用[阶段计划](phases/P02/plan.md)中的训练与验收要求。
+
+## D053: P02-T008 架构比较协议与首批 LSTM 软件委托
+
+提出及接受日期：2026-12-10。状态：`accepted`。
+来源：用户确认 P02-T008 的三项关键口径选择并授权编排委托。
+
+决定：
+
+1. **T008 纯时序 LSTM 协议与 D043 收束判据**：采用 [P02 v6 LSTM 协议](phases/P02/protocol-v6-t008-lstm.md) `P2-effective-training-L6-H3-v6-t008-lstm` 及[冻结绑定](phases/P02/protocol-v6-t008-lstm.binding.json)，首批在 `r0/count` 上按 [r0 400 轮计划](phases/P02/t008-r0-lstm-v6-cuda.json)（候选 `{1e-3, 3e-3}`、seeds `0, 1, 2` `a/b`、独立 T008 账本）执行。事前冻结 D043 收束判据：在 `r0/count/LSTM` 完整通过学习有效性、末段稳定性与 `a/b` 重复门后，若其与 `r0/count/GRU` 相对 `LastValue`/`SharedRidge` 的验证方向一致，且 `LSTM` 的 3-seed `a` 平均与中位验证原始单位 MSE 相对 `GRU` 的改善率均不超过 `5%`，则 LSTM 参照收束在 `r0`；否则记录完整验证证据并另作扩展决定。
+2. **EvolveGCN-H 新旧口径与按需触发对照**：采用 [T008 EvolveGCN-H 协议](phases/P02/protocol-t008-evolvegcn-h.md) `P2-t008-evolvegcn-h-L6-H3-v1`，按 D044 覆盖 `r0`、`region`、`r1` 三粒度 `count` 模式。既有 P01/T005 `region/count` EvolveGCN-H 证据保留为历史原口径参照（2 seed、raw count、`lr=0.01`、旧 T4 环境），与新条件分列报告而不混用。新条件采用训练期 27 月统一 RMS 缩放、梯度裁剪（`max_norm=1.0`）、有限学习率候选（`{1e-3, 3e-3, 1e-2}`）、500 轮起、3 seed `a/b` 重复、成本门与四窗口 saved-only 复算。先运行三粒度的真实发布图 `EvolveGCN-H`；仅当某粒度通过 readiness 且其 3-seed 验证原始单位 MSE 达到、优于同粒度较优参考（`GRU` 与 `LastValue` 中较优者）或差距不超过 `5%` 时，才针对该粒度补跑空边（仅自环）与 3-seed 保度打乱图平均对照；否则直接收口并严格声明不主张 EvolveGCN-H 存在图增益。
+3. **两步串行 OpenSpec 软件委托**：按 [AGENTS.md](../AGENTS.md) 单委托规则，本轮先在 [DELEGATION](../DELEGATION.md) 登记第一条在途委托 `extend-effective-temporal-lstm-t008`（归属 `P02-T008`），用于将 `effective_temporal_training` 的参数化 formal scope 扩展到 T008 `v6-t008-lstm`；预规划第二条变更 `add-t008-evolvegcn-h-comparison` 待第一条归档关闭后再登记。
+4. **本机 CUDA 执行环境就绪**：已在 D 盘配置独立 Python `3.11.9` 环境 `D:\venvs\benchmark-t008`（`torch 2.4.0+cu121`、`NVIDIA GeForce RTX 4060 Laptop GPU`、`PyG 2.8.1`、`PyG-Temporal 0.54.0`、`torch_scatter 2.1.2+pt24cu121`、`torch_sparse 0.6.18+pt24cu121`、`numpy 1.26.4`、`pandas 3.0.6`、`pyarrow 17.0.0`），通过严格确定性 CUDA 下的 `LSTM` 与 `EvolveGCNH` 前向冒烟验证。按 D047，T008 正式运行将单独记录该执行环境、确定性设置与实测成本。
+
+边界：本次仅完成 T008 协议定稿与首批委托登记，尚未修改实现代码、未执行 OpenSpec 工作流、未启动正式训练，也未执行封存、commit 或 push。
