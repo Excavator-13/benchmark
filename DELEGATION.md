@@ -39,9 +39,9 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `closed` |
-| 变更名 | `repair-temporal-diagnostics-identity` |
-| 研究任务 | P02-T006 |
+| Status | `open` |
+| 变更名 | `add-published-graph-comparison` |
+| 研究任务 | P02-T007 |
 | 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
-| 研究侧收尾 | 对照 [D046 参数化协议](research/decisions.md#d046-t006-参数化训练族与同配置延长)、[v5 协议](research/phases/P02/protocol-v5-parametric-gru.md)及 [region GPU 执行报告](research/reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)，核对诊断摘要完整内容身份和报告入口校验修复，记录软件就绪证据。保持 T006 `in_progress`，正式拟合、学习与重复检查、四窗口结果及 T006 整体研究验收仍由研究侧负责；保留原始诊断与已生成修补副本作为历史证据。 |
-| Recycle record | 2026-12-04 研究侧核对[归档验证](openspec/changes/archive/2026-12-04-repair-temporal-diagnostics-identity/verification.md) Verdict PASS、状态文件哈希与当前实现内容，确认主规格已同步，并按 D046/v5 接受诊断摘要完整内容身份修复的软件就绪。研究侧记录见[软件就绪验收](research/reports/p02-t006-diagnostics-identity-closeout-20261204-01/report.md)；T006 保持 `in_progress`，原始诊断和已生成修补副本保留，后续 r1 研究与整体验收仍待完成。 |
+| 研究侧收尾 | 对照 [T007 补充协议](research/phases/P02/t007-published-graph-protocol.md)和[发布图覆盖补查](research/analyses/p02-t006-baseline-followup-20261205-01/report.md#发布图邻居覆盖)，核对固定 α 的训练与报告入口、保度打乱、r1 图和掩码、验证选模及测试隔离的归档验证证据。记录软件就绪判断与证据，更新阶段计划和当前交接点。下一实测步骤为 r0 真实数据预检和 10 轮成本测量。 |
+| Recycle record | 待回收 |

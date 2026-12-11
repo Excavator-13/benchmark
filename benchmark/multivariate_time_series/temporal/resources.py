@@ -677,7 +677,7 @@ class Ledger:
 
 
 # -- watchdog ---------------------------------------------------------------
-def sample_process_tree_rss(root_pid: int) -> Dict[str, Any]:
+def sample_process_tree_rss(root_pid: int, *, require_complete: bool = False) -> Dict[str, Any]:
     """Sample the RSS of one process and all descendants via psutil."""
     import psutil
 
@@ -688,8 +688,9 @@ def sample_process_tree_rss(root_pid: int) -> Dict[str, Any]:
         try:
             total += int(child.memory_info().rss)
             processes += 1
-        except psutil.Error:  # pragma: no cover - process exited mid-walk
-            continue
+        except psutil.Error as exc:
+            if require_complete and not isinstance(exc, psutil.NoSuchProcess):
+                raise
     return {
         "status": "ok",
         "rss_bytes": total,
