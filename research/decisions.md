@@ -752,3 +752,19 @@ GPU 计划仍遵守数据粒度、学习率、epoch、seed、学习、末段、�
 4. **本机 CUDA 执行环境就绪**：已在 D 盘配置独立 Python `3.11.9` 环境 `D:\venvs\benchmark-t008`（`torch 2.4.0+cu121`、`NVIDIA GeForce RTX 4060 Laptop GPU`、`PyG 2.8.1`、`PyG-Temporal 0.54.0`、`torch_scatter 2.1.2+pt24cu121`、`torch_sparse 0.6.18+pt24cu121`、`numpy 1.26.4`、`pandas 3.0.6`、`pyarrow 17.0.0`），通过严格确定性 CUDA 下的 `LSTM` 与 `EvolveGCNH` 前向冒烟验证。按 D047，T008 正式运行将单独记录该执行环境、确定性设置与实测成本。
 
 边界：本次仅完成 T008 协议定稿与首批委托登记，尚未修改实现代码、未执行 OpenSpec 工作流、未启动正式训练，也未执行封存、commit 或 push。
+
+## D054: P02-T008 LSTM 参照在 r0 手动收口
+
+提出及接受日期：2026-12-11。状态：`accepted`。
+来源：用户审阅 [r0/count/LSTM 执行与 D043 对照报告](reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md) 后决定在 `r0` 收口，不再将 `LSTM` 扩展至 `region`/`r1`，并提交完成 `T008.3` 第一段。
+
+观察与限制：
+- `r0/count/LSTM`（400 轮档，RTX 4060 CUDA，参数量 `4,579`）通过全部学习有效性、末段稳定性（2/3 `a` seed ≤ 1%）、3-seed `a/b` 独立重复（差 `0.0`）、四窗口测试与 saved-only `recompute`；相对 `LastValue` 与 `SharedRidge` 的验证方向与 `GRU` 一致。
+- 3-seed `a` 验证原始单位 MSE 均值改善率为 `+3.3812%`（≤ 5%），但中位数改善率为 `+8.2579%`（`> 5%`），未满足 [v6 协议 §4](phases/P02/protocol-v6-t008-lstm.md#4-d043-事前冻结的-r0-收束判据) 的自动收束条件。
+- 跨 seed 方差与指标分裂表明 LSTM 并不动摇 GRU 纯时序基线结论：LSTM 验证 MSE 跨度显著大于 GRU（`153.2k–221.0k`，标准差约 6.5 倍，seed 1 劣于 GRU `20.07%` 且末段仍有 `2.40%` 改善）；且在 P02 主指标 MAE 上，LSTM 在验证均值（`116.89` vs `112.41`）、验证中位（`113.51` vs `111.18`）与描述性四窗口测试（`183.65` vs `181.91`）上均略弱于 GRU。
+
+决定与影响：
+- 接受在 `r0` 手动收口 `LSTM` 参照，不再将 `v6` LSTM 扩展至 `region` 或 `r1`；保持三粒度 `GRU`（T006）作为 P02 纯时序基线与 T007/T010 骨架。
+- `LSTM` 结论严格限定在 `r0` 参照（含上述 `+8.26%` 中位 MSE 与 MAE/方差限制），不外推至其他粒度。
+- `P02-T008` 保持 `in_progress`，下一步转向 `EvolveGCN-H` 跨粒度比较及第二条 OpenSpec 软件委托 `add-t008-evolvegcn-h-comparison`。
+- 随本次授权本地提交入库（提交身份由 Git 历史追溯）；未推送远端、未封存、未核验异地备份。
