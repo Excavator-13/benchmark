@@ -748,3 +748,19 @@ GPU 计划仍遵守数据粒度、学习率、epoch、seed、学习、末段、�
 决定：冻结 [T007 补充协议](phases/P02/t007-published-graph-protocol.md)。采用少量固定 α，使用真实图和三图打乱均值等权的验证 MSE 选择共同 α，以统一两种图方法的选择条件。全矩阵按固定条件做独立重复，沿用历史图对照的 LastValue RMSE 约束。选模公式、重复范围和分块成本上限为本轮授权内的执行细化。各组可行性以正式入口的真实图实测为准。
 
 影响：本轮完成研究协议准备。阶段任务状态见 [P02 计划](phases/P02/plan.md#31-d037-后续任务)，后续入口见[当前状态](state.md)。
+
+## D054: T007 软件就绪验收与委托回收
+
+状态为 `accepted`，日期为 2026-12-12。
+
+活跃变更目录已移除。归档独立验证为 `Verdict: PASS`，更新研究记录前已逐项核对验证清单，全部文件与记录的 SHA-256 一致。对照 [T007 补充协议](phases/P02/t007-published-graph-protocol.md)及[T006 发布图覆盖补查](analyses/p02-t006-baseline-followup-20261205-01/report.md#发布图邻居覆盖)，验证覆盖固定 α 的训练与报告、DDS v2 保度打乱、r1 端点映射及逐节点掩码、验证选模和测试隔离，以及 CUDA 图路径和同设备续跑。见[归档验证报告](../openspec/changes/archive/2026-12-11-add-published-graph-comparison/verification.md)。
+
+接受 T007 正式入口就绪并关闭[软件委托](../DELEGATION.md)。CUDA 证据来自开发小样例，真实 r0 的环境准入及成本由[首轮实测](phases/P02/t007-r0-cloud-guide.md)判定。
+
+## D055: T007 r0 研究侧验收
+
+状态为 `accepted`，日期为 2026-12-12。
+
+按冻结协议接受 r0 的完整拟合、验证选模、四窗口测试和保存产物复算证据。r0 的发布图对照未达到收益门槛，按固定评测期解释。见[运行摘要](runs/p02-t007-r0-20261212T074123Z/summary.md#r0-完成与验收)。
+
+T007 保持 `in_progress`。region 按预定顺序沿用累计账本和 r0 准入证据，重新做真实数据预检与成本采样，再按该粒度的实测判定推进。[冻结协议](phases/P02/t007-published-graph-protocol.md#4-预算与运行停止点)

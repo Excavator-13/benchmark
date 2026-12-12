@@ -39,9 +39,9 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `open` |
+| Status | `closed` |
 | 变更名 | `add-published-graph-comparison` |
 | 研究任务 | P02-T007 |
 | 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
 | 研究侧收尾 | 对照 [T007 补充协议](research/phases/P02/t007-published-graph-protocol.md)和[发布图覆盖补查](research/analyses/p02-t006-baseline-followup-20261205-01/report.md#发布图邻居覆盖)，核对固定 α 的训练与报告入口、保度打乱、r1 图和掩码、验证选模及测试隔离的归档验证证据。记录软件就绪判断与证据，更新阶段计划和当前交接点。下一实测步骤为 r0 真实数据预检和 10 轮成本测量。 |
-| Recycle record | 待回收 |
+| Recycle record | 2026-12-12，按 [D054](research/decisions.md#d054-t007-软件就绪验收与委托回收)完成研究侧回收 |

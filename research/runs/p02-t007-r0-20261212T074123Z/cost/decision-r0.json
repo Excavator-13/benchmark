@@ -1,0 +1,99 @@
+{
+  "admitted": true,
+  "checks": {
+    "cumulative_projection": {
+      "dataset_total_seconds": 5183.214513713122,
+      "limit_seconds": 446400.0,
+      "other_dataset_projections_seconds": {},
+      "projected_total_seconds": 5183.214513713122,
+      "status": "pass"
+    },
+    "group_projection": {
+      "limit_seconds": 28800.0,
+      "projected_total_seconds": 5183.214513713122,
+      "remaining_projection_seconds": 3936.1452890485525,
+      "reserve_factor": 1.3,
+      "reserved_seconds": 5116.988875763119,
+      "status": "pass",
+      "used_seconds": 66.22563795000315
+    },
+    "previous_granularity": {},
+    "resources": {
+      "checks": {
+        "available_memory": {
+          "available_bytes": 357239898112,
+          "required_bytes": 6442450944,
+          "status": "pass"
+        },
+        "disk_free": {
+          "free_bytes": 31753666560,
+          "path": "/root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z",
+          "required_bytes": 5368709120,
+          "status": "pass"
+        },
+        "startup_rss": {
+          "rss_bytes": 1394380800,
+          "status": "pass",
+          "stop_bytes": 8589934592
+        }
+      },
+      "limits": {
+        "available_memory_bytes": 6442450944,
+        "disk_free_bytes": 5368709120,
+        "rss_stop_bytes": 8589934592
+      },
+      "problems": [],
+      "status": "pass"
+    },
+    "samples": {
+      "published": {
+        "T10": 1.2754437625408173,
+        "projected_fit_seconds": 74.61404952406883,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.09402385354042053
+      },
+      "self": {
+        "T10": 2.2291461378335953,
+        "projected_fit_seconds": 59.91845078766346,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.07396064698696136
+      },
+      "shuffled": {
+        "T10": 1.1300628185272217,
+        "projected_fit_seconds": 74.40890941023827,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.09394723922014236
+      }
+    },
+    "single_trajectory": {
+      "graph_projection": 74.61404952406883,
+      "limit_seconds": 3600,
+      "over_limit": [],
+      "self_projection": 59.91845078766346,
+      "status": "pass"
+    }
+  },
+  "created_at": "2026-12-12T15:42:38+0800",
+  "dataset": "r0",
+  "decision_id": "e49198404e054ee83e3fbfe49b68ea45fc7902cc156f4cb78e303e123ef14bcd",
+  "kind": "t007-cost-decision",
+  "matrix_may_expand": true,
+  "pause": null,
+  "preflight_id": "8d04c30c71af9e80734040136e8e85571f805a20d1b12facb8228ad6544581c6",
+  "previous_evidence": {},
+  "problems": [],
+  "run_id": "p02-t007-r0-20261212T074123Z",
+  "sample_ids": {
+    "r0-published-a1-s0-a": "1b41e8776ef134c849f5cb807ff8d2f2bd652f083da10f3d7920cb0fe543f0b5",
+    "r0-self-a0-s0-a": "3d84379277283d893e703d75a42f194bcad4ac736e7f1bd9b7cfacdadf0659ef",
+    "r0-shuffled-g0-a1-s0-a": "e1a1e03302474bf4f9651c81454ec5ce41fd74f4dac031d561514d65401cd43b"
+  },
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "status": "pass"
+}
