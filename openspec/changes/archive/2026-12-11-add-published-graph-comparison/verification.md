@@ -2,25 +2,25 @@
 
 - Change: add-published-graph-comparison
 - Schema: spec-driven
-- Verdict: BLOCKED
-- Verified at: 2026-12-11T19:35:40+08:00
+- Verdict: PASS
+- Verified at: 2026-12-12T15:23:54+0800
 - Implementation roots: `/Users/watuji/da_chuang/repos/benchmark`
-- Verified revision: `d831180aed3c626b9541c6f81e3a7d6c839769e5`, plus the dirty worktree captured below
+- Verified revision: `70b657aacfa39fd06cb660ea080855057bd32cc3`, with the untracked CUDA receipt package captured below
 
 ## Summary
 
-All six implementation findings are verified resolved. The remaining gap is a successful T007 GRU/graph probe and checkpoint exercise on compatible CUDA hardware. This arm64 Mac has a CPU-only PyTorch build.
+Independent verification passed. The RTX 2080 Ti development fixture completed CUDA graph preflight, all three ten-epoch cost samples, and same-device continuation of the published-graph trajectory from epoch 10 to epoch 12. V-001 through V-007 are verified resolved. The CUDA fixture evidence covers software behavior.
 
 ## Verification Basis
 
 | Path or scope | Revision / content fingerprint / file inventory |
 | --- | --- |
-| Implementation and planning root | Single repository root, 2,920 tracked or non-ignored files. |
-| Previous independent input snapshot | `6afbb8c9f627e5fd8c0d809a2c4bc4e93273c65b1ead01b36bfe6e3c8de7f52d` matches the prior report. The comparison found changes to T007 `resources.py`, `stages.py`, and `test_t007_guardrails.py`, and the shared T006 `resources.py`. Planning, protocol and reference data are unchanged. |
-| Current `verification-state.json` | SHA-256 `657fc0101064b4c22bcf21caa67a6063f877611d2d699de576724fbb0a7f7093`. |
-| Research inputs | Frozen T007 protocol, P01 §6.2, P02 effective-training §5 and T006 follow-up report and coverage bundles are included. |
+| Implementation and planning root | Single repository root, 2,945 tracked or non-ignored files. |
+| Previous independent input snapshot | `657fc0101064b4c22bcf21caa67a6063f877611d2d699de576724fbb0a7f7093` matches the prior report. After mapping the five moved planning files to their archive paths, their hashes match. The main spec preserves its previous bytes and adds the archived delta. The execution evidence package is new. |
+| Current `verification-state.json` | SHA-256 `9c1f67e57530170743ea9476f74dcbce502ffb58901161abff8251b4ffc1c6d5`. |
+| Research inputs | Frozen T007 protocol, P01 §6.2, P02 effective-training §5, and T006 follow-up report and coverage bundles. The [CUDA fixture run package](../../../../research/reports/p02-t007-cuda-v007-20261212-01/report.md) supplies hardware evidence. |
 
-Captured before and after with `python3 .agents/skills/openspec-e13-verify-change/scripts/verification_snapshot.py capture --root "$PWD" --output <outside-root-snapshot>`. The bundled `compare` returned 1 against the previous snapshot and 0 between this round's before/after snapshots. No custom exclusions. The script excludes Git metadata and workflow report, state and handoff files, and observes Git ignores. The repair touches the stage wrapper and shared RSS sampler, so this round reran the full T007 suite and T006 resource/recovery suite. Prior independent CLI, raw-graph and baseline checks remain applicable to the unchanged receipt bindings, data, graph and reporting behavior. Formal research training and real timing measurements are outside software verification.
+Captured before and after with `python3 .agents/skills/openspec-e13-verify-change/scripts/verification_snapshot.py capture --root "$PWD" --output <outside-root-snapshot>`. The bundled `compare` returned 1 against the previous snapshot and 0 between this round's before/after snapshots. No custom exclusions. The script excludes Git metadata and workflow report, state and handoff files, and observes Git ignores. This incremental review validated the archived change and independently checked the new CUDA receipts and checkpoints. The prior CPU suite, negative tests, CLI progression, raw-graph and baseline checks were retained because the implementation, tests, controlling requirements and relevant data are byte-identical to the previous basis. The full research matrix and its timing remain research execution.
 
 ## Apply Handoff Review
 
@@ -28,12 +28,12 @@ Captured before and after with `python3 .agents/skills/openspec-e13-verify-chang
 
 | Reminder | Disposition |
 | --- | --- |
-| Compatible CUDA receipt | Still unverified. This host's PyTorch 2.14.1 build reports CUDA runtime `None` and `torch.cuda.is_available() == False`. CPU and unavailable-CUDA handling were exercised, and the injected graph-kernel failure has been verified resolved under V-003. See V-007 for the CUDA evidence needed. |
-| Formal matrix and real r1 DDS cost | The 54-fit development cohort and three fixture samples were rerun. Real published graph mapping and coverage retain prior independent evidence. Full real-data timing and fitting belong to research execution. |
+| Compatible CUDA receipt | Verified against the remote receipt package for the byte-matched implementation. The RTX 2080 Ti used CUDA 12.8 and PyTorch 2.8.0+cu128. V-007. |
+| Formal matrix and real r1 DDS cost | Previous CPU evidence includes the 54-fit development cohort. The new CUDA receipts cover three ten-epoch fixture samples. Real published graph mapping and coverage retain prior independent evidence. Full real-data timing and fitting belong to research execution. |
 | Frozen SharedRidge inputs | Retained the previous independent read-only run of the real r0 P01 archive and r1 T006 JSON. V-005. |
-| Test a/b failure path | Reran the injected b-prediction mismatch case; the saved pause preserves selection and leaves admission bytes unchanged. V-001. |
-| Cross-granularity gate | Retained the previous separate-process checks of actual predecessor receipts and a shared ledger. This round reran the stage and admission regressions. V-002. |
-| Live protocol, coverage bundle path and dirty tree | Current stage receipts recheck protocol/environment/graph identity. Three real graph fixtures retain their independently verified canonical keys and coverage bits. Snapshot comparison tracks the uncommitted source, and existing research edits remain part of the basis. |
+| Test a/b failure path | Retained the verified b-prediction mismatch case. The saved pause preserves selection and leaves admission bytes unchanged. V-001. |
+| Cross-granularity gate | Retained the previous separate-process checks of actual predecessor receipts and a shared ledger. The unchanged stage and admission behavior retains the previous regression evidence. V-002. |
+| Live protocol, coverage bundle path and dirty tree | Current stage receipts recheck protocol/environment/graph identity. Three real graph fixtures retain their independently verified canonical keys and coverage bits. The remote runtime manifest matches the committed source and protocol bytes and the previous independent snapshot. |
 
 ## Checks
 
@@ -41,12 +41,13 @@ Python used `job-sdf-baseline` with `PYTHONPATH` set to the repo root and `PYTHO
 
 | Command or inspection | Result | Notes |
 | --- | --- | --- |
-| `openspec validate add-published-graph-comparison --type change --strict --json --no-interactive` | Pass | Zero issues. |
-| From `benchmark/multivariate_time_series/tests`, `python -m unittest test_t007_protocol_matrix test_t007_data_graph test_t007_fusion_engine test_t007_cost_selection test_t007_report test_t007_guardrails test_t007_end_to_end test_temporal_resources_recovery -q` | 136 passed | 109 T007 and 27 T006 tests in 40.1 s. The initial sandboxed run hit macOS `sysctl` restrictions on process-tree sampling. The same suite passed outside the sandbox. |
+| `openspec validate add-published-graph-comparison --type change --strict --json --no-interactive` | Pass | Zero issues. A temporary link under the original change name allowed the CLI to validate the archive in place. |
+| From `benchmark/multivariate_time_series/tests`, `python -m unittest test_t007_protocol_matrix test_t007_data_graph test_t007_fusion_engine test_t007_cost_selection test_t007_report test_t007_guardrails test_t007_end_to_end test_temporal_resources_recovery -q` | Reused | 109 T007 and 27 T006 tests passed in the previous round. The suite used normal macOS process-tree access. |
 | Separate `python -m benchmark.multivariate_time_series.published_graph_comparison` invocations on an 8-node, 40-epoch fixture | Reused | r0 preflight, sample, fit, validate, report and recompute all exited 0. Changed chunk/device/data cost requests exited 2. Region cost sample exited 2 before the predecessor report and recompute, then 0 after both passed. The shared ledger contained both grains. |
 | Read-only `stages._baseline_predictions` with the real r0 archive and frozen r1 JSON | Reused | Validation MAE/MSE reproduced against recorded evidence. Four-window SharedRidge MAE/MSE were 274.765431/2,496,115.511330 for r0 and 27.471491/140,831.826936 for r1, consistent with the T006 follow-up. |
-| Independent process sampler and device-probe fault injection | Pass | Injected `PermissionError` blocked both preflight and cost sampling with persisted diagnostics. Injected kernel `RuntimeError` replaced the prior passing preflight and wrote a pause. No sample was generated. V-003. |
-| `torch.version.cuda` and `torch.cuda.is_available()` plus repository receipt search | Blocked | Runtime `None`, available `False`. No T007 compatible-CUDA pass receipt found. V-007. |
+| Independent process sampler and device-probe fault injection | Reused | Injected `PermissionError` blocked both preflight and cost sampling with persisted diagnostics. Injected kernel `RuntimeError` replaced the prior passing preflight and wrote a pause. No sample was generated. V-003. |
+| CUDA source provenance and [preflight](../../../../research/reports/p02-t007-cuda-v007-20261212-01/receipts/run/preflight.json) | Pass | Compared all 34 manifest entries to Git blob IDs at the recorded commit, local bytes and prior SHA-256. Recomputed receipt digests and checked CLI output, resource admission, 3,459 parameters, deterministic float32, TF32 disabled, finite loss and gradient, and chunk, α=0 and isolated-node checks. |
+| CUDA [cost decision](../../../../research/reports/p02-t007-cuda-v007-20261212-01/receipts/run/cost/decision-r0.json), [ledger](../../../../research/reports/p02-t007-cuda-v007-20261212-01/receipts/run/ledger.json) and [resume output](../../../../research/reports/p02-t007-cuda-v007-20261212-01/receipts/evidence/resume.stdout.json) | Pass | Recomputed medians and projections for the three samples. Ledger counts each sample epoch and resumed epochs 11–12 once. Independently checked checkpoint hashes, history prefix, CUDA RNG, model identity and Adam update counts of 190 and 228. Checkpoints were inspected locally with restricted loading. |
 | Prior legacy regressions and raw graph reconstruction | Reused | 32 T006 tests passed, 14 graph tests passed and 54 baseline tests ran with two skips. Real r0/region/r1 reconstruction compared every edge, key and coverage bit with the offline reference. |
 
 ## Requirement Coverage
@@ -62,8 +63,8 @@ Python used `job-sdf-baseline` with `PYTHONPATH` set to the repo root and `PYTHO
 | Validation freeze / Resolve checkpoint and fusion ties | Earliest checkpoint and smaller α exact ties, b excluded from choice, exercised by the engine and selection tests. | Pass |
 | Validation freeze / Incomplete or incompatible evidence | Modified b summary, damaged history, changed graph and settings, test-loader sentinel. | Pass |
 | Validation freeze / Test outcomes change after selection | Projected fit input, frozen admission, injected b-test failure with original selection and persisted pause. | Pass |
-| Device, cost and recovery / Pass preflight and ten-epoch gate | Three samples, cumulative projection, same-trajectory continuation, public phase receipts and predecessor check, checkpoint/ledger retry. | Pass on CPU with available monitoring |
-| Device, cost and recovery / CUDA or budget admission fails | Resource overflow, contention, time limits, no-device refusal, missing RSS and kernel fault probes stopped as expected. Successful CUDA execution evidence remains required. | Failure paths pass, CUDA success blocked V-007 |
+| Device, cost and recovery / Pass preflight and ten-epoch gate | CPU stage and recovery tests plus the real CUDA probe, three sample receipts and same-device epoch-10-to-12 continuation. | Pass |
+| Device, cost and recovery / CUDA or budget admission fails | Resource overflow, contention, time limits, no-device refusal, missing RSS and kernel fault probes stopped as expected. V-003. | Pass |
 | Four-window report / Compute paired benefit from all controls | Real and fixture Ridge identity checks, raw/clipped and paired scoring, saved recomputation and corruption probes. | Pass |
 | Four-window report / Graph fails benefit criterion | Zero/negative and group-only fixtures preserve claim scope. | Pass |
 
@@ -128,9 +129,10 @@ Python used `job-sdf-baseline` with `PYTHONPATH` set to the repo root and `PYTHO
 - Category: environment
 - Severity: high
 - Requirement: T007 preflight and task 3.1's actual compatible-CUDA receipt; the checkpoint exercise carried forward from V-003.
-- Evidence: On this arm64 host, PyTorch 2.14.1 reports `torch.version.cuda == None` and `torch.cuda.is_available() == False`. No T007 success receipt for the current implementation was found in the repository.
+- Original evidence: The arm64 verification host had a CPU-only PyTorch build. The repository had no T007 CUDA success receipt at that time.
 - Expected: On compatible CUDA hardware, preflight saves a passing `checks.probe` receipt for the actual device, software build, deterministic float32 settings, graph forward and backward, and optimizer update. Checkpoint continuation is verified on that device.
-- Actual: CPU execution and failure paths are verified. The CUDA success path remains unexercised.
+- Actual: The supplied CUDA fixture passed preflight, cost sampling and same-device checkpoint continuation on the RTX 2080 Ti.
 - Repair guidance: Run a T007 development fixture on a compatible CUDA host using the current verification basis. The required evidence is hardware execution.
 - Acceptance checks: Run `python -m benchmark.multivariate_time_series.published_graph_comparison preflight --device cuda` with the normal small fixture arguments, record the successful `preflight.json`, then sample and resume a graph trajectory on the same device. Review the fresh receipt, graph checkpoint, continuation result and execution identity.
-- Repair status: blocked
+- Repair status: verified-resolved
+- Reverification notes: The [Linux RTX 2080 Ti execution](../../../../research/reports/p02-t007-cuda-v007-20261212-01/report.md) used byte-matched code, fixture and protocols. Independently verified the successful cross-chunk GRU/graph forward, backward and optimizer receipt, all three ten-epoch samples, and the published-graph checkpoint continuation on the recorded CUDA device. Both binary checkpoints match their summary and receipt digests, preserve identical run conditions and the first ten history entries, include CUDA RNG state, and advance Adam from 190 to 228 updates.

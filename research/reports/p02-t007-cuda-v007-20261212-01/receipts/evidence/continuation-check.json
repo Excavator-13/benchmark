@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "preflight_id": "242b37f3fb64caf6701208b1ac333842e9026c10b0336650359bb5d474b894f5",
+  "checkpoint_identity_id": "a699fca65171eb5b9b3c9481f3e581aca6279f26ae3921edb5ec39628a82e0fa",
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "epochs": [
+    10,
+    12
+  ],
+  "updates": [
+    190,
+    228
+  ],
+  "history_prefix_matches": true,
+  "optimizer_state_present": true,
+  "checkpoints": {
+    "published-epoch-10.pt": "0df57185751d47399e7a02883951e7b86813f325047c1577bf659025c27b2552",
+    "published-epoch-12.pt": "885a3f49ead9a7c2631c8dc8d75ccdbb7a59427754822d55f75e5936e7d0e789"
+  }
+}
