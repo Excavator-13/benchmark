@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "protocol_identity": {
+    "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+    "documents": [
+      {
+        "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+        "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+      }
+    ]
+  },
+  "allowed_plan": {
+    "datasets": ["r0", "region", "r1"],
+    "mode": "count",
+    "model": "EvolveGCNH",
+    "graph_modes": ["real", "no_edge", "shuffled"],
+    "shuffle_seeds": [0, 1, 2],
+    "learning_rates": [0.001, 0.003, 0.01],
+    "target_epochs": {"minimum": 500, "maximum": 1200},
+    "maximum_target_epoch": 1200,
+    "seeds": [0, 1, 2],
+    "preprocessing": "train27-rms-scalar",
+    "grad_clip": 1.0,
+    "continuation": "same-condition-parent-linked",
+    "control_trigger": {
+      "metric": "validation_original_mse",
+      "reference": "best_of_gru_and_lastvalue",
+      "relative_gap_threshold": 0.05
+    }
+  },
+  "ledger": {
+    "batch_id": "p02-t008-evolvegcn-h-v1-20261211-01",
+    "path": "research/reports/p02-t008-evolvegcn-h-execution-20261211-01/ledger.json",
+    "limit_seconds": 43200,
+    "single_fit_limit_seconds": 3600,
+    "sample_10_limit_seconds": 900,
+    "min_available_memory_bytes": 6442450944,
+    "max_rss_bytes": 8589934592,
+    "min_free_disk_bytes": 5368709120,
+    "monitor_interval_seconds": 5.0
+  }
+}

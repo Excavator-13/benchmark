@@ -1013,6 +1013,32 @@ Automated fixture tests:
 python -m unittest discover -s benchmark/occupation_skill_graph/tests
 ```
 
+### 4.9 T008 EvolveGCN-H Staged Comparison (`benchmark.evolvegcn_h_comparison`)
+
+The staged P02-T008 EvolveGCN-H cross-granularity comparison runner implements protocol `P2-t008-evolvegcn-h-L6-H3-v1` across `r0`, `region`, and `r1` (`count` mode) with three graph modes (`real`, `no_edge`, and context-local degree-preserving `shuffled` controls with seeds `0, 1, 2`), reusing `benchmark/graph_method/models/evolvegcnh.py`, deterministic CPU/CUDA execution, and an isolated batch ledger (`p02-t008-evolvegcn-h-v1-20261211-01`).
+
+Subcommands:
+
+```bash
+python -m benchmark.evolvegcn_h_comparison preflight --plan research/phases/P02/t008-r0-evolvegcn-h-v1-cuda.json --tier 500
+python -m benchmark.evolvegcn_h_comparison fit --plan <plan.json> --tier 500 --seed 0 --lr 0.001 --repeat-role a --output-dir <run_dir> [--device cuda] [--graph-mode real|no_edge|shuffled] [--shuffle-seed 0|1|2]
+python -m benchmark.evolvegcn_h_comparison resume --plan <plan.json> --tier 800 --parent-dir <parent_run_dir> --output-dir <child_run_dir>
+python -m benchmark.evolvegcn_h_comparison select --candidates <run_lr1> <run_lr2> [<run_lr3>] --output-dir <select_dir> [--reference-selection <real_selection.json>]
+python -m benchmark.evolvegcn_h_comparison diagnose --selection <selection.json> --a-runs 0=<a0> 1=<a1> 2=<a2> [--b-runs 0=<b0> 1=<b1> 2=<b2>] [--gru-reference <path_or_mse>]
+python -m benchmark.evolvegcn_h_comparison stage --selection <selection.json> --a-runs 0=<a0> 1=<a1> 2=<a2> [--b-runs 0=<b0> 1=<b1> 2=<b2>]
+python -m benchmark.evolvegcn_h_comparison report --selection <selection.json> --a-runs 0=<a0> 1=<a1> 2=<a2> --b-runs 0=<b0> 1=<b1> 2=<b2> --output-dir <report_dir>
+python -m benchmark.evolvegcn_h_comparison recompute --run-dir <run_or_report_dir> [--output <exclusive.json>]
+python -m benchmark.evolvegcn_h_comparison compare --run-a <a_dir> --run-b <b_dir> [--output <exclusive.json>]
+python -m benchmark.evolvegcn_h_comparison summarize-shuffled --run-dirs <shuf_0_dir> <shuf_1_dir> <shuf_2_dir> [--output <exclusive.json>]
+python -m benchmark.evolvegcn_h_comparison budget-debit --debit-id <id> --seconds <sec> [--ledger <ledger.json>]
+```
+
+Automated fixture tests (CPU + RTX 4060 deterministic CUDA smoke when CUDA is available):
+
+```bash
+D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/evolvegcn_h_comparison/tests -p "test_*.py" -v
+```
+
 ## 5 Directory Structure
 
 The expected structure of files is:

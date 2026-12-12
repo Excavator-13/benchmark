@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "dataset": "r1",
+  "mode": "count",
+  "model": "EvolveGCNH",
+  "graph_mode": "real",
+  "learning_rates": [0.001, 0.003, 0.01],
+  "tiers": [
+    {
+      "id": "500",
+      "epochs": 500,
+      "diagnostic_epochs": [10, 50, 100, 200, 300, 400, 500],
+      "tail_start_epoch": 400,
+      "tail_end_epoch": 500
+    }
+  ]
+}

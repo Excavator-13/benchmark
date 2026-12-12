@@ -40,8 +40,8 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 | 字段 | 值 |
 | --- | --- |
 | Status | `closed` |
-| 变更名 | `extend-effective-temporal-lstm-t008` |
+| 变更名 | `add-t008-evolvegcn-h-comparison` |
 | 研究任务 | P02-T008 |
-| 结束判据 | 活跃变更目录 `openspec/changes/extend-effective-temporal-lstm-t008` 已不存在；对应归档 `openspec/changes/archive/*-extend-effective-temporal-lstm-t008/verification.md` 存在、`Verdict: PASS`，且其 Verification Basis 与当前实现一致 |
-| 研究侧收尾 | 对照 [D043](research/decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照)、[D044](research/decisions.md#d044-p02-后续实验粒度)、[D053](research/decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托) 及 [v6 LSTM 协议](research/phases/P02/protocol-v6-t008-lstm.md)与其冻结绑定，核对归档独立验证 PASS、主规格 `recurrent-forecasting-entry` 同步及当前实现内容指纹，验收 T008 LSTM 软件就绪并关闭本委托。保持 T008 的正式实验与研究验收由研究侧负责；软件 PASS 后进入 `r0/count/LSTM` 正式预检与执行，随后筹备第二条委托 `add-t008-evolvegcn-h-comparison`。 |
-| Recycle record | 2026-12-10 回收关闭：活跃变更目录已移除，归档 `2026-12-10-extend-effective-temporal-lstm-t008/verification.md` 为 `Verdict: PASS`（2026-12-10T19:05:50+08:00），2,745 项验证快照全量比对及主规格 `recurrent-forecasting-entry` 同步一致；验收报告见 [v6 LSTM 软件就绪验收](research/reports/p02-t008-lstm-software-closeout-20261210-01/report.md)。T008 保持 `todo`，尚未启动正式实验，第二条委托 `add-t008-evolvegcn-h-comparison` 待后续登记；本次未 commit/push。 |
+| 结束判据 | 活跃变更目录 `openspec/changes/add-t008-evolvegcn-h-comparison` 已不存在；对应归档 `openspec/changes/archive/*-add-t008-evolvegcn-h-comparison/verification.md` 存在、`Verdict: PASS`，且其 Verification Basis 与当前实现一致 |
+| 研究侧收尾 | 对照 [D044](research/decisions.md#d044-p02-后续实验粒度)、[D053](research/decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托)、[D054](research/decisions.md#d054-p02-t008-lstm-参照在-r0-手动收口) 及 [EvolveGCN-H 协议](research/phases/P02/protocol-t008-evolvegcn-h.md)与其[冻结绑定](research/phases/P02/protocol-t008-evolvegcn-h.binding.json)，核对归档独立验证 PASS、主规格同步及当前实现内容指纹，验收 T008 EvolveGCN-H 软件就绪并关闭本委托。保持 T008 正式实验（`r0`/`region`/`r1` 真实发布图及按需触发空边/保度打乱对照）与研究验收由研究侧负责；不修改既有 `benchmark/graph_method/main.py` 历史兼容入口及 `v1..v6` 时序入口与账本。 |
+| Recycle record | 2026-12-12 回收关闭：活跃变更目录已移除，归档 `2026-12-12-add-t008-evolvegcn-h-comparison/verification.md` 为 `Verdict: PASS`（2026-12-12T19:46:00+08:00），1,001 项验证快照全量比对及主规格 `t008-evolvegcn-h-comparison` 8 项需求同步一致；验收报告见 [EvolveGCN-H 软件就绪验收](research/reports/p02-t008-evolvegcn-h-software-closeout-20261212-01/report.md)。`P02-T008` 保持 `in_progress`，尚未启动 EvolveGCN-H 正式实验；随本次授权本地提交保存（提交身份由 Git 历史追溯），未推送/未封存。 |
