@@ -20,6 +20,14 @@
 
 [运行证据](../runs/p02-t007-r0-20261212T074123Z/summary.md#region-预检与采样准入)对应的云机 `region/` 目录与共享账本已整批取回本机。回传包 SHA-256 为 `ff76eaa3dc6a0227131fda039914c1ef34b769599e2ddc6fb81ae105f69242e6`。本机批次的 `region/` 保存预检、图缓存、暂停回执、执行脚本和本轮账本快照，云机原共享账本仍作为后续执行的累计账本。产物未封存、未入库，异地备份未核验。
 
+### P02-T007 Region CUDA 成本采样（2026-12-13）
+
+[本轮采样](../runs/p02-t007-r0-20261212T074123Z/summary.md#region-cuda-成本采样通过)的云机 `region/` 与共享账本已取回本机批次的 `region-d058/`，回传包 SHA-256 为 `c3bd49dda60df8f87f6d563249313fb07fb8c5f49ae9c20c77dcda1be889956b`。云机原批次保有三个续跑 checkpoint 和累计账本。本轮产物未封存、未入库，异地备份未核验。
+
+### P02-T007 Region 正式对照（2026-12-13）
+
+[正式运行](../runs/p02-t007-r0-20261212T074123Z/summary.md#region-完成与验收)的完整 checkpoint、验证和测试预测、报告、复算及累计账本已取回本机批次的 `region-formal/`，传输包 SHA-256 为 `60299b7f02caaead9a3e785636006b1a79da125d8bb04acb8d843a7e12d8f342`。执行脚本、来源清单及关键回执随本次文档提交入库，身份从 Git 历史追溯。完整产物未封存，异地备份未核验。
+
 | Run / legacy ID | 类型与目的 | 摘要/执行结果 | 保存状态与身份 | 备份核验 |
 | --- | --- | --- | --- | --- |
 | `1st_try_in_phase_fix_origin` | experiment；修复版 `region/count` EvolveGCN-H，seed 0/1 各 500 epoch | [实际执行记录](../../experiments_archive/1st_try_in_phase_fix_origin/what_we_did_this_time.md#本次实际执行记录与指南的差异与结果)；两运行完成 | 预测、标签、checkpoint、日志已入库 `5918872`；历史无统一 SHA256 清单 | `origin/xzs` 已确认包含该历史；2026-10-06 远端引用核验，未逐文件取回 GPU 产物 |

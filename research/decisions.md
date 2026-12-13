@@ -792,3 +792,9 @@ T007 保持 `in_progress`。region 按预定顺序沿用累计账本和 r0 准�
 按 [D057](#d057-t007-跨粒度环境可比性候选)接受软件就绪并关闭委托。归档验证使用已保存的 r0 回执和 Region 预检，确认仅有 Linux 内核版本差异时可进入三条模拟采样，成本判定记录双方内核版本。其他运行身份差异与无效回执继续拦截，同一粒度使用完整运行身份核对预检及续跑。[验证覆盖](../openspec/changes/archive/2026-12-13-allow-t007-cross-grain-kernel-drift/verification.md#requirement-coverage)
 
 Region 的成本仍须在真实 CUDA 环境实测。按 [协议 §4](phases/P02/t007-published-graph-protocol.md#4-预算与运行停止点)沿用原批次的 r0 回执及累计账本。执行恢复点见[当前状态](state.md)。
+
+## D059: T007 Region 研究侧验收
+
+状态：`accepted`。日期：2026-12-13。
+
+按冻结协议接受 Region 的完整拟合、验证选模、四窗口报告及保存产物复算。发布图未达收益门槛，结论限于本固定评测期。T007 保持 `in_progress`，r1 的执行范围待决定。[Region 运行摘要](runs/p02-t007-r0-20261212T074123Z/summary.md#region-完成与验收)

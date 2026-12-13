@@ -1,0 +1,113 @@
+{
+  "admitted": true,
+  "checks": {
+    "cumulative_projection": {
+      "dataset_total_seconds": 53356.79808037132,
+      "limit_seconds": 446400.0,
+      "other_dataset_projections_seconds": {
+        "r0": 6328.707050360739
+      },
+      "projected_total_seconds": 59685.50513073206,
+      "status": "pass"
+    },
+    "group_projection": {
+      "limit_seconds": 172800.0,
+      "projected_total_seconds": 53356.79808037132,
+      "remaining_projection_seconds": 40845.02893778682,
+      "reserve_factor": 1.3,
+      "reserved_seconds": 53098.537619122864,
+      "status": "pass",
+      "used_seconds": 258.26046124845743
+    },
+    "previous_granularity": {
+      "r0": {
+        "evidence_present": true,
+        "status": "pass"
+      }
+    },
+    "resources": {
+      "checks": {
+        "available_memory": {
+          "available_bytes": 321729912832,
+          "required_bytes": 6442450944,
+          "status": "pass"
+        },
+        "disk_free": {
+          "free_bytes": 31610785792,
+          "path": "/root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/region",
+          "required_bytes": 5368709120,
+          "status": "pass"
+        },
+        "startup_rss": {
+          "rss_bytes": 1458094080,
+          "status": "pass",
+          "stop_bytes": 8589934592
+        }
+      },
+      "limits": {
+        "available_memory_bytes": 6442450944,
+        "disk_free_bytes": 5368709120,
+        "rss_stop_bytes": 8589934592
+      },
+      "problems": [],
+      "status": "pass"
+    },
+    "samples": {
+      "published": {
+        "T10": 6.746897988021374,
+        "projected_fit_seconds": 760.9153878614306,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.6391258388757706
+      },
+      "self": {
+        "T10": 7.111371710896492,
+        "projected_fit_seconds": 713.9295951575041,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.5989984944462776
+      },
+      "shuffled": {
+        "T10": 6.726085759699345,
+        "projected_fit_seconds": 762.1514964774251,
+        "sample_limit_seconds": 900,
+        "single_limit_seconds": 3600,
+        "status": "pass",
+        "steady_state_median_6_10": 0.640191026031971
+      }
+    },
+    "single_trajectory": {
+      "graph_projection": 762.1514964774251,
+      "limit_seconds": 3600,
+      "over_limit": [],
+      "self_projection": 713.9295951575041,
+      "status": "pass"
+    }
+  },
+  "created_at": "2026-12-13T10:34:10+0800",
+  "dataset": "region",
+  "decision_id": "7b633379fb720b8e4c5567b9e07a4eb578fcdebd2d6a59696b61ae351e9ce5e9",
+  "kind": "t007-cost-decision",
+  "matrix_may_expand": true,
+  "pause": null,
+  "preflight_id": "5a5e33df1e4e65d0f071a02e090fca13f2a23dc59996bb0cec0e2e74a8ac7731",
+  "previous_evidence": {
+    "r0": {
+      "decision_id": "e49198404e054ee83e3fbfe49b68ea45fc7902cc156f4cb78e303e123ef14bcd",
+      "preflight_id": "8d04c30c71af9e80734040136e8e85571f805a20d1b12facb8228ad6544581c6",
+      "report_id": "e28eed814a77202a58aa7aa22feeded42f2a7cb2857d1194d9abd071755fc573",
+      "status": "pass"
+    }
+  },
+  "problems": [],
+  "run_id": "p02-t007-r0-20261212T074123Z",
+  "sample_ids": {
+    "region-published-a1-s0-a": "1d43e6147ddd830a36712d6ea858601a816cf1eda4f63a1036ee1746196b5e99",
+    "region-self-a0-s0-a": "1d7654b3282e92257490d990989e87c20cb435728fe830e3200901557a9882bf",
+    "region-shuffled-g0-a1-s0-a": "ff5052d96a37572919d14c551d491160c146dfe7e1b6a87a4f5c27b4096e11c6"
+  },
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "status": "pass"
+}

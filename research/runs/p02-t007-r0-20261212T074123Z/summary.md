@@ -35,3 +35,33 @@ Run ID 为 `p02-t007-r0-20261212T074123Z`。2026-12-12 由 Codex 在用户提供
 [真实数据预检](region/preflight.json)通过，覆盖 16,345 个节点，三张 DDS v2 控制图、覆盖掩码、CUDA 探针及资源检查均通过。成本入口在第一条轨迹启动前返回 2，暂停原因为 `previous_granularity`。三条采样轨迹均未启动。见[退出码](region/exit-codes.txt)、[暂停回执](region/pause.json)和[累计账本快照](region/ledger-after-region-sampling.json)。
 
 逐项核对 `_previous_evidence` 时，批次 ID、协议、训练设置以及 r0 的预检、成本判定、验证准入、报告和复算回执均通过。运行环境仅有 Linux 内核版本不同，r0 为 `5.4.0-182-generic`，Region 为 `5.4.0-126-generic`。RTX 2080 Ti、计算能力、显存、glibc、PyTorch 2.8.0+cu128、CUDA 12.8、cuDNN 9.10.2、NumPy 1.26.4 与确定性设置一致。跨粒度的前序证据有条件可比，内核差异可能影响计时，Region 成本以本粒度实测为准。当前软件仍按环境全等阻断，处理候选见 [D057](../../decisions.md#d057-t007-跨粒度环境可比性候选)。
+
+## Region CUDA 成本采样通过
+
+2026-12-13，Codex 在新的云机宿主环境中恢复原批次。云机内核与 r0 一致，和上次 Region 预检不同。旧 Region 目录保留为 `region-pre-d058/`，当时未启动轨迹。沿用原共享账本和 r0 回执，在验收提交 `212a26f03936e91238792c1d9cbfbf51d94c6822` 下重新建立 Region 运行身份并预检。40 个源码及输入 Git blob 已校验，执行前后对照见[命令](region-formal/execute.sh)和[清单](region-formal/source-files.txt)。
+
+[预检](region-formal/preflight.json)和[成本判定](region-formal/cost/decision-region.json)均通过。三条样本各完成 10 轮、190 次更新，第 10 轮 checkpoint 已核对 SHA-256。
+
+| 轨迹 | 前 10 轮实测 | 600 轮外推 |
+| --- | ---: | ---: |
+| 自身 | 7.11 秒 | 11 分 54 秒 |
+| 发布图 α=1 | 6.75 秒 | 12 分 41 秒 |
+| 保度打乱图 α=1，图 seed 0 | 6.73 秒 | 12 分 42 秒 |
+
+含 30% 余量，Region 全矩阵投影约 14 小时 49 分，低于 48 小时上限。r0 与 Region 当前累计投影约 16 小时 35 分，低于 124 小时上限。与 r0 的跨粒度前序证据可比。本次运行环境身份与 r0 匹配，成本入口走完全匹配路径，内核差异路径的依据见 [D058](../../decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)。Region 与 T006 Region 在数据和自身 GRU 条件上有条件可比，图融合、软件入口和计时范围不同，成本采用本轮实测。
+
+本轮停在成本准入。后续正式拟合使用同一运行身份，在原云机共享批次下调用 `fit --dataset region --purpose formal --device cuda`，从三条第 10 轮 checkpoint 接续。产物保存位置见[归档索引](../../archives/index.md#p02-t007-region-cuda-成本采样2026-12-13)。
+
+## Region 正式拟合后台启动
+
+2026-12-13 10:37:49（北京时间），经用户授权，在原工作目录 `/root/t007-formal-r0.ofH9PE6y` 以原解释器及依赖设置后台启动 `fit --run-dir "$PWD/research/runs/p02-t007-r0-20261212T074123Z" --run-id p02-t007-r0-20261212T074123Z --dataset region --purpose formal --device cuda`。启动前核对三个采样 checkpoint、运行身份、预检、成本准入及共享账本，云机与本机副本的 SHA-256 一致。后台启动进程为 1585，训练进程为 1587。启动核验时首条自身轨迹已接续，账本记录至第 22 轮。
+
+收尾时先在云机原批次的 `region/` 核对 `exit-codes.txt`、`fit.stdout.json`、`fit.stderr.log` 和可能的 `pause.json`，再核对 54 条轨迹及最后完整轮。拟合完成后按冻结协议检查验证准入。
+
+## Region 完成与验收
+
+54 条轨迹于 2026-12-13 19:09（北京时间）完成，每条 600 轮。验证与测试的 a/b 重复检查均通过。测试前按验证 MSE 冻结 α=1。SharedRidge 归档从云机直接下载超时，改用本机 Git 中的同一公开归档，上传后校验 Git blob `269c27fdc9083cabee7b31954d95da38a8733a9a`。报告与保存产物复算均成功，复算报告 ID 一致且无差异。见[退出码](region-formal/exit-codes.txt)、[验证准入](region-formal/validation/admission.json)和[复算](region-formal/recompute.json)。
+
+固定四窗口上，发布图在主 α 下相对自身历史的配对 MAE 收益中位数为 −14.94%，0/3 seed 为正。相对三张打乱图均值为 +0.25%，3/3 seed 为正，低于 1% 门槛。平均 RMSE 较 LastValue 高 17.30%。总体和预设分组均未达到门槛。敏感性 α=0.5 下，相对自身和打乱图的配对 MAE 收益中位数分别为 −7.65% 和 +0.08%，也没有达标分组。见[四窗口报告](region-formal/report/report.json)及[研究侧验收](../../decisions.md#d059-t007-region-研究侧验收)。
+
+验证、报告和复算沿用上述解释器、模块及 Region 公共参数，依次调用 `validate`、`report --baselines "$region/p01-region-sharedridge-002.tar.gz"` 和 `recompute`。其中 `region` 是云机原批次下的 `region/` 目录。

@@ -1,0 +1,148 @@
+{
+  "change": "add-published-graph-comparison",
+  "created_at": "2026-12-13T10:31:51+0800",
+  "data": {
+    "dataset": "region",
+    "decoded_months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ],
+    "key_columns": [
+      "region_id",
+      "skill_id"
+    ],
+    "mode": "count",
+    "model": "GRU",
+    "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+    "nodes": 16345,
+    "scientific_version": "P2-published-graph-L6-H3-v1",
+    "source_path": "/root/t007-formal-r0.ofH9PE6y/dataset/demand/region.parquet",
+    "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+    "test_starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "train_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "validation_starts": [
+      21
+    ]
+  },
+  "dataset": "region",
+  "graph": {
+    "block_diagonal": true,
+    "columns": [
+      "region_id",
+      "row_id",
+      "col_id"
+    ],
+    "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "coverage_sha256": "24375dd0b8c17e5ddb8c5efe97bd46da79d2a241b1a36911ae5677cf451cde52",
+    "covered_nodes": 2185,
+    "dataset": "region",
+    "edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308",
+    "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+    "nodes": 16345,
+    "published": true,
+    "raw_rows": 218840,
+    "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+    "symmetry_rate": 1.0,
+    "unique_edges": 218840
+  },
+  "kind": "t007-run",
+  "protocol": {
+    "documents": [
+      {
+        "path": "research/phases/P02/t007-published-graph-protocol.md",
+        "sha256": "cddb6239053c9062491575dee2695df8c39981d6ac311dd854ff39c27f72fea4"
+      },
+      {
+        "path": "research/phases/P02/protocol.md",
+        "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+      },
+      {
+        "path": "research/phases/P01/protocol.md",
+        "sha256": "b510beb0da9a482507072f78282d06bcf9dc93c3758dd7f16b1f8c326ba1d61a"
+      }
+    ],
+    "scientific_version": "P2-published-graph-L6-H3-v1"
+  },
+  "purpose": "formal",
+  "run_id": "p02-t007-r0-20261212T074123Z",
+  "runtime": {
+    "capability": [
+      7,
+      5
+    ],
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "numpy": "1.26.4",
+    "platform": "Linux-5.4.0-182-generic-x86_64-with-glibc2.35",
+    "torch": "2.8.0+cu128",
+    "total_memory_bytes": 11347623936
+  },
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "settings": {
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "dtype": "float32",
+    "epoch_override": null,
+    "hidden_size": 32,
+    "layers": 1,
+    "node_chunk": 2048,
+    "tf32": false,
+    "threads": 1
+  },
+  "task_id": "P02-T007"
+}

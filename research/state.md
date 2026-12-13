@@ -1,14 +1,14 @@
 # 当前状态
 
 更新时间：2026-12-13，Asia/Shanghai。
-当前阶段：[P02](phases/P02/plan.md) 进行中。当前任务是 P02-T007 发布图对照，Region 跨粒度准入修订已通过软件就绪验收，待重新预检及成本采样。
+当前阶段：[P02](phases/P02/plan.md) 进行中。当前任务是 P02-T007 发布图对照，r0 和 Region 已完成研究侧验收。
 
 ## 恢复位置
 
-[r0 正式对照已验收](decisions.md#d055-t007-r0-研究侧验收)。Region 上次通过真实数据预检，成本入口在采样开始前停于[前序证据检查](runs/p02-t007-r0-20261212T074123Z/summary.md#region-预检与采样准入)。本次按 [D058](decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)接受准入修订并[回收委托](../DELEGATION.md)。
+[r0 研究侧验收](decisions.md#d055-t007-r0-研究侧验收)与 [Region 研究侧验收](decisions.md#d059-t007-region-研究侧验收)已完成。Region 正式产物和最终累计账本已取回本机，位置见[归档索引](archives/index.md#p02-t007-region-正式对照2026-12-13)。
 
 前置 [T006 三粒度 GRU 基线](phases/P02/plan.md#31-d037-后续任务)已验收。复用证据见[基线、图源和覆盖补查](analyses/p02-t006-baseline-followup-20261205-01/report.md)。[T009 已冻结的共享图](phases/P02/plan.md#44-t010-共享图适用边界)用于后续 T010。
 
 ## 下一可执行动作
 
-待授权恢复实机执行后，先核对云机源码与 D058 验收的实现一致，保留上次 Region 的预检与暂停证据，沿用 `p02-t007-r0-20261212T074123Z` 批次、r0 准入回执和累计账本。在原 Region 运行身份下重新预检，通过后执行三条 10 轮样本，到成本判定处停止。若本次云机与已保存的 Region 运行身份不同，按同粒度身份检查处理。[冻结协议 §4](phases/P02/t007-published-graph-protocol.md#4-预算与运行停止点) · [D057](decisions.md#d057-t007-跨粒度环境可比性候选)
+结合 r0 和 Region 的验证与测试证据，决定 r1 的执行范围。执行条件以[冻结协议](phases/P02/t007-published-graph-protocol.md)为准。
