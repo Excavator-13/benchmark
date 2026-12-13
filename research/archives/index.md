@@ -6,11 +6,19 @@
 
 [归档独立验证](../../openspec/changes/archive/2026-12-11-add-published-graph-comparison/verification.md)与 [CUDA 小样例回执](../reports/p02-t007-cuda-v007-20261212-01/report.md)随本地提交 `722aa4913492bf88e677e9016dda3362aac308dd` 入库。本地 `origin/xzs` 跟踪引用尚未包含该提交。研究封存与异地备份未核验。研究侧接受依据见 [D054](../decisions.md#d054-t007-软件就绪验收与委托回收)。
 
+## P02-T007 跨粒度准入修订交付（2026-12-13）
+
+实现和[归档独立验证](../../openspec/changes/archive/2026-12-13-allow-t007-cross-grain-kernel-drift/verification.md)随本次提交入库，提交身份从 Git 历史追溯。异地备份未核验。研究侧接受依据见 [D058](../decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)。
+
 ## 已有运行
 
 ### P02-T007 r0 对照（2026-12-12）
 
 执行与恢复位置见[运行摘要](../runs/p02-t007-r0-20261212T074123Z/summary.md)。运行摘要、来源清单、执行脚本及关键回执随本次文档提交入库，提交身份由 Git 历史追溯。全部 checkpoint、图缓存、预测、完整报告及累计账本保存在本机 `research/runs/p02-t007-r0-20261212T074123Z/`。回传时核对传输包 SHA-256 `84e2df180dc052fc0ab0e98b2cf0681008cb6ee42ab86156f87ada445a368958` 后解包。完整产物未封存，异地备份未核验。
+
+### P02-T007 Region 预检与采样准入（2026-12-13）
+
+[运行证据](../runs/p02-t007-r0-20261212T074123Z/summary.md#region-预检与采样准入)对应的云机 `region/` 目录与共享账本已整批取回本机。回传包 SHA-256 为 `ff76eaa3dc6a0227131fda039914c1ef34b769599e2ddc6fb81ae105f69242e6`。本机批次的 `region/` 保存预检、图缓存、暂停回执、执行脚本和本轮账本快照，云机原共享账本仍作为后续执行的累计账本。产物未封存、未入库，异地备份未核验。
 
 | Run / legacy ID | 类型与目的 | 摘要/执行结果 | 保存状态与身份 | 备份核验 |
 | --- | --- | --- | --- | --- |

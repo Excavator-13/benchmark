@@ -13,6 +13,7 @@ import copy
 import datetime
 import json
 import math
+import re
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -885,6 +886,50 @@ def _stored_projections(context: RunContext) -> Dict[str, float]:
     return projections
 
 
+_LINUX_PLATFORM = re.compile(
+    r"Linux-(?P<release_and_arch>[A-Za-z0-9._+\-]+)"
+    r"-with-(?P<libc>(?:glibc|libc|musl)[0-9]+(?:\.[0-9]+)*)"
+)
+_LINUX_ARCHITECTURE = re.compile(
+    r"x86_64|amd64|i[3-6]86|aarch64|arm64|armv[5-8][a-z]*|"
+    r"ppc64le|ppc64|ppc|s390x|riscv64|loongarch64"
+)
+
+
+def _linux_platform_parts(platform_identity: Any) -> Optional[Tuple[str, str, str]]:
+    if not isinstance(platform_identity, str):
+        return None
+    match = _LINUX_PLATFORM.fullmatch(platform_identity)
+    if not match:
+        return None
+    # platform.platform() may also include a processor after the architecture.
+    # Accept only a single identifiable architecture, immediately before libc.
+    parts = match["release_and_arch"].split("-")
+    architecture = parts[-1]
+    release = "-".join(parts[:-1])
+    if (
+        not _LINUX_ARCHITECTURE.fullmatch(architecture)
+        or any(_LINUX_ARCHITECTURE.fullmatch(part) for part in parts[:-1])
+        or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+(?:[A-Za-z0-9._+]*)(?:-[A-Za-z0-9._+]+)*", release)
+    ):
+        return None
+    return release, architecture, match["libc"]
+
+
+def _preceding_runtime_evidence(saved: Any, current: Mapping[str, Any]) -> Optional[Dict[str, str]]:
+    if saved == current:
+        return {}
+    if not isinstance(saved, dict) or {
+        key: value for key, value in saved.items() if key != "platform"
+    } != {key: value for key, value in current.items() if key != "platform"}:
+        return None
+    previous = _linux_platform_parts(saved.get("platform"))
+    local = _linux_platform_parts(current.get("platform"))
+    if previous is None or local is None or previous[1:] != local[1:]:
+        return None
+    return {"previous": previous[0], "current": local[0]}
+
+
 def _previous_evidence(context: RunContext) -> Dict[str, Mapping[str, Any]]:
     order = list(protocol.DATASETS)
     index = order.index(context.dataset)
@@ -896,14 +941,21 @@ def _previous_evidence(context: RunContext) -> Dict[str, Mapping[str, Any]]:
     paths = artifacts.RunPaths(root)
     refs = [paths.file(key) for key in ("run", "preflight", "admission", "report", "recompute")]
     refs.append(paths.decision(previous))
-    if all(path.is_file() for path in refs):
-        run, preflight, admission, report, recompute, decision = map(artifacts.read_json, refs)
-        if (
+    try:
+        if not all(path.is_file() for path in refs):
+            return evidence
+        receipts = [artifacts.read_json(path) for path in refs]
+    except (OSError, protocol.ProtocolError):
+        return evidence
+    if not all(isinstance(receipt, dict) for receipt in receipts):
+        return evidence
+    run, preflight, admission, report, recompute, decision = receipts
+    try:
+        if not (
             run.get("run_id") == context.run_id and run.get("dataset") == previous
             and run.get("protocol") == protocol.protocol_identity_payload()
             and run.get("purpose") == context.purpose
             and run.get("settings") == context.settings.payload()
-            and run.get("runtime") == _runtime_identity(context.device)
             and preflight.get("run") == run and preflight.get("status") == "pass"
             and preflight.get("preflight_id") == _receipt_digest(preflight, "preflight_id")
             and decision.get("run_id") == context.run_id and decision.get("dataset") == previous
@@ -913,15 +965,28 @@ def _previous_evidence(context: RunContext) -> Dict[str, Mapping[str, Any]]:
             and admission.get("status") == "pass"
             and admission.get("admission_id") == _receipt_digest(admission, "admission_id")
             and report.get("status") == "pass"
-            and report.get("admission", {}).get("admission_id") == admission["admission_id"]
+            and isinstance(report.get("admission"), dict)
+            and report["admission"].get("admission_id") == admission["admission_id"]
             and report.get("report_id") == t007_report.report_digest(report)
             and recompute.get("status") == "pass"
             and recompute.get("saved_report_id") == report["report_id"]
         ):
-            evidence[previous] = {
-                "status": "pass", "preflight_id": preflight["preflight_id"],
-                "decision_id": decision["decision_id"], "report_id": report["report_id"],
-            }
+            return evidence
+    except UnicodeEncodeError:
+        # JSON can decode escaped lone surrogates that the digest cannot encode.
+        return evidence
+    kernel_releases = _preceding_runtime_evidence(
+        run.get("runtime"), _runtime_identity(context.device)
+    )
+    if kernel_releases is None:
+        return evidence
+    predecessor: Dict[str, Any] = {
+        "status": "pass", "preflight_id": preflight["preflight_id"],
+        "decision_id": decision["decision_id"], "report_id": report["report_id"],
+    }
+    if kernel_releases:
+        predecessor["kernel_releases"] = kernel_releases
+    evidence[previous] = predecessor
     return evidence
 
 
@@ -1861,6 +1926,7 @@ def _require_decision(context: RunContext) -> Dict[str, Any]:
         raise protocol.ProtocolError("cost-sample must run before this stage")
     preflight = _require_preflight(context)
     receipt = artifacts.read_json(path)
+    previous = _previous_evidence(context)
     if (preflight.get("status") != "pass"
         or receipt.get("preflight_id") != preflight["preflight_id"]
         or receipt.get("decision_id") != _receipt_digest(receipt, "decision_id")
@@ -1868,7 +1934,8 @@ def _require_decision(context: RunContext) -> Dict[str, Any]:
         or receipt.get("sample_ids") != {
             sample["condition_slug"]: protocol.content_sha256(sample) for sample in _samples(context)
         }
-        or receipt.get("previous_evidence") != _previous_evidence(context)
+        or (context.dataset != protocol.DATASETS[0] and not previous)
+        or receipt.get("previous_evidence") != previous
     ):
         raise protocol.ProtocolError("cost decision differs from preflight, sample or preceding-grain evidence")
     return receipt

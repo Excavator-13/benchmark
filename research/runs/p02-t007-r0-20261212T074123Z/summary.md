@@ -27,3 +27,11 @@ Run ID 为 `p02-t007-r0-20261212T074123Z`。2026-12-12 由 Codex 在用户提供
 54 条轨迹均完成 400 轮，最后一条在北京时间 17:36 完成。随后 [验证准入](validation/admission.json)通过，在读取测试窗口前选定 α=0.5。SharedRidge 冻结基线下载首次超时，自动重试完成并通过 Git blob 校验。四窗口报告和保存产物复算都通过，复算报告 ID 一致且无差异。见[执行脚本](validate-report.sh)、[退出码](exit-codes.txt)及[复算回执](recompute.stdout.json)。
 
 在固定四窗口上，发布图相较自身历史和三图打乱均值的配对 MAE 收益中位数分别为 −3.69% 和 −0.10%，两个对照均为 0/3 seed 正收益。发布图的平均 RMSE 较 LastValue 高 5.07%，超过 1% 上限。全网格及预设分组均未达到收益标准。结果适用于本 r0 固定评测期和协议。见[本机完整报告](report/report.json)及[研究侧验收](../../decisions.md#d055-t007-r0-研究侧验收)。
+
+## Region 预检与采样准入
+
+2026-12-13，Codex 在原云机工作目录和共享批次中按 [Region 指导](../../phases/P02/t007-region-cloud-guide.md)执行。r0 累计账本与六份前置回执的本机和云机 SHA-256 一致。Region 执行前逐项核对了源码及冻结输入的 40 个 Git blob，基准为 `70b657aacfa39fd06cb660ea080855057bd32cc3`。实际命令见[执行脚本](region/execute.sh)。
+
+[真实数据预检](region/preflight.json)通过，覆盖 16,345 个节点，三张 DDS v2 控制图、覆盖掩码、CUDA 探针及资源检查均通过。成本入口在第一条轨迹启动前返回 2，暂停原因为 `previous_granularity`。三条采样轨迹均未启动。见[退出码](region/exit-codes.txt)、[暂停回执](region/pause.json)和[累计账本快照](region/ledger-after-region-sampling.json)。
+
+逐项核对 `_previous_evidence` 时，批次 ID、协议、训练设置以及 r0 的预检、成本判定、验证准入、报告和复算回执均通过。运行环境仅有 Linux 内核版本不同，r0 为 `5.4.0-182-generic`，Region 为 `5.4.0-126-generic`。RTX 2080 Ti、计算能力、显存、glibc、PyTorch 2.8.0+cu128、CUDA 12.8、cuDNN 9.10.2、NumPy 1.26.4 与确定性设置一致。跨粒度的前序证据有条件可比，内核差异可能影响计时，Region 成本以本粒度实测为准。当前软件仍按环境全等阻断，处理候选见 [D057](../../decisions.md#d057-t007-跨粒度环境可比性候选)。

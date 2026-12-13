@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import io
+import json
+import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -13,6 +17,7 @@ import torch
 
 import t007_fixtures as fx
 from benchmark.multivariate_time_series.published_graph_comparison import artifacts
+from benchmark.multivariate_time_series.published_graph_comparison import cli
 from benchmark.multivariate_time_series.published_graph_comparison import cost
 from benchmark.multivariate_time_series.published_graph_comparison import data as t007_data
 from benchmark.multivariate_time_series.published_graph_comparison import engine
@@ -39,6 +44,302 @@ def _context(root: Path, fixture: dict, **overrides) -> stages.RunContext:
     return stages.RunContext(**defaults)
 
 
+R0_PLATFORM = "Linux-5.4.0-182-generic-x86_64-with-glibc2.35"
+REGION_PLATFORM = "Linux-5.4.0-126-generic-x86_64-with-glibc2.35"
+KERNEL_RELEASES = {"previous": "5.4.0-182-generic", "current": "5.4.0-126-generic"}
+
+
+class PrecedingRuntimeTests(unittest.TestCase):
+    def test_only_a_recognized_linux_kernel_release_can_differ(self) -> None:
+        saved = {
+            "platform": R0_PLATFORM, "device": "NVIDIA GeForce RTX 2080 Ti",
+            "torch": "2.8.0+cu128", "numpy": "1.26.4", "cuda": "12.8",
+            "cudnn": 91002, "capability": [7, 5], "total_memory_bytes": 11548655616,
+        }
+        current = {**saved, "platform": REGION_PLATFORM}
+        self.assertEqual(stages._preceding_runtime_evidence(saved, current), KERNEL_RELEASES)
+        for platform_identity in (R0_PLATFORM, "Darwin-test"):
+            exact = {**saved, "platform": platform_identity}
+            self.assertEqual(stages._preceding_runtime_evidence(exact, exact.copy()), {})
+
+        mismatches = (
+            {"device": "NVIDIA A100"}, {"torch": "2.8.1"}, {"numpy": "2.0.0"},
+            {"cuda": "12.9"}, {"cudnn": 91003}, {"capability": [8, 0]},
+            {"total_memory_bytes": 0},
+            {"platform": REGION_PLATFORM.replace("x86_64", "aarch64")},
+            {"platform": REGION_PLATFORM.replace("glibc2.35", "glibc2.36")},
+            {"platform": REGION_PLATFORM.replace("glibc", "musl")},
+            {"platform": REGION_PLATFORM.replace("Linux", "FreeBSD")},
+            {"platform": "Linux-5.4.0-126-generic"},
+            {"platform": "Linux-5.4.0-126-generic-unknown-with-glibc2.35"},
+            {"platform": "Linux-5.4.0-126-generic-aarch64-x86_64-with-glibc2.35"},
+            {"platform": None},
+        )
+        for mismatch in mismatches:
+            with self.subTest(mismatch=mismatch):
+                self.assertIsNone(stages._preceding_runtime_evidence(saved, {**current, **mismatch}))
+        self.assertIsNone(stages._preceding_runtime_evidence(saved, {"platform": REGION_PLATFORM}))
+
+
+def _write_completed_predecessor(context, dataset, runtime, *, settings=None):
+    root = context.batch_dir if dataset == "r0" else context.batch_dir / dataset
+    paths = artifacts.RunPaths(root)
+    run = {
+        "run_id": context.run_id, "dataset": dataset, "purpose": context.purpose,
+        "protocol": protocol.protocol_identity_payload(),
+        "settings": context.settings.payload() if settings is None else settings,
+        "runtime": runtime,
+    }
+    preflight = {"run": run, "status": "pass"}
+    preflight["preflight_id"] = protocol.content_sha256(preflight)
+    decision = {
+        "run_id": context.run_id, "dataset": dataset, "status": "pass",
+        "admitted": True, "preflight_id": preflight["preflight_id"],
+    }
+    decision["decision_id"] = protocol.content_sha256(decision)
+    admission = {"status": "pass"}
+    admission["admission_id"] = protocol.content_sha256(admission)
+    report = {"status": "pass", "admission": {"admission_id": admission["admission_id"]}}
+    report["report_id"] = protocol.content_sha256(report)
+    recompute = {"status": "pass", "saved_report_id": report["report_id"]}
+    for key, receipt in (
+        ("run", run), ("preflight", preflight), ("admission", admission),
+        ("report", report), ("recompute", recompute),
+    ):
+        artifacts.atomic_write_json(paths.file(key), receipt)
+    artifacts.atomic_write_json(paths.decision(dataset), decision)
+    return paths
+
+
+class PrecedingDecisionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory(prefix="t007-preceding-")
+        self.addCleanup(temporary.cleanup)
+        batch = Path(temporary.name)
+        self.context = stages.RunContext(
+            run_dir=batch / "region", batch_dir=batch, dataset="region", run_id="guards",
+        )
+        self.runtime = {"platform": REGION_PLATFORM, "device": "CPU"}
+        for mocked in (
+            patch.object(t006_resources, "sample_process_tree_rss", return_value={"rss_bytes": 1024**2}),
+            patch.object(stages, "_runtime_identity", return_value=self.runtime),
+            patch.object(
+                stages, "_require_preflight",
+                return_value={"status": "pass", "preflight_id": "local", "checks": {
+                    "resources": {"status": "pass"},
+                }},
+            ),
+        ):
+            mocked.start()
+            self.addCleanup(mocked.stop)
+        for condition in stages._sample_conditions("region"):
+            artifacts.atomic_write_json(
+                self.context.paths.sample(condition.slug()), {"condition_slug": condition.slug()}
+            )
+
+    def _write_decision(self, previous_evidence):
+        decision = {
+            "dataset": "region", "run_id": self.context.run_id,
+            "preflight_id": "local", "status": "pass", "admitted": True,
+            "sample_ids": {
+                sample["condition_slug"]: protocol.content_sha256(sample)
+                for sample in stages._samples(self.context)
+            },
+            "previous_evidence": previous_evidence,
+        }
+        decision["decision_id"] = protocol.content_sha256(decision)
+        artifacts.atomic_write_json(self.context.paths.decision("region"), decision)
+        return decision
+
+    def test_saved_exact_match_decision_stays_readable(self) -> None:
+        paths = _write_completed_predecessor(self.context, "r0", self.runtime)
+        evidence = {"r0": {
+            "status": "pass",
+            "preflight_id": artifacts.read_json(paths.file("preflight"))["preflight_id"],
+            "decision_id": artifacts.read_json(paths.decision("r0"))["decision_id"],
+            "report_id": artifacts.read_json(paths.file("report"))["report_id"],
+        }}
+        decision = self._write_decision(evidence)
+        self.assertEqual(stages._require_decision(self.context), decision)
+
+    def test_recomputed_evidence_must_agree_with_saved_kernel_pair(self) -> None:
+        _write_completed_predecessor(self.context, "r0", {**self.runtime, "platform": R0_PLATFORM})
+        evidence = stages._previous_evidence(self.context)
+        self.assertEqual(evidence["r0"]["kernel_releases"], KERNEL_RELEASES)
+        decision = self._write_decision(evidence)
+        self.assertEqual(stages._require_decision(self.context), decision)
+        evidence["r0"]["kernel_releases"] = {**KERNEL_RELEASES, "previous": "5.4.0-100-generic"}
+        self._write_decision(evidence)
+        with self.assertRaisesRegex(protocol.ProtocolError, "preceding-grain evidence"):
+            stages.run_fit(self.context)
+
+    def test_invalid_predecessor_refuses_sampling_and_fitting(self) -> None:
+        runtime = {**self.runtime, "platform": R0_PLATFORM}
+        _write_completed_predecessor(self.context, "r0", runtime)
+        evidence = stages._previous_evidence(self.context)
+        for case in ("settings", "missing", "failed", "tampered", "empty evidence"):
+            with self.subTest(case=case):
+                settings = self.context.settings.payload()
+                if case == "settings":
+                    settings["node_chunk"] += 1
+                paths = _write_completed_predecessor(self.context, "r0", runtime, settings=settings)
+                if case in {"missing", "empty evidence"}:
+                    paths.file("recompute").unlink()
+                elif case == "failed":
+                    path = paths.file("recompute")
+                    artifacts.atomic_write_json(path, {**artifacts.read_json(path), "status": "fail"})
+                elif case == "tampered":
+                    path = paths.file("report")
+                    artifacts.atomic_write_json(path, {**artifacts.read_json(path), "extra": True})
+
+                self._write_decision({} if case == "empty evidence" else evidence)
+                with patch.object(stages, "_run_sample") as sample:
+                    with self.assertRaisesRegex(protocol.ProtocolError, "no comparable completed evidence"):
+                        stages.run_cost_sample(self.context)
+                    sample.assert_not_called()
+                with self.assertRaisesRegex(protocol.ProtocolError, "preceding-grain evidence"):
+                    stages.run_fit(self.context)
+
+    def test_malformed_preceding_receipts_write_a_cost_pause(self) -> None:
+        arguments = [
+            "cost-sample", "--run-dir", str(self.context.batch_dir),
+            "--dataset", "region", "--run-id", self.context.run_id,
+        ]
+        pause = self.context.run_dir / "pause.json"
+        invalid_receipts = (
+            ("recompute", b"{"),
+            ("recompute", b"[]"),
+            ("report", b'{"status":"pass","admission":[]}'),
+            ("report", None),
+        )
+        for key, payload in invalid_receipts:
+            with self.subTest(receipt=key, payload=payload):
+                paths = _write_completed_predecessor(self.context, "r0", self.runtime)
+                evidence = stages._previous_evidence(self.context)
+                self._write_decision(evidence)
+                path = paths.file(key)
+                if payload is None:
+                    report = artifacts.read_json(path)
+                    report["invalid_text"] = chr(0xD800)
+                    path.write_text(json.dumps(report, ensure_ascii=True), encoding="ascii")
+                else:
+                    path.write_bytes(payload)
+                pause.unlink(missing_ok=True)
+
+                with patch.object(stages, "_run_sample") as sample, redirect_stdout(io.StringIO()):
+                    exit_code = cli.main(arguments)
+                sample.assert_not_called()
+                self.assertTrue(pause.is_file())
+                self.assertEqual(artifacts.read_json(pause)["reason"], "previous_granularity")
+                self.assertEqual(exit_code, cli.EXIT_USAGE)
+
+                with self.assertRaisesRegex(protocol.ProtocolError, "preceding-grain evidence"):
+                    stages.run_fit(self.context)
+
+
+class CrossGranularityCostTests(unittest.TestCase):
+    def test_region_cost_entry_reuses_the_completed_r0_batch(self) -> None:
+        source = protocol.REPO_ROOT / "research/runs/p02-t007-r0-20261212T074123Z"
+        receipts = (
+            "run.json", "preflight.json", "cost/decision-r0.json",
+            "validation/admission.json", "report/report.json", "recompute.json", "ledger.json",
+            "region/run.json", "region/preflight.json",
+        )
+        missing = [name for name in receipts if not (source / name).is_file()]
+        if missing:
+            self.skipTest(f"local cloud batch artifacts unavailable: {', '.join(missing)}")
+
+        with tempfile.TemporaryDirectory(prefix="t007-cloud-receipts-") as temporary:
+            batch = Path(temporary)
+            for name in receipts:
+                target = batch / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / name, target)
+
+            region = artifacts.RunPaths(batch / "region")
+            run = artifacts.read_json(region.file("run"))
+            preflight = artifacts.read_json(region.file("preflight"))
+            self.assertEqual(run["runtime"]["platform"], REGION_PLATFORM)
+            self.assertEqual(artifacts.read_json(batch / "run.json")["runtime"]["platform"], R0_PLATFORM)
+            controls = {
+                int(seed): SimpleNamespace(identity_payload=lambda value=value: value)
+                for seed, value in preflight["checks"]["graph"]["controls"].items()
+            }
+            original_ledger = cost.Ledger.load(batch / "ledger.json")
+            arguments = [
+                "cost-sample", "--run-dir", str(batch), "--dataset", "region",
+                "--run-id", run["run_id"], "--purpose", "formal", "--device", "cuda",
+            ]
+            with (
+                patch.object(stages, "_runtime_identity", return_value=run["runtime"]),
+                patch.object(stages.RunContext, "run_identity", return_value=run),
+                patch.object(stages.RunContext, "controls", return_value=controls),
+                patch.object(stages.RunContext, "fit_data"),
+                patch.object(t006_resources, "sample_process_tree_rss", return_value={"rss_bytes": 1024**2}),
+                patch.object(stages, "_execute_trajectory", side_effect=self._mock_trajectory) as train,
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                self.assertEqual(cli.main(arguments), cli.EXIT_OK, output.getvalue())
+                self.assertEqual(
+                    [call.args[1] for call in train.call_args_list], stages._sample_conditions("region")
+                )
+                self.assertTrue(all(
+                    call.kwargs == {"restore": None, "limit": 10, "sample": True}
+                    for call in train.call_args_list
+                ))
+                context = cli._context(cli.build_parser().parse_args(arguments))
+                decision = stages._require_decision(context)
+
+            self.assertEqual(decision["previous_evidence"]["r0"]["kernel_releases"], KERNEL_RELEASES)
+            ledger = cost.Ledger.load(batch / "ledger.json")
+            self.assertEqual(ledger.used_seconds("r0"), original_ledger.used_seconds("r0"))
+            self.assertEqual(ledger.data["decisions"]["r0"], original_ledger.data["decisions"]["r0"])
+            self.assertEqual(ledger.data["decisions"]["region"]["decision_id"], decision["decision_id"])
+            self.assertFalse(region.file("ledger").exists())
+            self.assertEqual(
+                sum(row["kind"] == "sample-epoch" and row["dataset"] == "region"
+                    for row in ledger.data["segments"].values()),
+                30,
+            )
+
+    @staticmethod
+    def _mock_trajectory(context, condition, *, restore, limit, sample):
+        ledger = context.ledger()
+        slug = condition.slug()
+        for epoch in range(1, limit + 1):
+            ledger.charge(
+                f"epoch:{condition.condition_id()}:{epoch}", seconds=0.01,
+                kind="sample-epoch", dataset=context.dataset, condition=slug, epoch=epoch,
+            )
+        ledger.save()
+        artifacts.atomic_write_bytes(context.checkpoint_path(condition), b"mock checkpoint")
+        values = np.zeros((1, 1))
+        metrics = {"MSE": 0.0, "MAE": 0.0}
+        return SimpleNamespace(
+            condition=condition, completed_epoch=limit,
+            validation_prediction=values, validation_targets=values, validation_metrics=metrics,
+            identity_id="mock identity", status="sampled", scale=1.0, updates=limit,
+            budget_epochs=condition.epochs, parameter_report={}, fit_diagnostics={},
+            best={"epoch": limit, "updates": limit, "validation": metrics}, history=[], warnings=[],
+        )
+
+    def test_r1_requires_region_as_its_predecessor(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="t007-r1-preceding-") as temporary:
+            batch = Path(temporary)
+            context = stages.RunContext(
+                run_dir=batch / "r1", batch_dir=batch, dataset="r1", run_id="r1-test",
+            )
+            with patch.object(stages, "_runtime_identity", return_value={"platform": REGION_PLATFORM}):
+                _write_completed_predecessor(context, "r0", {"platform": REGION_PLATFORM})
+                self.assertEqual(stages._previous_evidence(context), {})
+                paths = _write_completed_predecessor(context, "region", {"platform": R0_PLATFORM})
+                evidence = stages._previous_evidence(context)
+                self.assertEqual(set(evidence), {"region"})
+                self.assertEqual(evidence["region"]["kernel_releases"], KERNEL_RELEASES)
+                paths.decision("region").unlink()
+                self.assertEqual(stages._previous_evidence(context), {})
+
+
 class PreflightRefusalTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory(prefix="t007-guards-")
@@ -48,6 +349,21 @@ class PreflightRefusalTests(unittest.TestCase):
     def tearDown(self) -> None:
         t007_data.TEST_ACCESS.reset()
         self.temporary.cleanup()
+
+    def test_same_granularity_rejects_a_kernel_change_after_preflight(self) -> None:
+        fixture = fx.build_fixture(self.root / "data", nodes=8)
+        context = _context(self.root, fixture)
+        runtime = {**stages._runtime_identity("cpu"), "platform": R0_PLATFORM}
+        with patch.object(stages, "_runtime_identity", return_value=runtime):
+            self.assertEqual(stages.run_preflight(context)["status"], "pass")
+
+        with (
+            patch.object(stages, "_runtime_identity", return_value={**runtime, "platform": REGION_PLATFORM}),
+            patch.object(stages, "_run_sample") as sample,
+        ):
+            with self.assertRaisesRegex(protocol.ProtocolError, "preflight receipt differs"):
+                stages.run_cost_sample(context)
+            sample.assert_not_called()
 
     def test_unshufflable_graph_pauses_the_granularity_with_evidence(self) -> None:
         fixture = fx.build_fixture(
