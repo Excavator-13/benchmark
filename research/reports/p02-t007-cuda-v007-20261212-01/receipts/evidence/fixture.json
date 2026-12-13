@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "demand": "/root/t007-cuda-v007-20261212-01/fixture/demand.parquet",
+    "graph": "/root/t007-cuda-v007-20261212-01/fixture/graph.parquet",
+    "coverage": "/root/t007-cuda-v007-20261212-01/fixture/coverage.npz"
+  },
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "psutil": "7.0.0",
+  "pyarrow": "17.0.0",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128"
+}

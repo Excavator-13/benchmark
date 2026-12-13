@@ -1,0 +1,190 @@
+{
+  "alpha": 1.0,
+  "best": {
+    "epoch": 12,
+    "reproduction": {
+      "absolute_differences": {
+        "MAE": 0.0,
+        "MSE": 0.0
+      },
+      "reevaluated": {
+        "MAE": 7.290390094121297,
+        "MSE": 72.1677554173218
+      },
+      "saved": {
+        "MAE": 7.290390094121297,
+        "MSE": 72.1677554173218
+      },
+      "status": "pass",
+      "tolerance": 0.0001
+    },
+    "selection_metric": "validation original-unit MSE",
+    "tie_break": "earliest epoch on an exact tie",
+    "updates": 228,
+    "validation_MAE": 7.290390094121297,
+    "validation_MSE": 72.1677554173218
+  },
+  "budget_epochs": 12,
+  "checkpoint_sha256": "885a3f49ead9a7c2631c8dc8d75ccdbb7a59427754822d55f75e5936e7d0e789",
+  "completed_epoch": 12,
+  "condition": {
+    "alpha": 1.0,
+    "dataset": "r0",
+    "epochs": 400,
+    "grad_clip_norm": 1.0,
+    "graph_seed": null,
+    "hidden_size": 32,
+    "horizon": 3,
+    "input_length": 6,
+    "layers": 1,
+    "learning_rate": 0.001,
+    "method": "published",
+    "mode": "count",
+    "model": "GRU",
+    "model_seed": 0,
+    "repeat": "a",
+    "scientific_version": "P2-published-graph-L6-H3-v1",
+    "test_starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "train_observation_months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03"
+    ],
+    "train_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "updates": 7600,
+    "validation_starts": [
+      21
+    ]
+  },
+  "condition_id": "a2ad2c912be0c9fcdf2b10dd3492f7fb7185437e5da5b36b4dfbceea0d3c008b",
+  "dataset": "r0",
+  "fit_diagnostics": {
+    "best": {
+      "train": {
+        "MAE": 7.627406478973857,
+        "MSE": 78.66182127120281
+      },
+      "validation": {
+        "MAE": 7.290390094121297,
+        "MSE": 72.1677554173218
+      }
+    },
+    "branch": "published",
+    "checks": {
+      "tail_improvement_at_most_1pct": false,
+      "train_reduction_at_least_10pct": true,
+      "validation_reduction_at_least_5pct": true,
+      "zero_mae_gain_at_least_5pct": true
+    },
+    "completed_epochs": 12,
+    "fit_learning_passes": true,
+    "graph_anomaly": {
+      "definition": "a graph branch whose final 20% validation MSE still improves by more than 1% is diagnosed and reported, not retuned",
+      "flagged": true
+    },
+    "initial": {
+      "train": {
+        "MAE": 12.866890259091171,
+        "MSE": 235.27080254766355
+      },
+      "validation": {
+        "MAE": 14.513069739410033,
+        "MSE": 277.9789161531763
+      },
+      "zero_validation_MAE": 13.625
+    },
+    "reductions": {
+      "train_relative": 0.6656541295417789,
+      "validation_relative": 0.7403840679141479,
+      "zero_MAE_relative": 0.46492549767917085
+    },
+    "stage": "fit",
+    "tail": {
+      "best_final": 72.1677554173218,
+      "best_through_start": 73.87735156243467,
+      "budget_epochs": 12,
+      "definition": "best validation MSE at 80% of the fixed budget vs final best",
+      "passes_1pct": false,
+      "relative_improvement": 0.02314100477286422,
+      "start_epoch": 10
+    },
+    "test_labels_used": false
+  },
+  "graph_seed": null,
+  "history_epochs": 12,
+  "identity_id": "a699fca65171eb5b9b3c9481f3e581aca6279f26ae3921edb5ec39628a82e0fa",
+  "kind": "t007-fit",
+  "method": "published",
+  "model_seed": 0,
+  "parameter_report": {
+    "matches_protocol_architecture": true,
+    "observed": 3459,
+    "protocol_expected": 3459,
+    "trainable": 3459
+  },
+  "repeat": "a",
+  "scale": 14.530459705709909,
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "status": "completed",
+  "updates": 228,
+  "validation": {
+    "MAE": 7.290390094121297,
+    "MSE": 72.1677554173218,
+    "prediction_sha256": "4fc19b222d1f89fc49727e088a313c0c44c65afb05ca11945be0e4e9410ac494",
+    "shape": [
+      1,
+      8,
+      3
+    ]
+  },
+  "warnings": []
+}

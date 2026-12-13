@@ -1,0 +1,3 @@
+7e744a1e8a694f7a66d7105b851a2a362fd1c465a3e91b3a1742a8e3e70c7c21  fits/r0-published-a1-s0-a/last.pt
+37ece3d45a7ddb4abfd3c44f5c329520f3a079767f9bd217bf9e9115cb0adc4a  fits/r0-self-a0-s0-a/last.pt
+3b544f86bb62687aac237b44fa59dc4703319d1af6b041ea2de4cc5cdb14c3cf  fits/r0-shuffled-g0-a1-s0-a/last.pt

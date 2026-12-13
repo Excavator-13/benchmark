@@ -1,0 +1,541 @@
+{
+  "checks": {
+    "alpha_zero_equivalence": {
+      "max_absolute_difference": 0.0,
+      "pass": true,
+      "tolerance": 0.0001
+    },
+    "chunk_boundary_invariance": {
+      "max_absolute_difference": 0.0,
+      "pass": true,
+      "relative_difference": 0.0,
+      "tolerance_relative": 1e-06
+    },
+    "data": {
+      "activity_groups": [
+        "activity_high",
+        "activity_inactive",
+        "activity_low",
+        "activity_medium"
+      ],
+      "fit_arrays_asserted_no_test_labels": true,
+      "horizon": 3,
+      "input_length": 6,
+      "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "nodes": 16345,
+      "observation_months": [
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06"
+      ],
+      "pass": true,
+      "test_month_count_decoded": 0,
+      "train_windows": 19,
+      "training_rms": {
+        "elements": 441315,
+        "months": [
+          "2021-01",
+          "2021-02",
+          "2021-03",
+          "2021-04",
+          "2021-05",
+          "2021-06",
+          "2021-07",
+          "2021-08",
+          "2021-09",
+          "2021-10",
+          "2021-11",
+          "2021-12",
+          "2022-01",
+          "2022-02",
+          "2022-03",
+          "2022-04",
+          "2022-05",
+          "2022-06",
+          "2022-07",
+          "2022-08",
+          "2022-09",
+          "2022-10",
+          "2022-11",
+          "2022-12",
+          "2023-01",
+          "2023-02",
+          "2023-03"
+        ],
+        "scale": 665.4296994753548,
+        "square_sum": 195412819016.0
+      },
+      "validation_windows": 1
+    },
+    "deferred_cuda_note": "graph forward/backward and the optimizer step ran on the selected device during this preflight",
+    "graph": {
+      "bundle_path_is_identity": false,
+      "controls": {
+        "0": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "region",
+          "edge_count": 218840,
+          "edges_sha256": "90e8f2a68391d88d970683e13aa6a686f174dd40d20264f63a76d8e69e4130ee",
+          "graph_seed": 0,
+          "source_edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308"
+        },
+        "1": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "region",
+          "edge_count": 218840,
+          "edges_sha256": "81726979b7e78544b6c8b61d3ea2c98d222d26236412a05d0a5d6655a8804a99",
+          "graph_seed": 1,
+          "source_edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308"
+        },
+        "2": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "region",
+          "edge_count": 218840,
+          "edges_sha256": "ab99ce10892946beb95baf71fbafb1f1411d5ad0b5cca2fc8359e5bd4212a60c",
+          "graph_seed": 2,
+          "source_edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308"
+        }
+      },
+      "controls_distinct": true,
+      "coverage_bits_verified_against_bundle": true,
+      "covered_nodes": 2185,
+      "identity": {
+        "block_diagonal": true,
+        "columns": [
+          "region_id",
+          "row_id",
+          "col_id"
+        ],
+        "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+        "coverage_sha256": "24375dd0b8c17e5ddb8c5efe97bd46da79d2a241b1a36911ae5677cf451cde52",
+        "covered_nodes": 2185,
+        "dataset": "region",
+        "edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308",
+        "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+        "nodes": 16345,
+        "published": true,
+        "raw_rows": 218840,
+        "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+        "symmetry_rate": 1.0,
+        "unique_edges": 218840
+      },
+      "pass": true,
+      "raw_rows": 218840,
+      "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+      "unique_edges": 218840
+    },
+    "isolated_node_zero_message": {
+      "isolated_nodes": 14160,
+      "max_absolute_difference": 0.0,
+      "pass": true,
+      "tolerance": 0.0001
+    },
+    "parameter_count": {
+      "observed": 3459,
+      "pass": true,
+      "protocol_expected": 3459
+    },
+    "probe": {
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 2080 Ti",
+      "dtype": "float32",
+      "graph_forward_backward_loss": 1.3248677253723145,
+      "graph_forward_backward_optimizer": true,
+      "graph_pre_clip_norm": 0.7570926547050476,
+      "parameter_report": {
+        "matches_protocol_architecture": true,
+        "observed": 3459,
+        "protocol_expected": 3459,
+        "trainable": 3459
+      },
+      "precision": "float32",
+      "requested_device": "cuda",
+      "status": "pass",
+      "tf32": false,
+      "torch_version": "2.8.0+cu128"
+    },
+    "resource_measurement": {
+      "available_memory_bytes": 321729912832,
+      "disk_free_bytes": 31610785792,
+      "disk_path": "/root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/region",
+      "measured_at": 1797129206.1010466,
+      "rss_bytes": 1458094080
+    },
+    "resources": {
+      "checks": {
+        "available_memory": {
+          "available_bytes": 321729912832,
+          "required_bytes": 6442450944,
+          "status": "pass"
+        },
+        "disk_free": {
+          "free_bytes": 31610785792,
+          "path": "/root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/region",
+          "required_bytes": 5368709120,
+          "status": "pass"
+        },
+        "startup_rss": {
+          "rss_bytes": 1458094080,
+          "status": "pass",
+          "stop_bytes": 8589934592
+        }
+      },
+      "limits": {
+        "available_memory_bytes": 6442450944,
+        "disk_free_bytes": 5368709120,
+        "rss_stop_bytes": 8589934592
+      },
+      "problems": [],
+      "status": "pass"
+    },
+    "stage_limits": {
+      "available_memory_bytes": 6442450944,
+      "cumulative_seconds": 446400,
+      "disk_free_bytes": 5368709120,
+      "fit_seconds": 3600,
+      "group_seconds": 172800,
+      "monitor_interval_seconds": 5.0,
+      "reserve_factor": 1.3,
+      "rss_stop_bytes": 8589934592,
+      "sample_epochs": 10,
+      "sample_seconds": 900,
+      "single_thread": true,
+      "steady_state_epochs": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "status": "pass"
+  },
+  "coverage": {
+    "bundle": "/root/t007-formal-r0.ofH9PE6y/research/analyses/p02-t006-baseline-followup-20261205-01/region-neighbors.npz",
+    "covered_nodes": 2185,
+    "definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "mask_sha256": "df35d6098d337c7009095fd42c20c59b17a47c2db47e0a38c79292fc7242e435"
+  },
+  "created_at": "2026-12-13T10:33:27+0800",
+  "data_identity": {
+    "dataset": "region",
+    "decoded_months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ],
+    "key_columns": [
+      "region_id",
+      "skill_id"
+    ],
+    "mode": "count",
+    "model": "GRU",
+    "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+    "nodes": 16345,
+    "scientific_version": "P2-published-graph-L6-H3-v1",
+    "source_path": "/root/t007-formal-r0.ofH9PE6y/dataset/demand/region.parquet",
+    "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+    "test_starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "train_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "validation_starts": [
+      21
+    ]
+  },
+  "dataset": "region",
+  "graph_identity": {
+    "block_diagonal": true,
+    "columns": [
+      "region_id",
+      "row_id",
+      "col_id"
+    ],
+    "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "coverage_sha256": "24375dd0b8c17e5ddb8c5efe97bd46da79d2a241b1a36911ae5677cf451cde52",
+    "covered_nodes": 2185,
+    "dataset": "region",
+    "edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308",
+    "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+    "nodes": 16345,
+    "published": true,
+    "raw_rows": 218840,
+    "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+    "symmetry_rate": 1.0,
+    "unique_edges": 218840
+  },
+  "kind": "t007-preflight",
+  "matrix": {
+    "alphas": [
+      0.5,
+      1.0
+    ],
+    "conditions": {
+      "datasets": {
+        "region": 54
+      },
+      "main_a": 27,
+      "per_dataset": 54,
+      "total": 54
+    },
+    "epochs": 600,
+    "model_seeds": [
+      0,
+      1,
+      2
+    ],
+    "shuffle_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "preflight_id": "5a5e33df1e4e65d0f071a02e090fca13f2a23dc59996bb0cec0e2e74a8ac7731",
+  "run": {
+    "change": "add-published-graph-comparison",
+    "created_at": "2026-12-13T10:31:51+0800",
+    "data": {
+      "dataset": "region",
+      "decoded_months": [
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06"
+      ],
+      "key_columns": [
+        "region_id",
+        "skill_id"
+      ],
+      "mode": "count",
+      "model": "GRU",
+      "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "nodes": 16345,
+      "scientific_version": "P2-published-graph-L6-H3-v1",
+      "source_path": "/root/t007-formal-r0.ofH9PE6y/dataset/demand/region.parquet",
+      "source_sha256": "27a946c787efcd5f1d2b25ca35bebd1392320d9b10920e771405a664db5e4a3f",
+      "test_starts": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "train_starts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "validation_starts": [
+        21
+      ]
+    },
+    "dataset": "region",
+    "graph": {
+      "block_diagonal": true,
+      "columns": [
+        "region_id",
+        "row_id",
+        "col_id"
+      ],
+      "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+      "coverage_sha256": "24375dd0b8c17e5ddb8c5efe97bd46da79d2a241b1a36911ae5677cf451cde52",
+      "covered_nodes": 2185,
+      "dataset": "region",
+      "edges_sha256": "b7362020b8e9420fc8d622c42169e49f091e2b0287f65c3131131d9a3f179308",
+      "node_keys_sha256": "ebb131183fa8a52b48287ee751471781e7fba0baa03466810533740f003a2d86",
+      "nodes": 16345,
+      "published": true,
+      "raw_rows": 218840,
+      "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+      "symmetry_rate": 1.0,
+      "unique_edges": 218840
+    },
+    "kind": "t007-run",
+    "protocol": {
+      "documents": [
+        {
+          "path": "research/phases/P02/t007-published-graph-protocol.md",
+          "sha256": "cddb6239053c9062491575dee2695df8c39981d6ac311dd854ff39c27f72fea4"
+        },
+        {
+          "path": "research/phases/P02/protocol.md",
+          "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+        },
+        {
+          "path": "research/phases/P01/protocol.md",
+          "sha256": "b510beb0da9a482507072f78282d06bcf9dc93c3758dd7f16b1f8c326ba1d61a"
+        }
+      ],
+      "scientific_version": "P2-published-graph-L6-H3-v1"
+    },
+    "purpose": "formal",
+    "run_id": "p02-t007-r0-20261212T074123Z",
+    "runtime": {
+      "capability": [
+        7,
+        5
+      ],
+      "cuda": "12.8",
+      "cudnn": 91002,
+      "device": "NVIDIA GeForce RTX 2080 Ti",
+      "numpy": "1.26.4",
+      "platform": "Linux-5.4.0-182-generic-x86_64-with-glibc2.35",
+      "torch": "2.8.0+cu128",
+      "total_memory_bytes": 11347623936
+    },
+    "scientific_version": "P2-published-graph-L6-H3-v1",
+    "settings": {
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "device": "cuda",
+      "dtype": "float32",
+      "epoch_override": null,
+      "hidden_size": 32,
+      "layers": 1,
+      "node_chunk": 2048,
+      "tf32": false,
+      "threads": 1
+    },
+    "task_id": "P02-T007"
+  },
+  "run_id": "p02-t007-r0-20261212T074123Z",
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "settings": {
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "dtype": "float32",
+    "epoch_override": null,
+    "hidden_size": 32,
+    "layers": 1,
+    "node_chunk": 2048,
+    "tf32": false,
+    "threads": 1
+  },
+  "status": "pass"
+}

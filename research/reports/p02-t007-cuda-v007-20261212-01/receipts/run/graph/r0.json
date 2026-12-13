@@ -1,0 +1,243 @@
+{
+  "audit": {
+    "block_diagonal": true,
+    "bundle_path_is_identity": false,
+    "columns": [
+      "r0_id",
+      "row_id",
+      "col_id"
+    ],
+    "coverage_bundle": "/root/t007-cuda-v007-20261212-01/fixture/coverage.npz",
+    "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "coverage_fraction": 1.0,
+    "covered_nodes": 8,
+    "cross_context_edges": 0,
+    "dataset": "r0",
+    "direction": "row_id -> col_id (source -> target); incoming neighbours aggregate",
+    "duplicate_rows": 0,
+    "raw_rows": 7,
+    "self_loop_rows": 0,
+    "source_kind": "fixture",
+    "source_path": "/root/t007-cuda-v007-20261212-01/fixture/graph.parquet",
+    "source_sha256": "906cf6b34303f81eaee881e67ab13b04160166bc3c5898df1bf16a397c74b1a5",
+    "symmetry_rate": 0.0,
+    "unique_edges": 7
+  },
+  "controls": {
+    "0": {
+      "audit": {
+        "accept_factor": 10,
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "attempt_limit_factor": 500,
+        "contexts": [
+          {
+            "accepted": 70,
+            "attempts": 109,
+            "changed_edges": 4,
+            "context": [
+              0
+            ],
+            "edge_count": 7,
+            "empty": false,
+            "in_degree_preserved": true,
+            "nodes": 8,
+            "ordinal": 0,
+            "out_degree_preserved": true
+          }
+        ],
+        "dataset": "r0",
+        "graph_seed": 0,
+        "identity": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "r0",
+          "graph_seed": 0,
+          "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+          "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+        },
+        "identity_id": "d04919938e06fec42d9a433daeae443dfbc4fb194297db2f3f755cde33a75a74",
+        "model_rng_consumed": false,
+        "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+        "proposal_batch_size": 4096,
+        "result_edges_sha256": "03990e38725d2d0259aaee4a536a2ba18520e96b44ee1e94862cb6b21313ac7b",
+        "seed_derivation": "PCG64(SeedSequence([graph_seed, context_id...]))",
+        "shared_across_alpha_seed_repeat": true,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75",
+        "source_edges_unchanged": false,
+        "totals": {
+          "changed_edges": 4,
+          "contexts": 1,
+          "edges": 7,
+          "empty_contexts": 0,
+          "nonempty_contexts": 1
+        }
+      },
+      "identity": {
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "dataset": "r0",
+        "edge_count": 7,
+        "edges_sha256": "03990e38725d2d0259aaee4a536a2ba18520e96b44ee1e94862cb6b21313ac7b",
+        "graph_seed": 0,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+      }
+    },
+    "1": {
+      "audit": {
+        "accept_factor": 10,
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "attempt_limit_factor": 500,
+        "contexts": [
+          {
+            "accepted": 70,
+            "attempts": 138,
+            "changed_edges": 5,
+            "context": [
+              0
+            ],
+            "edge_count": 7,
+            "empty": false,
+            "in_degree_preserved": true,
+            "nodes": 8,
+            "ordinal": 0,
+            "out_degree_preserved": true
+          }
+        ],
+        "dataset": "r0",
+        "graph_seed": 1,
+        "identity": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "r0",
+          "graph_seed": 1,
+          "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+          "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+        },
+        "identity_id": "3334680f47578e71b6f654fa8be0a72712ef39a726b87a8ca563c74127b8cbad",
+        "model_rng_consumed": false,
+        "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+        "proposal_batch_size": 4096,
+        "result_edges_sha256": "ee25dcfbafe249249790d8689341e65917b9da2f1d7077cb54680ce4eec212e7",
+        "seed_derivation": "PCG64(SeedSequence([graph_seed, context_id...]))",
+        "shared_across_alpha_seed_repeat": true,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75",
+        "source_edges_unchanged": false,
+        "totals": {
+          "changed_edges": 5,
+          "contexts": 1,
+          "edges": 7,
+          "empty_contexts": 0,
+          "nonempty_contexts": 1
+        }
+      },
+      "identity": {
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "dataset": "r0",
+        "edge_count": 7,
+        "edges_sha256": "ee25dcfbafe249249790d8689341e65917b9da2f1d7077cb54680ce4eec212e7",
+        "graph_seed": 1,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+      }
+    },
+    "2": {
+      "audit": {
+        "accept_factor": 10,
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "attempt_limit_factor": 500,
+        "contexts": [
+          {
+            "accepted": 70,
+            "attempts": 128,
+            "changed_edges": 7,
+            "context": [
+              0
+            ],
+            "edge_count": 7,
+            "empty": false,
+            "in_degree_preserved": true,
+            "nodes": 8,
+            "ordinal": 0,
+            "out_degree_preserved": true
+          }
+        ],
+        "dataset": "r0",
+        "graph_seed": 2,
+        "identity": {
+          "algorithm": "context-local-directed-double-edge-swap",
+          "algorithm_version": "dds-v2",
+          "dataset": "r0",
+          "graph_seed": 2,
+          "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+          "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+        },
+        "identity_id": "45c95e6fa3ef80ccbf6ac19ef3cf72e86cc4dcc2f300c351d2546b8fd1bbd5a7",
+        "model_rng_consumed": false,
+        "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+        "proposal_batch_size": 4096,
+        "result_edges_sha256": "2de669c8d0f28ddbf543fd7007a27cb09f2b7dd2704bc5aed37609b6e9ee2957",
+        "seed_derivation": "PCG64(SeedSequence([graph_seed, context_id...]))",
+        "shared_across_alpha_seed_repeat": true,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75",
+        "source_edges_unchanged": false,
+        "totals": {
+          "changed_edges": 7,
+          "contexts": 1,
+          "edges": 7,
+          "empty_contexts": 0,
+          "nonempty_contexts": 1
+        }
+      },
+      "identity": {
+        "algorithm": "context-local-directed-double-edge-swap",
+        "algorithm_version": "dds-v2",
+        "dataset": "r0",
+        "edge_count": 7,
+        "edges_sha256": "2de669c8d0f28ddbf543fd7007a27cb09f2b7dd2704bc5aed37609b6e9ee2957",
+        "graph_seed": 2,
+        "source_edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75"
+      }
+    }
+  },
+  "coverage_metadata": {
+    "dataset": "r0",
+    "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context",
+    "definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "key_columns": [
+      "r0_id",
+      "skill_id"
+    ],
+    "nodes": 8,
+    "provenance": {
+      "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context",
+      "directed_source_rows": 7,
+      "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+      "self_loop_rows": 0,
+      "source_path": "platform/path/that/must/not/matter.parquet",
+      "source_sha256": "906cf6b34303f81eaee881e67ab13b04160166bc3c5898df1bf16a397c74b1a5"
+    }
+  },
+  "identity": {
+    "block_diagonal": true,
+    "columns": [
+      "r0_id",
+      "row_id",
+      "col_id"
+    ],
+    "coverage_definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "coverage_sha256": "97d461a040797525f1c4215cf00bcb0c6455becabafbbfa111d75db347029401",
+    "covered_nodes": 8,
+    "dataset": "r0",
+    "edges_sha256": "fff3e04413b96a65b8cb22a8763495c6a938f93f6b8aa424a8b7d3d678509e75",
+    "node_keys_sha256": "c4e22bf89468662b19b1cf92c37f7586873fadb7b63beb9487ef696595942c4a",
+    "nodes": 8,
+    "published": false,
+    "raw_rows": 7,
+    "source_sha256": "906cf6b34303f81eaee881e67ab13b04160166bc3c5898df1bf16a397c74b1a5",
+    "symmetry_rate": 0.0,
+    "unique_edges": 7
+  }
+}
