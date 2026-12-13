@@ -1,14 +1,12 @@
 # 当前状态
 
 更新时间：2026-12-13，Asia/Shanghai。
-当前阶段：[P02](phases/P02/plan.md) 进行中。当前任务是 P02-T007 发布图对照，r0 和 Region 已完成研究侧验收。
+当前阶段：[P02](phases/P02/plan.md) 进行中。下一任务是 P02-T012 EvolveGCN-H 图消融。本轮仅更新研究记录，未启动实验或委托。
 
 ## 恢复位置
 
-[r0 研究侧验收](decisions.md#d055-t007-r0-研究侧验收)与 [Region 研究侧验收](decisions.md#d059-t007-region-研究侧验收)已完成。Region 正式产物和最终累计账本已取回本机，位置见[归档索引](archives/index.md#p02-t007-region-正式对照2026-12-13)。
-
-前置 [T006 三粒度 GRU 基线](phases/P02/plan.md#31-d037-后续任务)已验收。复用证据见[基线、图源和覆盖补查](analyses/p02-t006-baseline-followup-20261205-01/report.md)。[T009 已冻结的共享图](phases/P02/plan.md#44-t010-共享图适用边界)用于后续 T010。
+T007 的范围与后续优先级见 [D060](decisions.md#d060-t007-范围与图消融优先级)。T012 的对照设计见 [D056](decisions.md#d056-evolvegcnh-图消融独立任务候选)，已有证据见 [P01 邻接探针](analyses/p01-t002-adjacency-probe-20261011-01/report.md)。
 
 ## 下一可执行动作
 
-结合 r0 和 Region 的验证与测试证据，决定 r1 的执行范围。执行条件以[冻结协议](phases/P02/t007-published-graph-protocol.md)为准。
+准备 r0 仅自环、真实发布图和保度打乱图的独立训练方案，明确配对 seeds、训练预算、验证选模和收益判定规则。
