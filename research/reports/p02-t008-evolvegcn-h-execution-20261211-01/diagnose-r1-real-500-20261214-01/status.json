@@ -1,0 +1,8 @@
+{
+  "learning_ready": true,
+  "operation": "diagnose",
+  "run_id": "diagnose-r1-real-500-20261214-01",
+  "run_type": "evolvegcn-h-diagnose",
+  "state": "completed",
+  "updated": "2026-12-14T13:55:18+08:00"
+}

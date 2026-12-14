@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from benchmark.evolvegcn_h_comparison import checks, data as ev_data, graph as ev_graph, protocol
+from benchmark.nograph_baseline import ridge as p01_ridge
 
 from benchmark.evolvegcn_h_comparison.tests.fixtures import write_synthetic_parquet_pair
 
@@ -127,3 +128,82 @@ class DataGraphAndModesTests(unittest.TestCase):
             g_single = ev_graph.source_graph_from_edges(d_single, [(0, 1)])
             with self.assertRaises(ev_graph.GraphError):
                 ev_graph.resolve_execution_graph(g_single, graph_mode="shuffled", shuffle_seed=0)
+
+    def test_evaluate_report_baselines_large_count_roundtrip_and_misalignment_rejection(self) -> None:
+        # 构造多上下文 (0, 1, 2) x 4 技能 = 12 节点，包含 ~1.8e4 量级（17849..17981）的整数计数节点、
+        # 常规计数节点与全零节点；其中 skill == 0 使用可确定复现 float64 标准化/反标准化往返
+        # 1-ULP (~3.64e-12 > 1e-12) 误差的 36 月整数序列。
+        ulp_series = np.array(
+            [
+                278, 333, 111, 390, 278, 208, 6, 67, 356, 203, 358, 480,
+                323, 370, 305, 150, 36, 306, 123, 60, 287, 305, 197, 314,
+                496, 379, 461, 17948, 17928, 17970, 17961, 17924, 17863, 17889, 17895, 17866,
+            ],
+            dtype=np.float64,
+        )
+        keys = [(ctx, skill) for ctx in (0, 1, 2) for skill in range(4)]
+        months = np.arange(36, dtype=np.float64)
+        rows = []
+        for ctx, skill in keys:
+            if skill == 0:
+                rows.append(ulp_series.copy() if ctx == 0 else ulp_series + float(ctx))
+            elif skill == 1:
+                series = 17860.0 + 45.0 * np.cos(0.29 * months + 0.7 * ctx) + 1.5 * months
+                rows.append(np.round(series))
+            elif skill == 2:
+                rows.append(np.round(12.0 + 3.0 * np.sin(0.25 * months + ctx) + ctx))
+            else:
+                rows.append(np.zeros(36, dtype=np.float64))
+        signal = np.stack(rows, axis=0)
+
+        adapter = ev_data.from_arrays("region", keys, signal, mode="count")
+        ridge_ref = ev_data.fit_shared_ridge_reference(adapter)
+        report_arrays = adapter.report_arrays()
+
+        # 显式断言该构造确实触发了旧版纯绝对容差 (atol=1e-12, rtol=0.0) 会误拒的 ULP 往返误差
+        stats = ridge_ref["stats"]
+        _, y_test_std = p01_ridge.build_design(adapter.signal, stats, report_arrays.starts)
+        y_test_orig = stats.inverse_nodes_last(y_test_std.reshape(report_arrays.test_targets.shape))
+        max_abs_err = float(np.max(np.abs(y_test_orig - report_arrays.test_targets)))
+        self.assertGreater(max_abs_err, 1e-12)
+        self.assertLess(max_abs_err, 1e-9)
+
+        preds = ev_data.evaluate_report_baselines(adapter, report_arrays, ridge_ref)
+        self.assertEqual(set(preds.keys()), {"LastValue", "SharedRidge"})
+        for name in ("LastValue", "SharedRidge"):
+            arr = preds[name]
+            self.assertEqual(arr.shape, report_arrays.test_targets.shape)
+            self.assertEqual(arr.dtype, np.float64)
+            self.assertTrue(np.all(np.isfinite(arr)))
+        expected_last = np.repeat(report_arrays.test_inputs[:, :, -1:], 3, axis=2)
+        self.assertTrue(np.array_equal(preds["LastValue"], expected_last))
+
+        # 真实布局错位或数值偏差仍必须被严格拒绝
+        tampered = report_arrays.test_targets.copy()
+        tampered[0, 0, 0] += 1.0
+        bad_layouts = [
+            ev_data.ReportArrays(
+                test_inputs=report_arrays.test_inputs,
+                test_targets=report_arrays.test_targets[::-1].copy(),
+                starts=report_arrays.starts,
+                node_keys=report_arrays.node_keys,
+            ),
+            ev_data.ReportArrays(
+                test_inputs=report_arrays.test_inputs,
+                test_targets=report_arrays.test_targets[:, ::-1, :].copy(),
+                starts=report_arrays.starts,
+                node_keys=report_arrays.node_keys,
+            ),
+            ev_data.ReportArrays(
+                test_inputs=report_arrays.test_inputs,
+                test_targets=tampered,
+                starts=report_arrays.starts,
+                node_keys=report_arrays.node_keys,
+            ),
+        ]
+        for bad_report in bad_layouts:
+            with self.assertRaisesRegex(
+                protocol.ProtocolError,
+                "SharedRidge test target layout does not match ReportArrays",
+            ):
+                ev_data.evaluate_report_baselines(adapter, bad_report, ridge_ref)

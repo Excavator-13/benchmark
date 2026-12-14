@@ -439,14 +439,10 @@ def evaluate_report_baselines(
     y_test_orig = stats.inverse_nodes_last(
         y_test_std.reshape(targets.shape)
     )
-    if not np.allclose(y_test_orig, targets, atol=1e-12, rtol=0.0):
+    if not np.allclose(y_test_orig, targets, rtol=1e-12, atol=1e-12):
         raise protocol.ProtocolError(
             "SharedRidge test target layout does not match ReportArrays"
         )
-    return {
-        "LastValue": np.ascontiguousarray(last_value, dtype=np.float64),
-        "SharedRidge": np.ascontiguousarray(ridge_pred, dtype=np.float64),
-    }
     return {
         "LastValue": np.ascontiguousarray(last_value, dtype=np.float64),
         "SharedRidge": np.ascontiguousarray(ridge_pred, dtype=np.float64),

@@ -768,3 +768,19 @@ GPU 计划仍遵守数据粒度、学习率、epoch、seed、学习、末段、�
 - `LSTM` 结论严格限定在 `r0` 参照（含上述 `+8.26%` 中位 MSE 与 MAE/方差限制），不外推至其他粒度。
 - `P02-T008` 保持 `in_progress`，下一步转向 `EvolveGCN-H` 跨粒度比较及第二条 OpenSpec 软件委托 `add-t008-evolvegcn-h-comparison`。
 - 随本次授权本地提交入库（提交身份由 Git 历史追溯）；未推送远端、未封存、未核验异地备份。
+
+## D055: P02-T008 研究侧整体验收与跨架构比较收口
+
+提出及接受日期：2026-12-14。状态：`accepted`。
+来源：完成 `P02-T008` 全量计划实验、独立复算核验及[跨架构汇总分析报告](analyses/p02-t008-architecture-comparison-20261214-01/report.md)后，对照 [P02 计划](phases/P02/plan.md#31-d037-后续任务)、[D053](#d053-p02-t008-架构比较协议与首批-lstm-软件委托) 与 [D054](#d054-p02-t008-lstm-参照在-r0-手动收口) 进行研究侧整体验收。
+
+结果与核对：
+- **纯时序 `LSTM` 参照**：已按 [D054](#d054-p02-t008-lstm-参照在-r0-手动收口) 完成 `r0/count/LSTM` 并在 `r0` 手动收口（不扩至 `region`/`r1`），保持三粒度 `T006 GRU` 作为纯时序基线。
+- **三粒度 `EvolveGCN-H` 新条件正式执行与软件修复**：经 `add-t008-evolvegcn-h-comparison`（归档 PASS 并回收）与中途 `repair-evolvegcn-h-report-ridge-tolerance`（[DELEGATION](../DELEGATION.md) 已回收关闭）支持，在 `RTX 4060 Laptop GPU`（`D:\venvs\benchmark-t008`）上先后完成 `r0`（[r0 报告](reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)，已随 `c2045e6` 入库）、`region`（[region 报告](reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)）与 `r1`（[r1 报告](reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)）三个真实发布图 500 轮块的全 7 步流程。全部三粒度均通过学习有效性、末段稳定性与 `a/b` 完全一致独立重复（最大预测差 `0.0`，`learning_ready=true`），四窗口测试与脱机 saved-only `recompute` 均以 `0.0` 误差通过。
+- **`control_trigger` 与不主张图增益边界**：三粒度上 `EvolveGCN-H` 的 3-seed `a` 验证原始单位 MSE 均值/中位数（`r0`: `1,307,235.18` / `1,654,942.24`；`region`: `24,935.95` / `23,168.61`；`r1`: `20,534.18` / `17,169.98`）均显著劣于同粒度 `T006 GRU` 参考（`187,697.11` / `13,681.72` / `12,793.62`，相对差距 `+34.21%` 至 `+781.71%`），三粒度 `control_trigger` 均判定为 **`false`**，依约均未触发空边与保度打乱对照；在有非自环邻居节点组上的测试误差也全面劣于 `LastValue` 与 `GRU`。**明确不主张 `EvolveGCN-H` 在 `r0`/`region`/`r1` 存在图增益**。
+- **`region` 历史口径可比性与成本公开**：[汇总分析 §5–§6](analyses/p02-t008-architecture-comparison-20261214-01/report.md) 明确将 `P01-T005`（D022）`region` 原口径单列为不可比历史参照，并完整公开 `GRU`（`3,459` 参、`19,308.253s`）、`LSTM`（`4,579` 参、`757.033s`）与 `EvolveGCN-H`（`315` 参、独立账本 41 条实测共 `2,459.940s`）的训练与搜索成本。
+
+决定与影响：
+- **研究侧验收通过**：接受 `P02-T008` 全部可比基准、跨架构对照、成本记录及主张边界证据，将 [P02 计划](phases/P02/plan.md) 中 **`P02-T008` 状态由 `in_progress` 更新为 `done`**。
+- **不阻塞后续路线**：`EvolveGCN-H` 未带来相对 `GRU`/`LastValue` 的优势不替代 `T006` 固定 `GRU` 编码器本身的受控发布图检验；下一步可按 [P02 §4.3](phases/P02/plan.md#43-t007-基线误差与覆盖对照) 推进 `P02-T007`（发布图对照与固定融合强度）。
+- **保存状态**：本次变更与全部新产物按授权完成本地提交（身份由 Git 历史追溯），未推送远端、未封存、未核验异地备份。

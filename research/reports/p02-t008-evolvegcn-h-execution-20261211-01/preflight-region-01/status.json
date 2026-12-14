@@ -1,0 +1,8 @@
+{
+  "message": "preflight passed",
+  "operation": "preflight",
+  "run_id": "preflight-region-01",
+  "run_type": "evolvegcn-h-preflight",
+  "state": "completed",
+  "updated": "2026-12-14T12:27:21+08:00"
+}
