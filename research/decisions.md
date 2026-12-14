@@ -878,3 +878,11 @@ T008 在分支合并前的协议与运行证据中使用 D053、D054、D055。�
 状态：`accepted`。日期：2026-12-14。用户确认开发比较采用 15 条主训练加 3 条预定重复，要求计划内粒度可配置切换，避免绑定内核与 GPU 版本。
 
 同 seed 重复只核查执行波动，抽查覆盖三种图条件，保留全部独立初始化与打乱图。仅对 [T012 v1](phases/P02/t012-evolvegcnh-protocol.md) 的开发矩阵调整 P01 §6.2 第 1 项覆盖范围，收益门槛、最终稳定性要求和历史任务不变。以实际计算语义和数值检查判定迁移兼容性。训练超参数及有效性检查为本次制定协议时的事前选择，尚无本任务实测依据。
+
+## D066: T012 训练条件与历史产物复用
+
+状态：`accepted`。日期：2026-12-14。用户同意先核对 T008 再修订协议。按 [T012 v2](phases/P02/t012-evolvegcnh-protocol.md) 替换 D065 的训练预算与学习率，延续其抽样重复与迁移规则。v1 未执行，历史文本见 Git 提交 `ffd2901`。
+
+依据 [r0](reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)、[region](reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1](reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md) 的验证筛选和[训练实现](../benchmark/evolvegcn_h_comparison/engine.py)，整段反传、每轮一次更新与 T012 相符。r0 筛选胜者在末轮取得最佳验证分数，原预算可能截断学习。沿用已报告条件，不依据测试排名再选。
+
+核对合并后工作区 `research/runs/p02-t008-*evolvegcn*`（含忽略文件）及[归档索引](archives/index.md)：仅见 command.json、provenance.json、report.json。[训练入口](../benchmark/evolvegcn_h_comparison/runner.py) 会写 history.json，但本地缺逐轮记录、逐拟合指标、选择文件、权重和预测数组，无法独立重建选模、核对配对初值及复算误差。原机留存未知。可引用报告和复用实现，现有交付物不足以替代 B。保留 D064 验收，不要求补交才能启动 T012。
