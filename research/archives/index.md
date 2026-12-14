@@ -12,6 +12,10 @@
 
 ## 已有运行
 
+### P02-T008 架构比较（2026-12-11 至 2026-12-14）
+
+[r0 LSTM](../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)的报告与运行回执入库 `a0a84c3`，[r0 EvolveGCN-H](../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)的报告与回执入库 `c2045e6`，[Region](../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1](../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)的报告、回执与[跨架构汇总](../analyses/p02-t008-architecture-comparison-20261214-01/report.md)入库 `ff3da8e`。报告中引用的逐次拟合 `metrics.json` 和选模 `selection.json` 未随这些提交入库。完整运行产物未封存，异地备份未核验。
+
 ### P02-T007 r0 对照（2026-12-12）
 
 执行与恢复位置见[运行摘要](../runs/p02-t007-r0-20261212T074123Z/summary.md)。运行摘要、来源清单、执行脚本及关键回执随本次文档提交入库，提交身份由 Git 历史追溯。全部 checkpoint、图缓存、预测、完整报告及累计账本保存在本机 `research/runs/p02-t007-r0-20261212T074123Z/`。回传时核对传输包 SHA-256 `84e2df180dc052fc0ab0e98b2cf0681008cb6ee42ab86156f87ada445a368958` 后解包。完整产物未封存，异地备份未核验。

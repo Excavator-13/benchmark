@@ -1,0 +1,380 @@
+{
+  "batch_id": "p02-t008-evolvegcn-h-v1-20261211-01",
+  "created": "2026-12-12T20:05:42+08:00",
+  "debit_registry": [],
+  "entries": [
+    {
+      "execution_id": "run_preflight:1e5f1d165253",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-12T20:05:42+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.15600000001722947,
+      "status": "failed"
+    },
+    {
+      "execution_id": "run_preflight:ce7bf64f8a56",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-13T18:39:20+08:00",
+      "run_id": "run_preflight",
+      "seconds": 18.09399999998277,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261213-01:cf991e69",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.001 epochs=500",
+      "recorded": "2026-12-13T18:43:27+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261213-01",
+      "seconds": 182.90599999995902,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261213-01:cc7b4013",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:47:09+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261213-01",
+      "seconds": 165.18800000002375,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261213-01:196dfada",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-13T18:50:55+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261213-01",
+      "seconds": 178.04699999996228,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select:8f2f2f53edb0",
+      "kind": "measured",
+      "note": "stage run_select",
+      "recorded": "2026-12-13T18:51:53+08:00",
+      "run_id": "run_select",
+      "seconds": 0.10999999998603016,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-a-20261213-01:e561088c",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:55:40+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-a-20261213-01",
+      "seconds": 179.93799999996554,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-a-20261213-01:f4b047e6",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:59:19+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-a-20261213-01",
+      "seconds": 161.10899999999674,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_stage:0a1d0806be24",
+      "kind": "measured",
+      "note": "stage run_stage",
+      "recorded": "2026-12-13T19:00:01+08:00",
+      "run_id": "run_stage",
+      "seconds": 0.14100000000325963,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-b-20261214-01:53a28894",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:11:38+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-b-20261214-01",
+      "seconds": 62.04700000002049,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-b-20261214-01:540fb29f",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:15:21+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-b-20261214-01",
+      "seconds": 65.01600000000326,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-b-20261214-01:02f72f17",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:17:08+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-b-20261214-01",
+      "seconds": 63.84299999999348,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose:7a08f13dc2b0",
+      "kind": "measured",
+      "note": "stage run_diagnose",
+      "recorded": "2026-12-14T12:17:54+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.5779999999795109,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report:5d3ac48d5ee8",
+      "kind": "measured",
+      "note": "stage run_report",
+      "recorded": "2026-12-14T12:18:49+08:00",
+      "run_id": "run_report",
+      "seconds": 8.53200000000652,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight:6e4a600d08ac",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-14T12:27:21+08:00",
+      "run_id": "run_preflight",
+      "seconds": 8.719000000040978,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261214-01:b6325df4",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.001 epochs=500",
+      "recorded": "2026-12-14T12:29:13+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261214-01",
+      "seconds": 80.84299999999348,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261214-01:de87c5d7",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:31:09+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261214-01",
+      "seconds": 82.04700000002049,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01:7d0c5968",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:33:18+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+      "seconds": 84.25,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select:d6df9df715e0",
+      "kind": "measured",
+      "note": "stage run_select",
+      "recorded": "2026-12-14T12:33:56+08:00",
+      "run_id": "run_select",
+      "seconds": 0.0470000000204891,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01:efdff9d1",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:36:02+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+      "seconds": 80.78200000000652,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01:ed7f58bb",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:38:12+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+      "seconds": 84.01600000000326,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_stage:7d623c091aed",
+      "kind": "measured",
+      "note": "stage run_stage",
+      "recorded": "2026-12-14T12:38:55+08:00",
+      "run_id": "run_stage",
+      "seconds": 0.0779999999795109,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01:7a8653fb",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:41:32+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+      "seconds": 82.43699999997625,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01:69879dda",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:43:43+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+      "seconds": 83.82800000003772,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01:eeef5aa5",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T12:45:49+08:00",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+      "seconds": 83.21899999998277,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose:b5593438f6d7",
+      "kind": "measured",
+      "note": "stage run_diagnose",
+      "recorded": "2026-12-14T12:46:21+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.35899999999674037,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report:5251b226ec1e",
+      "kind": "measured",
+      "note": "stage run_report",
+      "recorded": "2026-12-14T12:47:05+08:00",
+      "run_id": "run_report",
+      "seconds": 1.6410000000032596,
+      "status": "failed"
+    },
+    {
+      "execution_id": "run_report:96dc0dc4b2dc",
+      "kind": "measured",
+      "note": "stage run_report",
+      "recorded": "2026-12-14T13:33:30+08:00",
+      "run_id": "run_report",
+      "seconds": 10.375,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight:0a4b50a16941",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-14T13:36:52+08:00",
+      "run_id": "run_preflight",
+      "seconds": 9.21899999998277,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261214-01:fe86b7f5",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.001 epochs=500",
+      "recorded": "2026-12-14T13:39:02+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261214-01",
+      "seconds": 83.01500000001397,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261214-01:fbc65a25",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T13:40:57+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261214-01",
+      "seconds": 83.26600000000326,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01:d76ce1cf",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:43:02+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+      "seconds": 82.625,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select:073b696fcb74",
+      "kind": "measured",
+      "note": "stage run_select",
+      "recorded": "2026-12-14T13:43:31+08:00",
+      "run_id": "run_select",
+      "seconds": 0.061999999976251274,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01:adbe816a",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:45:36+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+      "seconds": 83.85999999998603,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01:7fbbcd25",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:47:40+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+      "seconds": 84.28099999995902,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_stage:ca7a68a1adbc",
+      "kind": "measured",
+      "note": "stage run_stage",
+      "recorded": "2026-12-14T13:48:18+08:00",
+      "run_id": "run_stage",
+      "seconds": 0.125,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01:079c44c0",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:50:32+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+      "seconds": 87.84399999998277,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01:759593cb",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:52:35+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+      "seconds": 82.60899999999674,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01:b158422c",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.01 epochs=500",
+      "recorded": "2026-12-14T13:54:41+08:00",
+      "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+      "seconds": 83.43700000003446,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose:56dd414ec55d",
+      "kind": "measured",
+      "note": "stage run_diagnose",
+      "recorded": "2026-12-14T13:55:18+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.4380000000237487,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report:3725b208092a",
+      "kind": "measured",
+      "note": "stage run_report",
+      "recorded": "2026-12-14T13:56:29+08:00",
+      "run_id": "run_report",
+      "seconds": 10.813000000023749,
+      "status": "completed"
+    }
+  ],
+  "ledger_id": "72d096f89af24808b55d09d4303c137f",
+  "limit_seconds": 43200,
+  "updated": "2026-12-14T13:56:29+08:00",
+  "version": 1
+}

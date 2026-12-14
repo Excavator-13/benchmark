@@ -1,0 +1,751 @@
+{
+  "block_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-20261211-01",
+  "created": "2026-12-11T13:54:03+08:00",
+  "decision": {
+    "a_stage": {
+      "gates": {
+        "baseline_compatibility": {
+          "evidence": {
+            "expected": {
+              "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+              "dataset": "r0",
+              "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+              "protocol_sha256": "1807d511f5367f2b8da7185bf5d441169de4b3c7493a82641ba345bf4158a0bf",
+              "split_validation_months": [
+                "2023-04",
+                "2023-05",
+                "2023-06"
+              ],
+              "split_validation_starts": [
+                21
+              ]
+            },
+            "naive_validation": {
+              "LastValue": {
+                "MAE": 185.62655246252677,
+                "MSE": 397984.1727337616,
+                "elements": 7005
+              },
+              "SeasonalNaive12": {
+                "MAE": 226.25024982155603,
+                "MSE": 846365.5601713062,
+                "elements": 7005
+              },
+              "TrainMean27": {
+                "MAE": 180.80885082084225,
+                "MSE": 606931.7965286407,
+                "elements": 7005
+              },
+              "WindowMean6": {
+                "MAE": 185.12186533428505,
+                "MSE": 669875.6088746135,
+                "elements": 7005
+              },
+              "Zero": {
+                "MAE": 1042.729193433262,
+                "MSE": 15993006.493647395,
+                "elements": 7005
+              }
+            },
+            "reasons": [],
+            "ridge": {
+              "compatibility": [
+                "node",
+                "month",
+                "source-data",
+                "split",
+                "selection",
+                "preprocessing"
+              ],
+              "mismatches": [],
+              "note": "neural RMS and Ridge per-node standardization are different preprocessing conditions; compatibility is checked on node/month/source/split identity, not on a shared scaler",
+              "provided": {
+                "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+                "dataset": "r0",
+                "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+                "preprocessing": {
+                  "constant_node_std": 1.0,
+                  "ddof": 0,
+                  "definition": "per-node standardization",
+                  "training_months": [
+                    "2021-01",
+                    "2021-02",
+                    "2021-03",
+                    "2021-04",
+                    "2021-05",
+                    "2021-06",
+                    "2021-07",
+                    "2021-08",
+                    "2021-09",
+                    "2021-10",
+                    "2021-11",
+                    "2021-12",
+                    "2022-01",
+                    "2022-02",
+                    "2022-03",
+                    "2022-04",
+                    "2022-05",
+                    "2022-06",
+                    "2022-07",
+                    "2022-08",
+                    "2022-09",
+                    "2022-10",
+                    "2022-11",
+                    "2022-12",
+                    "2023-01",
+                    "2023-02",
+                    "2023-03"
+                  ]
+                },
+                "selection": {
+                  "lambda": 0.0001,
+                  "metric": "validation original-unit MSE",
+                  "selected_on": "validation",
+                  "tie_break": "larger lambda"
+                },
+                "split": {
+                  "validation_starts": [
+                    21
+                  ],
+                  "validation_target_months": [
+                    "2023-04",
+                    "2023-05",
+                    "2023-06"
+                  ]
+                },
+                "validation": {
+                  "MAE": 149.042806326246,
+                  "MSE": 375887.1958260734
+                }
+              }
+            },
+            "status": "pass"
+          },
+          "name": "baseline_compatibility",
+          "reasons": [],
+          "status": "pass"
+        },
+        "beyond_zero_baseline": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "beyond_zero_baseline",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "improvement": 0.8911462151098484,
+              "model_MAE": 113.50501932066564,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+              "seed": 0,
+              "status": "pass",
+              "zero_MAE": 1042.729193433262
+            },
+            {
+              "improvement": 0.8723279657729806,
+              "model_MAE": 133.12735727352384,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+              "seed": 1,
+              "status": "pass",
+              "zero_MAE": 1042.729193433262
+            },
+            {
+              "improvement": 0.9002393183361894,
+              "model_MAE": 104.02337512765757,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+              "seed": 2,
+              "status": "pass",
+              "zero_MAE": 1042.729193433262
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "validation_MAE_improvement_over_Zero": 0.05,
+            "zero_denominator": "unavailable / all-zero diagnostic, never a pass"
+          }
+        },
+        "budget_tail_stability": {
+          "failing_seeds": [
+            1
+          ],
+          "incomplete_seeds": [],
+          "name": "budget_tail_stability",
+          "passing_seeds": [
+            0,
+            2
+          ],
+          "per_seed": [
+            {
+              "b320": 169870.6482592633,
+              "b400": 169870.6482592633,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.0,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "b320": 226393.82531393575,
+              "b400": 220954.12098903308,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.024027617879416752,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+              "seed": 1,
+              "status": "fail"
+            },
+            {
+              "b320": 153227.37396826586,
+              "b400": 153227.37396826586,
+              "both_zero": false,
+              "cutoff_epoch": 320,
+              "full_budget_epoch": 400,
+              "relative": 0.0,
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [
+            "seed 1: budget-tail relative change 0.0240276 exceeds 0.01; the block remains budget-limited"
+          ],
+          "required_passing_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "best_through_epoch": 320,
+            "full_budget_epoch": 400,
+            "relative": 0.01,
+            "required_seeds": 2
+          }
+        },
+        "complete_and_finite_trajectories": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "complete_and_finite_trajectories",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 3,
+          "status": "pass",
+          "threshold": "every required a run covers all 400 epochs finitely"
+        },
+        "definite_learning": {
+          "failing_seeds": [],
+          "incomplete_seeds": [],
+          "name": "definite_learning",
+          "passing_seeds": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": [
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+              "seed": 0,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 552143.9137820462,
+                "train_initial_MSE": 12992910.274740772,
+                "train_reduction": 0.9575042155986055,
+                "validation_best_MSE": 169870.6482592633,
+                "validation_initial_MSE": 16203795.945967086,
+                "validation_reduction": 0.9895166139572659
+              }
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+              "seed": 1,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 494189.2899790949,
+                "train_initial_MSE": 12923806.235197742,
+                "train_reduction": 0.9617613200797471,
+                "validation_best_MSE": 220954.12098903308,
+                "validation_initial_MSE": 16183403.388755739,
+                "validation_reduction": 0.9863468693400701
+              }
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+              "seed": 2,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 603537.845187091,
+                "train_initial_MSE": 13872680.241301171,
+                "train_reduction": 0.9564945032474502,
+                "validation_best_MSE": 153227.37396826586,
+                "validation_initial_MSE": 17251833.831471443,
+                "validation_reduction": 0.9911181978991275
+              }
+            }
+          ],
+          "reasons": [],
+          "required_passing_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "train_MSE_reduction": 0.1,
+            "validation_MSE_reduction": 0.05
+          }
+        },
+        "frozen_evidence_identity": {
+          "incomplete": [],
+          "name": "frozen_evidence_identity",
+          "per_seed": [],
+          "problems": [],
+          "reasons": [],
+          "status": "pass"
+        }
+      },
+      "status": "pass"
+    },
+    "a_stage_status": "pass",
+    "completed_tier_fits": {
+      "count": 7,
+      "fits": [
+        {
+          "role": "a",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+          "seed": 0
+        },
+        {
+          "role": "b",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+          "seed": 0
+        },
+        {
+          "role": "screening",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+          "seed": 0
+        },
+        {
+          "role": "a",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+          "seed": 1
+        },
+        {
+          "role": "b",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+          "seed": 1
+        },
+        {
+          "role": "a",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+          "seed": 2
+        },
+        {
+          "role": "b",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+          "seed": 2
+        }
+      ]
+    },
+    "cost": null,
+    "gates": {
+      "baseline_compatibility": "pass",
+      "beyond_zero_baseline": "pass",
+      "budget_tail_stability": "pass",
+      "complete_and_finite_trajectories": "pass",
+      "definite_learning": "pass",
+      "frozen_evidence_identity": "pass"
+    },
+    "learning_ready": true,
+    "next": "report",
+    "next_tier": null,
+    "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+    "readiness": "pass",
+    "reasons": [],
+    "tail_only_failure": false,
+    "test_scores_used": false,
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        320,
+        400
+      ],
+      "epochs": 400,
+      "id": "400",
+      "tail_end_epoch": 400,
+      "tail_start_epoch": 320
+    },
+    "tier_id": "400",
+    "transition": null
+  },
+  "decision_sha256": "16efb10b9d5c61e1f8af0ede41911b852a3ba36f19b4f85b342e16df8d9af093",
+  "declares_research_acceptance": false,
+  "diagnostics_sha256": "26cf7c1bb80736d56d9cb8a3adab0199c492fb8085740e35097af61063143ed2",
+  "inputs": {
+    "a_runs": {
+      "0": {
+        "condition_id": "0a7ebd4ce9691d62840c6282b406b4bf81fdcf1338c99567dc4cecb388a6f471",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 0,
+          "threads": 1
+        },
+        "evidence_sha256": "eaa4fd6aa6da4a4eecc7ca407375c0b9586b4b9bc6f30df1c984e8ff19fa7baf",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 113.50501932066564,
+          "MSE": 169870.6482592633,
+          "epoch": 271,
+          "updates": 5149
+        }
+      },
+      "1": {
+        "condition_id": "c1e6497eb461896c67f44d961b279e174b761421bca2bc8c364e7b9cdcc86458",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 1,
+          "threads": 1
+        },
+        "evidence_sha256": "555e56a2911ad4a9a55403782014956f4d9bc7e9ad3d5ba20efe8442a95d253d",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 133.12735727352384,
+          "MSE": 220954.12098903308,
+          "epoch": 343,
+          "updates": 6517
+        }
+      },
+      "2": {
+        "condition_id": "f7205eaa58c4ad2cf06a4585bd97f6e4452adf671600ad77a29faa2c4189fcf2",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 2,
+          "threads": 1
+        },
+        "evidence_sha256": "1c5ab68dfbea27607b22229e1d6fef26acbe35e90fe7c8d19bfa94cbbeeaa4a6",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400",
+        "validation": {
+          "MAE": 104.02337512765757,
+          "MSE": 153227.37396826586,
+          "epoch": 244,
+          "updates": 4636
+        }
+      }
+    },
+    "b_runs": {
+      "0": {
+        "condition_id": "0a7ebd4ce9691d62840c6282b406b4bf81fdcf1338c99567dc4cecb388a6f471",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 0,
+          "threads": 1
+        },
+        "evidence_sha256": "7e5d6ddc726ea6daf1c6402191307b7f03008df1e47096f8134fd843f2368083",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400"
+      },
+      "1": {
+        "condition_id": "c1e6497eb461896c67f44d961b279e174b761421bca2bc8c364e7b9cdcc86458",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 1,
+          "threads": 1
+        },
+        "evidence_sha256": "72ba5cab1397721f4e9447c59baf90400333466eb5fac9a0995dfe5eb5dc1469",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400"
+      },
+      "2": {
+        "condition_id": "f7205eaa58c4ad2cf06a4585bd97f6e4452adf671600ad77a29faa2c4189fcf2",
+        "config": {
+          "device": "cuda",
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "grad_clip": 1.0,
+          "hidden_size": 32,
+          "layers": 1,
+          "learning_rate": 0.001,
+          "model": "LSTM",
+          "node_chunk": 2048,
+          "seed": 2,
+          "threads": 1
+        },
+        "evidence_sha256": "a6ed0142618f3cbf3f796b6e07b01419cc24aa8fbd758444b3d9f4783f151dee",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+        "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+        "state": "completed",
+        "tier": {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        },
+        "tier_id": "400"
+      }
+    }
+  },
+  "kind": "stage-decision",
+  "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+  "purpose": "formal",
+  "ridge": {
+    "path": "D:\\benchmark\\research\\reports\\p02-t006-execution-20261108-01\\ridge-r0-validation.json",
+    "sha256": "b28023385d8b5970a5279a915701e822419d877e5aa5f2ecf82c8cac479e0d24"
+  },
+  "selection_sha256": "a96a86b0c71a0ff3a2a56b2457f06d044b8cf4189f3290e472e859faadcf941d",
+  "test_scores_used": false,
+  "tier": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400
+    ],
+    "epochs": 400,
+    "id": "400",
+    "tail_end_epoch": 400,
+    "tail_start_epoch": 320
+  },
+  "tier_id": "400",
+  "version": 1
+}

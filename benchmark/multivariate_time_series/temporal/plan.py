@@ -215,27 +215,29 @@ class ExperimentPlan:
         protocol.validate_dataset(self.dataset)
         protocol.validate_mode(self.mode)
         protocol.validate_model(self.model)
-        if version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        if protocol.is_parametric_version(version):
+            expected_model = protocol.PARAMETRIC_PROFILE_MODELS[version]
+            label = "v5" if version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION else "v6"
             if (self.dataset not in {"r0", "region", "r1"}
-                    or self.mode != "count" or self.model != "GRU"):
-                raise PlanError("v5 plans support only r0/region/r1 count GRU")
+                    or self.mode != "count" or self.model != expected_model):
+                raise PlanError(f"{label} plans support only r0/region/r1 count {expected_model}")
             allowed_rates = (1e-4, 3e-4, 1e-3, 3e-3, 1e-2)
             rates = tuple(float(value) for value in self.learning_rates)
             if not rates or len(rates) != len(set(rates)) or any(rate not in allowed_rates for rate in rates):
-                raise PlanError(f"v5 learning rates must be a nonempty unique subset of {list(allowed_rates)}")
+                raise PlanError(f"{label} learning rates must be a nonempty unique subset of {list(allowed_rates)}")
             if any(tier.epochs < 200 or tier.epochs > 1200 for tier in self.tiers):
-                raise PlanError("v5 target epochs must be between 200 and 1200")
+                raise PlanError(f"{label} target epochs must be between 200 and 1200")
             if any(10 not in tier.diagnostic_epochs for tier in self.tiers):
-                raise PlanError("v5 diagnostic epochs must include epoch 10")
+                raise PlanError(f"{label} diagnostic epochs must include epoch 10")
             if any(tier.tail_start_epoch not in tier.diagnostic_epochs for tier in self.tiers):
-                raise PlanError("v5 diagnostic epochs must include the tail start")
+                raise PlanError(f"{label} diagnostic epochs must include the tail start")
             if any(tier.tail_start_epoch > int(tier.epochs * 0.8) for tier in self.tiers):
-                raise PlanError("v5 tail start must be at or before floor(0.8 * target_epoch)")
+                raise PlanError(f"{label} tail start must be at or before floor(0.8 * target_epoch)")
             object.__setattr__(self, "learning_rates", rates)
             for tier in self.tiers:
                 object.__setattr__(tier, "allowed_learning_rates", rates)
         elif self.learning_rates:
-            raise PlanError("learning_rates is only valid for the v5 parametric GRU profile")
+            raise PlanError("learning_rates is only valid for v5/v6 parametric profiles")
         if not self.protocol_documents:
             raise PlanError("a configuration needs an ordered protocol document list")
         seen: set = set()
@@ -304,7 +306,7 @@ class ExperimentPlan:
     # -- tiers -------------------------------------------------------------
     @property
     def tier_fit_limit(self) -> int:
-        if self.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+        if not protocol.is_parametric_version(self.scientific_version):
             return MAX_TIER_FITS
         # Screening supplies the first a run. The other a runs and all b runs
         # start from independent trajectories.
@@ -459,8 +461,10 @@ def is_frozen_region_plan(plan: ExperimentPlan) -> bool:
 
 def require_formal_region_plan(plan: ExperimentPlan) -> None:
     """Formal region work requires exactly the frozen D045 configuration."""
-    if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
-        protocol.require_finalized_parametric_gru_protocol(plan.protocol_identity())
+    if protocol.is_parametric_version(plan.scientific_version):
+        protocol.require_finalized_parametric_protocol(
+            plan.scientific_version, plan.protocol_identity()
+        )
         return
     if plan.scientific_version != protocol.REGION_SCIENTIFIC_VERSION:
         raise PlanError(
