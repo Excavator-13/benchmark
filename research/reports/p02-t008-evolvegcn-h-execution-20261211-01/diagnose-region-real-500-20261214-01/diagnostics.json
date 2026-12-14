@@ -1,0 +1,376 @@
+{
+  "a_stage": {
+    "gates": {
+      "baseline_compatibility": {
+        "name": "baseline_compatibility",
+        "per_seed": [
+          {
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "divergent_baselines": [],
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "divergent_baselines": [],
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": "identical naive/ridge validation baseline scores on identical data"
+      },
+      "beyond_zero_baseline": {
+        "name": "beyond_zero_baseline",
+        "per_seed": [
+          {
+            "improvement": 0.7452518240452385,
+            "model_MAE": 37.94762286312903,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass",
+            "zero_MAE": 148.96131334760886
+          },
+          {
+            "improvement": 0.7835362629690086,
+            "model_MAE": 32.24472256026791,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass",
+            "zero_MAE": 148.96131334760886
+          },
+          {
+            "improvement": 0.7618851102973753,
+            "model_MAE": 35.46990669772401,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass",
+            "zero_MAE": 148.96131334760886
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "required_seeds": 2,
+          "validation_MAE_improvement_over_Zero": 0.05
+        }
+      },
+      "budget_tail_stability": {
+        "name": "budget_tail_stability",
+        "per_seed": [
+          {
+            "before": 31591.666698895584,
+            "cutoff_epoch": 400,
+            "full": 31591.666698895584,
+            "full_budget_epoch": 500,
+            "relative": 0.0,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "before": 20047.564793695517,
+            "cutoff_epoch": 400,
+            "full": 20047.564793695517,
+            "full_budget_epoch": 500,
+            "relative": 0.0,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "before": 23168.613633003384,
+            "cutoff_epoch": 400,
+            "full": 23168.613633003384,
+            "full_budget_epoch": 500,
+            "relative": 0.0,
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "best_through_epoch": 400,
+          "full_budget_epoch": 500,
+          "relative": 0.01,
+          "required_seeds": 2
+        }
+      },
+      "complete_and_finite_trajectories": {
+        "name": "complete_and_finite_trajectories",
+        "per_seed": [
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": "every required a run completes 500 finite epochs"
+      },
+      "definite_learning": {
+        "name": "definite_learning",
+        "per_seed": [
+          {
+            "incomplete": [],
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 29708.17255076995,
+              "train_initial_MSE": 734144.870792563,
+              "train_reduction": 0.959533637388629,
+              "validation_best_MSE": 31591.666698895584,
+              "validation_initial_MSE": 657152.6931500346,
+              "validation_reduction": 0.9519264441457855
+            }
+          },
+          {
+            "incomplete": [],
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 23808.1347567592,
+              "train_initial_MSE": 2505862.8199229175,
+              "train_reduction": 0.990499027094591,
+              "validation_best_MSE": 20047.564793695517,
+              "validation_initial_MSE": 3383507.8828191753,
+              "validation_reduction": 0.9940749170718669
+            }
+          },
+          {
+            "incomplete": [],
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass",
+            "values": {
+              "train_best_MSE": 28347.12895730657,
+              "train_initial_MSE": 1088520.4021199457,
+              "train_reduction": 0.973958109648566,
+              "validation_best_MSE": 23168.613633003384,
+              "validation_initial_MSE": 742128.6711874972,
+              "validation_reduction": 0.9687808670753405
+            }
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 2,
+        "status": "pass",
+        "threshold": {
+          "required_seeds": 2,
+          "train_MSE_reduction": 0.1,
+          "validation_MSE_reduction": 0.05
+        }
+      },
+      "frozen_evidence_identity": {
+        "name": "frozen_evidence_identity",
+        "per_seed": [
+          {
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "problems": [],
+            "repeat_role": "a",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": "all required trajectories share data, graph, coverage, tier and selected learning_rate"
+      }
+    },
+    "status": "pass"
+  },
+  "artifact_format_version": 2,
+  "b_stage": {
+    "completeness": {
+      "name": "complete_and_finite_trajectories",
+      "per_seed": [
+        {
+          "incomplete": [],
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+          "seed": 0,
+          "status": "pass"
+        },
+        {
+          "incomplete": [],
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+          "seed": 1,
+          "status": "pass"
+        },
+        {
+          "incomplete": [],
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+          "seed": 2,
+          "status": "pass"
+        }
+      ],
+      "reasons": [],
+      "required_seeds": 3,
+      "status": "pass",
+      "threshold": "every required b run completes 500 finite epochs"
+    },
+    "identity": {
+      "name": "frozen_evidence_identity",
+      "per_seed": [
+        {
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+          "seed": 0,
+          "status": "pass"
+        },
+        {
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+          "seed": 1,
+          "status": "pass"
+        },
+        {
+          "problems": [],
+          "repeat_role": "b",
+          "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+          "seed": 2,
+          "status": "pass"
+        }
+      ],
+      "reasons": [],
+      "required_seeds": 3,
+      "status": "pass",
+      "threshold": "all required trajectories share data, graph, coverage, tier and selected learning_rate"
+    },
+    "reproducibility": {
+      "name": "a_vs_b_reproducibility",
+      "per_seed": [
+        {
+          "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+          "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+          "max_normalized_validation_mae_diff": 0.0,
+          "same_condition": true,
+          "seed": 0,
+          "status": "pass",
+          "validation_prediction_max_abs_diff": 0.0
+        },
+        {
+          "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+          "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+          "max_normalized_validation_mae_diff": 0.0,
+          "same_condition": true,
+          "seed": 1,
+          "status": "pass",
+          "validation_prediction_max_abs_diff": 0.0
+        },
+        {
+          "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+          "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+          "max_normalized_validation_mae_diff": 0.0,
+          "same_condition": true,
+          "seed": 2,
+          "status": "pass",
+          "validation_prediction_max_abs_diff": 0.0
+        }
+      ],
+      "reasons": [],
+      "required_seeds": 3,
+      "status": "pass",
+      "threshold": {
+        "max_normalized_validation_mae_diff": 1e-06,
+        "required_seeds": 3
+      }
+    }
+  },
+  "control_trigger": {
+    "best_reference_model": "GRU",
+    "best_reference_validation_MSE": 13681.716888259334,
+    "evolvegcnh_a_seed_validation_MSEs": [
+      31591.666698895584,
+      20047.564793695517,
+      23168.613633003384
+    ],
+    "evolvegcnh_mean_validation_MSE": 24935.94837519816,
+    "evolvegcnh_median_validation_MSE": 23168.613633003384,
+    "gap_within_threshold": false,
+    "learning_ready": true,
+    "metric": "validation_original_MSE",
+    "recommended_controls": [],
+    "reference_validation_MSEs": {
+      "GRU": 13681.716888259334,
+      "LastValue": 19084.344447843378
+    },
+    "relative_gap_mean": 0.8225745042711999,
+    "relative_gap_median": 0.6933995800545342,
+    "relative_gap_threshold": 0.05,
+    "status": "pass",
+    "test_labels_used": false,
+    "triggered": false
+  },
+  "dataset": "region",
+  "graph_mode": "real",
+  "learning_ready": true,
+  "mode": "count",
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "shuffle_seed": null,
+  "stage_decision": {
+    "action": "report",
+    "eligible": true,
+    "next_tier": null,
+    "reason": "all a-stage gates and a/b reproducibility gates passed",
+    "report_unlocked": true
+  },
+  "test_labels_used": false,
+  "tier_id": "500"
+}

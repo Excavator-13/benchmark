@@ -1,0 +1,12 @@
+{
+  "files": {
+    "benchmark/graph_method/models/evolvegcnh.py": "0f9622d64dd53018096c494ce0a17f986cc5f91c64ab7acce63bbd7ba080d5fe",
+    "benchmark/nograph_baseline/artifacts.py": "82622865b80ea6a7b3b6e1694c0faa2d76b46d1857d5f0740392e451a5c168f6",
+    "benchmark/nograph_baseline/baselines.py": "baf74b772c39dda9d018e85452e7828d26a2bde8bc8f37472fa6fca51982f8d9",
+    "benchmark/nograph_baseline/data.py": "f22a2608bd5c833fe7f6a29d1b7b6ad0864410426f0faa0ea191dbc33f60661c",
+    "benchmark/nograph_baseline/metrics.py": "b17ee51ca49fed1647260ca85b0b91c2778578380ec3f345a58ae9897ff7781c",
+    "benchmark/nograph_baseline/protocol.py": "03a32990d990c9640f2d133b47ac11e95e3131618fca187ae3d8cc8355cb60b1",
+    "benchmark/nograph_baseline/ridge.py": "de39b94636bded57b43f203caaefb0167ed5615f850628244ee3a55def509704"
+  },
+  "tracked_by_git": false
+}

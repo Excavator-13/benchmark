@@ -40,8 +40,8 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 | 字段 | 值 |
 | --- | --- |
 | Status | `closed` |
-| 变更名 | `allow-t007-cross-grain-kernel-drift` |
-| 研究任务 | P02-T007 |
-| 结束判据 | 活跃变更目录已移除；对应归档 verification 为独立 `Verdict: PASS`，且 Verification Basis 与当前实现一致 |
-| 研究侧收尾 | 对照 [D057](research/decisions.md#d057-t007-跨粒度环境可比性候选)核对归档验证中的已保存 r0 回执兼容性、Linux 内核差异记录、其他身份差异拒绝及同粒度严格续跑证据。记录软件就绪判断，更新阶段计划和当前交接点，定位原批次 Region 重新预检与成本采样。 |
-| Recycle record | 2026-12-13，按 [D058](research/decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)完成软件就绪验收与研究侧回收 |
+| 变更名 | `repair-evolvegcn-h-report-ridge-tolerance` |
+| 研究任务 | P02-T008 |
+| 结束判据 | 活跃变更目录 `openspec/changes/repair-evolvegcn-h-report-ridge-tolerance` 已不存在；对应归档 `openspec/changes/archive/*-repair-evolvegcn-h-report-ridge-tolerance/verification.md` 存在、`Verdict: PASS`，且其 Verification Basis 与当前实现一致 |
+| 研究侧收尾 | 核对归档独立验证 PASS、主规格同步及当前实现内容指纹；确认仅修复 `benchmark/evolvegcn_h_comparison/data.py` 第 442 行 `evaluate_report_baselines` 中 `np.allclose(y_test_orig, targets, ...)` 的纯绝对容差过严问题（含清理同函数末尾第 450–453 行冗余 `return` 死代码及补充 `region`/`r1` 级大数值往返单测回归），未改动科学协议、绑定、已有 `r0` 报告数值与已落盘的 `region` 拟合/诊断身份；关闭本委托后，直接复用已落盘的 `region` 8 条拟合与诊断产物补跑 `region` 的 `report` 与 `recompute`，并继续完成 `r1` 全流程。 |
+| Recycle record | 2026-12-14 回收关闭：活跃变更目录已移除，归档 `openspec/changes/archive/2026-12-14-repair-evolvegcn-h-report-ridge-tolerance/verification.md` 为 `Verdict: PASS`（2026-12-14T13:27:30+08:00），1,007 项验证快照与 `data.py`（SHA-256 `953d764d...`）一致，主规格 `t008-evolvegcn-h-comparison` 已同步；确认仅修复 `evaluate_report_baselines` 往返容差并清理末尾重复 `return` 死代码，未改动协议、绑定与已落盘的 `r0`/`region` 运行产物。现复用已落盘的 `region` 拟合产物补跑 `report`/`recompute` 并继续 `r1` 正式实验。 |

@@ -808,5 +808,187 @@ class ResumeCliTests(unittest.TestCase):
                                  for name in ("missing", "corrupt", "historical")))
 
 
+class T008LedgerCliTests(unittest.TestCase):
+    def test_v6_formal_preflight_creates_t008_ledger_and_isolates_t006(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tmp_t008 = root / "t008" / "ledger.json"
+            tmp_t006 = root / "t006" / "ledger.json"
+            t006_ledger = resources.Ledger(tmp_t006, batch_id=resources.T006_BATCH_ID)
+            t006_ledger.record(execution_id="prior", run_id="prior", seconds=1.0)
+            t006_before = tmp_t006.read_bytes()
+            t006_id = t006_ledger.payload["ledger_id"]
+
+            data = fx.write_demand(
+                root / "r0.parquet", "r0", fx.r0_keys(2), fx.synthetic_signal(2, seed=5)
+            )
+            v6_plan_path = REPO_ROOT / "research" / "phases" / "P02" / "t008-r0-lstm-v6-cuda.json"
+            v5_plan_path = root / "v5-plan.json"
+            v5_plan_path.write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "scientific_version": protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+                    "dataset": "r0",
+                    "mode": "count",
+                    "model": "GRU",
+                    "protocol_documents": [
+                        path for path, _ in protocol.P02_PARAMETRIC_GRU_PROTOCOL_DOCUMENTS
+                    ],
+                    "learning_rates": [1e-3, 3e-3],
+                    "tiers": [
+                        {
+                            "id": "400",
+                            "epochs": 400,
+                            "diagnostic_epochs": [10, 50, 100, 200, 300, 320, 400],
+                            "tail_start_epoch": 320,
+                            "tail_end_epoch": 400,
+                        }
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            available_ok = {
+                "status": "pass",
+                "available_memory_bytes": 16 * protocol.GIB,
+                "disk_free_bytes": 32 * protocol.GIB,
+            }
+
+            with (
+                mock.patch.object(resources, "T008_LEDGER_PATH", tmp_t008),
+                mock.patch.object(resources, "T006_LEDGER_PATH", tmp_t006),
+                mock.patch.object(resources, "T006_LEDGER_ID", t006_id),
+                mock.patch.object(resources, "resource_availability", return_value=available_ok),
+            ):
+                # 1. Formal v6 preflight without --model LSTM (defaults to GRU) must reject before creating T008 ledger.
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cli.main([
+                        "preflight", "--purpose", "formal", "--data-name", "r0",
+                        "--data", str(data), "--plan", str(v6_plan_path), "--tier", "400",
+                    ])
+                self.assertEqual(code, cli.EXIT_USAGE, out.getvalue())
+                self.assertFalse(tmp_t008.exists())
+
+                # 2. First formal v6 preflight with --model LSTM creates T008 ledger and bills preflight.
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cli.main([
+                        "preflight", "--purpose", "formal", "--data-name", "r0",
+                        "--data", str(data), "--model", "LSTM",
+                        "--plan", str(v6_plan_path), "--tier", "400",
+                        "--output-root", str(root / "runs"),
+                    ])
+                self.assertEqual(code, cli.EXIT_OK, out.getvalue())
+                self.assertTrue(tmp_t008.is_file())
+                created_t008 = resources.Ledger(tmp_t008, batch_id=resources.T008_BATCH_ID, require_existing=True)
+                first_ledger_id = created_t008.payload["ledger_id"]
+                self.assertTrue(isinstance(first_ledger_id, str) and first_ledger_id)
+                self.assertEqual(created_t008.payload["entries"][-1]["run_id"], "run_preflight")
+                self.assertEqual(tmp_t006.read_bytes(), t006_before)
+
+                # 3. Cross-ledger rejection: v6 with T006 ledger, v5 with T008 ledger.
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cli.main([
+                        "preflight", "--purpose", "formal", "--data-name", "r0",
+                        "--data", str(data), "--model", "LSTM",
+                        "--plan", str(v6_plan_path), "--tier", "400",
+                        "--ledger", str(tmp_t006), "--batch-id", resources.T006_BATCH_ID,
+                    ])
+                self.assertEqual(code, cli.EXIT_FAIL, out.getvalue())
+                self.assertIn("T008 ledger", out.getvalue())
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cli.main([
+                        "preflight", "--purpose", "formal", "--data-name", "r0",
+                        "--data", str(data), "--model", "GRU",
+                        "--plan", str(v5_plan_path), "--tier", "400",
+                        "--ledger", str(tmp_t008), "--batch-id", resources.T008_BATCH_ID,
+                    ])
+                self.assertEqual(code, cli.EXIT_FAIL, out.getvalue())
+                self.assertIn("T006 ledger", out.getvalue())
+
+                # 4. Replacing T008 ledger invalidates prior budget identity.
+                prior_budget = created_t008.payload_view()
+                resources.require_t008_budget(prior_budget)
+                tmp_t008.unlink()
+                replaced = resources.Ledger(tmp_t008, batch_id=resources.T008_BATCH_ID)
+                replaced.record(execution_id="replaced", run_id="replaced", seconds=0.5)
+                self.assertNotEqual(replaced.payload["ledger_id"], first_ledger_id)
+                with self.assertRaises(resources.ResourceError):
+                    resources.require_t008_budget(prior_budget)
+
+                # 5. Formal v6 fit without --model LSTM rejects before reserving output.
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cli.main([
+                        "fit", "--purpose", "formal", "--data-name", "r0",
+                        "--data", str(data), "--run-id", "v6-missing-model",
+                        "--output-root", str(root / "runs"),
+                        "--plan", str(v6_plan_path), "--tier", "400",
+                    ])
+                self.assertEqual(code, cli.EXIT_USAGE, out.getvalue())
+                self.assertFalse((root / "runs" / "v6-missing-model").exists())
+
+                # 6. Formal v6 resume inherits LSTM when --model omitted and rejects --model GRU.
+                v6_plan = temporal_plan.ExperimentPlan.load(v6_plan_path)
+                cfg = protocol.FitConfig(
+                    model="LSTM",
+                    seed=0,
+                    learning_rate=1e-3,
+                    epochs=400,
+                    diagnostic_epochs=v6_plan.tier("400").diagnostic_epochs,
+                )
+                parent_stub = {
+                    "parent_config": cfg,
+                    "parent_config_doc": {
+                        "dataset": {"name": "r0"},
+                        "config": cfg.to_payload(),
+                        "roles": {"candidate_role": "confirmation", "repeat_role": "a"},
+                    },
+                    "parent_plan": v6_plan,
+                    "parent_tier": v6_plan.tier("400"),
+                    "plan_sha256": v6_plan.sha256,
+                    "ledger_path": str(tmp_t008),
+                    "batch_id": resources.T008_BATCH_ID,
+                    "parent_provenance": {
+                        "data": {
+                            "source_sha256": "orig",
+                            "node_keys_sha256": "keys",
+                            "dataset": "r0",
+                            "mode": "count",
+                        }
+                    },
+                    "recovery_path": str(root / "mock-last.pt"),
+                    "fit_spent_seconds": 0.0,
+                    "extending": False,
+                }
+                with (
+                    mock.patch.object(recovery, "load_parent", return_value=parent_stub),
+                    mock.patch.object(
+                        runner,
+                        "run_preflight",
+                        return_value={"status": "fail", "checks": {}},
+                    ) as preflight_mock,
+                ):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        code = cli.main([
+                            "resume", "--purpose", "formal", "--data-name", "r0",
+                            "--data", str(data), "--parent", str(root / "mock-parent"),
+                            "--run-id", "v6-resume-inherit",
+                            "--plan", str(v6_plan_path), "--tier", "400",
+                        ])
+                    self.assertEqual(code, cli.EXIT_FAIL)
+                    self.assertEqual(preflight_mock.call_args.args[0]["model"], "LSTM")
+
+                    preflight_mock.reset_mock()
+                    with contextlib.redirect_stdout(io.StringIO()) as out:
+                        code = cli.main([
+                            "resume", "--purpose", "formal", "--data-name", "r0",
+                            "--data", str(data), "--model", "GRU",
+                            "--parent", str(root / "mock-parent"),
+                            "--run-id", "v6-resume-conflict",
+                            "--plan", str(v6_plan_path), "--tier", "400",
+                        ])
+                    self.assertEqual(code, cli.EXIT_USAGE, out.getvalue())
+                    self.assertIn("declares model 'LSTM'", out.getvalue())
+                    preflight_mock.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

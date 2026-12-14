@@ -127,7 +127,7 @@ def load_run_evidence(
     parent = config_doc.get("parent") or {}
     environment = provenance.get("environment") or {}
     cohort_fields = {}
-    if scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+    if protocol.is_parametric_version(scientific_version):
         try:
             cohort_fields["cohort_identity"] = checks.v5_cohort_identity(config_doc, provenance)
         except protocol.ProtocolError as exc:
@@ -963,7 +963,7 @@ def gate_evidence_identity(
         problems.append("selection content identity is invalid")
     reference = a_runs.get(0)
     link = selection.get("winner_as_a") or {}
-    v5 = selection.get("scientific_version") == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+    v5 = protocol.is_parametric_version(selection.get("scientific_version"))
     frozen_cohort = {}
     if v5:
         winner_candidate = next((candidate for candidate in selection.get("candidates") or ()
@@ -1221,19 +1221,20 @@ def validate_diagnose_request(request: Mapping[str, Any]) -> None:
         protocol.require_finalized_v3_protocol()
     elif plan.scientific_version in {
         protocol.REGION_SCIENTIFIC_VERSION,
-        protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+        *protocol.PARAMETRIC_SCIENTIFIC_VERSIONS,
     }:
         temporal_plan.require_formal_region_plan(plan)
     else:
         raise protocol.ProtocolError(
             "formal diagnostics require the v3 r0 profile, frozen D045 region configuration, "
-            "or bound v5 parametric GRU plan"
+            "or a bound v5/v6 parametric plan"
         )
     dataset = request.get("dataset")
     model = request.get("model")
-    if plan is not None and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
+    if plan is not None and protocol.is_parametric_version(plan.scientific_version):
         if (dataset is not None and dataset != plan.dataset) or (model is not None and model != plan.model):
-            raise protocol.ProtocolError("formal diagnostics data/model differs from v5 plan")
+            label = "v5" if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION else "v6"
+            raise protocol.ProtocolError(f"formal diagnostics data/model differs from {label} plan")
     elif dataset is not None and model is not None:
         protocol.require_formal_scope(
             str(dataset), str(model),

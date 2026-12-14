@@ -1,0 +1,35 @@
+{
+  "dataset": "region",
+  "graph_mode": "real",
+  "learning_rates": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "mode": "count",
+  "model": "EvolveGCNH",
+  "plan_sha256": "f9680c945a9b2fe90b65b0ce5d43e9b59afbb30ea0593427932595ab716b0e9c",
+  "protocol_documents": [
+    "research/phases/P02/protocol-t008-evolvegcn-h.md"
+  ],
+  "schema_version": 1,
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "selected_tier": "500",
+  "tiers": [
+    {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "epochs": 500,
+      "id": "500",
+      "tail_end_epoch": 500,
+      "tail_start_epoch": 400
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checked_fields": 215,
+  "max_abs_diff": 0.0,
+  "operation": "recompute",
+  "passed": true,
+  "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r1-evolvegcn-h-v1-real-500-report-20261214-01",
+  "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-report-20261214-01",
+  "run_operation": "report",
+  "saved_only": true,
+  "source_parquet_touched": false,
+  "tolerance": 1e-12,
+  "worst_field": "validation.best.MSE"
+}

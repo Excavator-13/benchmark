@@ -1,0 +1,396 @@
+{
+  "accounting": {
+    "limit_seconds": 43200,
+    "mode": "live-batch"
+  },
+  "artifact_format_version": 2,
+  "clipped_nonnegative": {
+    "MAE": 183.64819258894775,
+    "MSE": 915889.9574029206,
+    "RMSE": 957.0213986128631,
+    "absolute_error_sum": 5145822.356342316,
+    "definition": "prediction_clipped = max(prediction, 0)",
+    "elements": 28020,
+    "label": "clipped_nonnegative",
+    "negative_prediction_ratio": 0.0,
+    "negative_prediction_ratio_after_clip": 0.0,
+    "negative_prediction_ratio_before_clip": 0.0,
+    "squared_error_sum": 25663236606.429836,
+    "status": "ok",
+    "used_for_selection": false
+  },
+  "coverage": {
+    "available": false,
+    "reason": "no coverage evidence supplied"
+  },
+  "diagnostics": {
+    "diagnostics_sha256": "e11b5c20e1e2cd6b6344427caf161a94935f95c947a51a59c675fc8568df217c",
+    "learning_ready": true,
+    "status": "pass"
+  },
+  "formal_blockers": [],
+  "kind": "test-report",
+  "metrics": {
+    "MAE": 183.64819258894775,
+    "MSE": 915889.9574029206,
+    "RMSE": 957.0213986128631,
+    "absolute_error_sum": 5145822.356342316,
+    "activity_groups": {
+      "high": {
+        "MAE": 203.7128482246153,
+        "MSE": 1034023.2524869893,
+        "RMSE": 1016.8693389452694,
+        "absolute_error_contribution_fraction": 0.9824159660916513,
+        "absolute_error_sum": 5055338.041542053,
+        "elements": 24816,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 2068,
+        "squared_error_contribution_fraction": 0.9998863910753961,
+        "squared_error_sum": 25660321033.717125,
+        "status": "ok"
+      },
+      "inactive": {
+        "MAE": 27.683756575172332,
+        "MSE": 770.6833112528118,
+        "RMSE": 27.7611835347993,
+        "absolute_error_contribution_fraction": 0.0017430716626470255,
+        "absolute_error_sum": 8969.537130355835,
+        "elements": 324,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 27,
+        "squared_error_contribution_fraction": 9.729925990058058e-06,
+        "squared_error_sum": 249701.39284591103,
+        "status": "ok"
+      },
+      "low": {
+        "MAE": 28.64339249556487,
+        "MSE": 1051.8637479036142,
+        "RMSE": 32.43244899639271,
+        "absolute_error_contribution_fraction": 0.007414363761910314,
+        "absolute_error_sum": 38152.99880409241,
+        "elements": 1332,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 111,
+        "squared_error_contribution_fraction": 5.45949263413087e-05,
+        "squared_error_sum": 1401082.512207614,
+        "status": "ok"
+      },
+      "medium": {
+        "MAE": 28.011485055435536,
+        "MSE": 817.0470333670474,
+        "RMSE": 28.584034588683373,
+        "absolute_error_contribution_fraction": 0.008426598483791431,
+        "absolute_error_sum": 43361.77886581421,
+        "elements": 1548,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 129,
+        "squared_error_contribution_fraction": 4.92840722722909e-05,
+        "squared_error_sum": 1264788.8076521894,
+        "status": "ok"
+      }
+    },
+    "aggregation_note": "overall RMSE is sqrt(MSE over all 4*N*3 test elements), not the mean of window RMSE values",
+    "balanced_activity_group_MAE": 72.01287058769701,
+    "constant_groups": {
+      "constant_train27": {
+        "MAE": 27.683756575172332,
+        "MSE": 770.6833112528118,
+        "RMSE": 27.7611835347993,
+        "absolute_error_contribution_fraction": 0.0017430716626470255,
+        "absolute_error_sum": 8969.537130355835,
+        "elements": 324,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 27,
+        "squared_error_contribution_fraction": 9.729925990058058e-06,
+        "squared_error_sum": 249701.39284591103,
+        "status": "ok"
+      },
+      "nonconstant_train27": {
+        "MAE": 185.47273321822502,
+        "MSE": 926595.4255140447,
+        "RMSE": 962.5982679778957,
+        "absolute_error_contribution_fraction": 0.998256928337353,
+        "absolute_error_sum": 5136852.81921196,
+        "elements": 27696,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 2308,
+        "squared_error_contribution_fraction": 0.9999902700740096,
+        "squared_error_sum": 25662986905.036983,
+        "status": "ok"
+      }
+    },
+    "contexts": {
+      "0": {
+        "MAE": 183.64819258894775,
+        "MSE": 915889.9574029206,
+        "RMSE": 957.0213986128631,
+        "absolute_error_contribution_fraction": 1.0,
+        "absolute_error_sum": 5145822.356342316,
+        "elements": 28020,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 2335,
+        "squared_error_contribution_fraction": 1.0,
+        "squared_error_sum": 25663236606.429836,
+        "status": "ok"
+      }
+    },
+    "elements": 28020,
+    "excluded_empty_groups": [],
+    "horizons": {
+      "h1": {
+        "MAE": 170.97036276272073,
+        "MSE": 675715.2219323526,
+        "RMSE": 822.0189912236533,
+        "absolute_error_sum": 1596863.1882038116,
+        "elements": 9340,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 6311180172.848173,
+        "status": "ok"
+      },
+      "h2": {
+        "MAE": 208.76715933903893,
+        "MSE": 1133479.2068163303,
+        "RMSE": 1064.6498047791727,
+        "absolute_error_sum": 1949885.2682266235,
+        "elements": 9340,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 10586695791.664526,
+        "status": "ok"
+      },
+      "h3": {
+        "MAE": 171.20705566508357,
+        "MSE": 938475.4434600787,
+        "RMSE": 968.7494224308361,
+        "absolute_error_sum": 1599073.8999118805,
+        "elements": 9340,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 8765360641.917135,
+        "status": "ok"
+      }
+    },
+    "negative_prediction_ratio": 0.0,
+    "neighbor_groups": {
+      "coverage_available": false,
+      "has_nonself_neighbor": {
+        "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+        "status": "unavailable"
+      },
+      "no_nonself_neighbor": {
+        "reason": "no context-qualified coverage evidence was supplied; missing coverage is never converted into an all-isolated mask",
+        "status": "unavailable"
+      }
+    },
+    "nonempty_groups": [
+      "inactive",
+      "low",
+      "medium",
+      "high"
+    ],
+    "sample_counts": {
+      "elements": 28020,
+      "horizon": 3,
+      "nodes": 2335,
+      "per_window_elements": 7005,
+      "windows": 4
+    },
+    "squared_error_sum": 25663236606.429836,
+    "status": "ok",
+    "target_month_multiplicities": {
+      "2023-07": 1,
+      "2023-08": 2,
+      "2023-09": 3,
+      "2023-10": 3,
+      "2023-11": 2,
+      "2023-12": 1
+    },
+    "windows": [
+      {
+        "MAE": 193.05533220643744,
+        "MSE": 1030380.3273725315,
+        "RMSE": 1015.0765130631935,
+        "absolute_error_sum": 1352352.6021060944,
+        "elements": 7005,
+        "forecast_origin": "2023-06",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 7217814193.244583,
+        "start": 24,
+        "status": "ok",
+        "target_months": [
+          "2023-07",
+          "2023-08",
+          "2023-09"
+        ]
+      },
+      {
+        "MAE": 176.4112150092877,
+        "MSE": 692212.8607932039,
+        "RMSE": 831.9933057382157,
+        "absolute_error_sum": 1235760.5611400604,
+        "elements": 7005,
+        "forecast_origin": "2023-07",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 4848951089.856394,
+        "start": 25,
+        "status": "ok",
+        "target_months": [
+          "2023-08",
+          "2023-09",
+          "2023-10"
+        ]
+      },
+      {
+        "MAE": 170.45623996497733,
+        "MSE": 697049.853936393,
+        "RMSE": 834.895115530324,
+        "absolute_error_sum": 1194045.9609546661,
+        "elements": 7005,
+        "forecast_origin": "2023-08",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 4882834226.824433,
+        "start": 26,
+        "status": "ok",
+        "target_months": [
+          "2023-09",
+          "2023-10",
+          "2023-11"
+        ]
+      },
+      {
+        "MAE": 194.66998317508848,
+        "MSE": 1243916.7875095536,
+        "RMSE": 1115.3101754711797,
+        "absolute_error_sum": 1363663.2321414948,
+        "elements": 7005,
+        "forecast_origin": "2023-09",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 8713637096.504423,
+        "start": 27,
+        "status": "ok",
+        "target_months": [
+          "2023-10",
+          "2023-11",
+          "2023-12"
+        ]
+      }
+    ]
+  },
+  "note": "test scores are descriptive only; they never select a learning rate, checkpoint, seed, clip rule or readiness state",
+  "plan": {
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      320,
+      400
+    ],
+    "epochs": 400,
+    "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+    "tail_end_epoch": 400,
+    "tail_start_epoch": 320,
+    "tier_id": "400",
+    "updates": 7600
+  },
+  "preprocessing": {
+    "definition": "training-only RMS scalar; frozen before reporting",
+    "per_node_scaling": false,
+    "scale": 3505.721244333227
+  },
+  "protocol_complete": true,
+  "purpose": "formal",
+  "scientific_version": "P2-effective-training-L6-H3-v3",
+  "selection": {
+    "selected_learning_rate": 0.001,
+    "selection_sha256": "a96a86b0c71a0ff3a2a56b2457f06d044b8cf4189f3290e472e859faadcf941d",
+    "winner_run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02"
+  },
+  "status": "complete",
+  "test_scores_used_for_selection": false,
+  "test_windows": {
+    "array_shape": [
+      4,
+      2335,
+      3
+    ],
+    "forecast_origins": [
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09"
+    ],
+    "horizon": 3,
+    "input_length": 6,
+    "input_months": [
+      [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06"
+      ],
+      [
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07"
+      ],
+      [
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08"
+      ],
+      [
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09"
+      ]
+    ],
+    "starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "target_month_multiplicities": {
+      "2023-07": 1,
+      "2023-08": 2,
+      "2023-09": 3,
+      "2023-10": 3,
+      "2023-11": 2,
+      "2023-12": 1
+    },
+    "target_months": [
+      [
+        "2023-07",
+        "2023-08",
+        "2023-09"
+      ],
+      [
+        "2023-08",
+        "2023-09",
+        "2023-10"
+      ],
+      [
+        "2023-09",
+        "2023-10",
+        "2023-11"
+      ],
+      [
+        "2023-10",
+        "2023-11",
+        "2023-12"
+      ]
+    ],
+    "true_observed_history": true
+  }
+}

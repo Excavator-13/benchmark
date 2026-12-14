@@ -1,0 +1,46 @@
+{
+  "audit": {
+    "exec_edge_count": 218840,
+    "exec_matches_source": true,
+    "graph_mode": "real",
+    "self_loop_policy": "added_inside_evolvegcnh_gcnconv"
+  },
+  "coverage": {
+    "coverage_rate": 0.1336800244723157,
+    "coverage_sha256": "f6126ca05342e8a90c8ed51ff91bef9e9228ab8b2a3828a074a2b6899dbdb972",
+    "covered_nodes": 2185,
+    "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+    "definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "node_count": 16345,
+    "source_edges_sha256": "a5da1ab31c1e53a7758dd8b86df6d236cc9594c497139b510ef83eefa17458e3",
+    "source_origin": "published_source_graph",
+    "uncovered_nodes": 14160
+  },
+  "coverage_sha256": "f6126ca05342e8a90c8ed51ff91bef9e9228ab8b2a3828a074a2b6899dbdb972",
+  "dataset": "region",
+  "exec_edge_count": 218840,
+  "exec_edges_sha256": "a5da1ab31c1e53a7758dd8b86df6d236cc9594c497139b510ef83eefa17458e3",
+  "graph_mode": "real",
+  "shuffle_seed": null,
+  "source": {
+    "context_count": 7,
+    "coverage_sha256": "f6126ca05342e8a90c8ed51ff91bef9e9228ab8b2a3828a074a2b6899dbdb972",
+    "covered_nodes": 2185,
+    "dataset": "region",
+    "key_columns": [
+      "region_id",
+      "skill_id"
+    ],
+    "nodes": 16345,
+    "raw_row_count": 218840,
+    "source_edge_count": 218840,
+    "source_edges_sha256": "a5da1ab31c1e53a7758dd8b86df6d236cc9594c497139b510ef83eefa17458e3",
+    "source_kind": "parquet",
+    "source_path": "D:\\benchmark\\dataset\\graph\\region.parquet",
+    "source_sha256": "c0bed3290be3691fbb07c4834c96e8d567e1f54cdfb2120d8a0846a86b64d87c",
+    "symmetry_rate": 1.0,
+    "uncovered_nodes": 14160
+  },
+  "source_edge_count": 218840,
+  "source_edges_sha256": "a5da1ab31c1e53a7758dd8b86df6d236cc9594c497139b510ef83eefa17458e3"
+}

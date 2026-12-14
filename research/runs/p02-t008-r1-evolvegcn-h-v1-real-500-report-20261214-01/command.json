@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "report",
+    "--purpose",
+    "formal",
+    "--batch-id",
+    "p02-t008-evolvegcn-h-v1-20261211-01",
+    "--ledger",
+    "research/reports/p02-t008-evolvegcn-h-execution-20261211-01/ledger.json",
+    "--selection",
+    "research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-select-20261214-01/selection.json",
+    "--a-runs",
+    "0=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+    "1=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+    "2=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+    "--b-runs",
+    "0=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+    "1=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+    "2=research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+    "--output-dir",
+    "research/runs/p02-t008-r1-evolvegcn-h-v1-real-500-report-20261214-01"
+  ],
+  "created": "2026-12-14T13:56:29+08:00",
+  "cwd": "D:\\benchmark",
+  "module": "benchmark.evolvegcn_h_comparison",
+  "python": "D:\\venvs\\benchmark-t008\\Scripts\\python.exe"
+}

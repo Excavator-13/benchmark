@@ -1,0 +1,76 @@
+{
+  "artifact_format_version": 2,
+  "dataset": "r1",
+  "mode": "count",
+  "operation": "preflight",
+  "plan": {
+    "plan_sha256": "7666cc4743b59afc34a9e697550de600334fc06ddb3763e323dd0fc3dbf6d95d",
+    "protocol": {
+      "identity": {
+        "documents": [
+          {
+            "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+            "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+          }
+        ],
+        "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1"
+      },
+      "sha256": "31e8caed4139f91a41909e759d6c0db921b1d33d8a619a28b1c9f620ca2c4b5c"
+    },
+    "schema_version": 1,
+    "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+    "snapshot": {
+      "dataset": "r1",
+      "graph_mode": "real",
+      "learning_rates": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "mode": "count",
+      "model": "EvolveGCNH",
+      "protocol_documents": [
+        "research/phases/P02/protocol-t008-evolvegcn-h.md"
+      ],
+      "schema_version": 1,
+      "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+      "tiers": [
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            400,
+            500
+          ],
+          "epochs": 500,
+          "id": "500",
+          "tail_end_epoch": 500,
+          "tail_start_epoch": 400
+        }
+      ]
+    },
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "epochs": 500,
+      "id": "500",
+      "tail_end_epoch": 500,
+      "tail_start_epoch": 400
+    },
+    "tier_id": "500",
+    "updates": 500
+  },
+  "purpose": "formal",
+  "run_id": "preflight-r1-01",
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1"
+}

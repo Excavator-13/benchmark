@@ -1,0 +1,1125 @@
+{
+  "artifact_format_version": 2,
+  "coverage_definition": {
+    "coverage_rate": 0.1336800244723157,
+    "coverage_sha256": "f6126ca05342e8a90c8ed51ff91bef9e9228ab8b2a3828a074a2b6899dbdb972",
+    "covered_nodes": 2185,
+    "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+    "definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+    "node_count": 16345,
+    "source_edges_sha256": "a5da1ab31c1e53a7758dd8b86df6d236cc9594c497139b510ef83eefa17458e3",
+    "source_origin": "published_source_graph",
+    "uncovered_nodes": 14160
+  },
+  "dataset": "region",
+  "diagnostics": {
+    "a_stage": {
+      "gates": {
+        "baseline_compatibility": {
+          "name": "baseline_compatibility",
+          "per_seed": [
+            {
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "divergent_baselines": [],
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "divergent_baselines": [],
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 3,
+          "status": "pass",
+          "threshold": "identical naive/ridge validation baseline scores on identical data"
+        },
+        "beyond_zero_baseline": {
+          "name": "beyond_zero_baseline",
+          "per_seed": [
+            {
+              "improvement": 0.7452518240452385,
+              "model_MAE": 37.94762286312903,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            },
+            {
+              "improvement": 0.7835362629690086,
+              "model_MAE": 32.24472256026791,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            },
+            {
+              "improvement": 0.7618851102973753,
+              "model_MAE": 35.46990669772401,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass",
+              "zero_MAE": 148.96131334760886
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "validation_MAE_improvement_over_Zero": 0.05
+          }
+        },
+        "budget_tail_stability": {
+          "name": "budget_tail_stability",
+          "per_seed": [
+            {
+              "before": 31591.666698895584,
+              "cutoff_epoch": 400,
+              "full": 31591.666698895584,
+              "full_budget_epoch": 500,
+              "relative": 0.0,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "before": 20047.564793695517,
+              "cutoff_epoch": 400,
+              "full": 20047.564793695517,
+              "full_budget_epoch": 500,
+              "relative": 0.0,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "before": 23168.613633003384,
+              "cutoff_epoch": 400,
+              "full": 23168.613633003384,
+              "full_budget_epoch": 500,
+              "relative": 0.0,
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "best_through_epoch": 400,
+            "full_budget_epoch": 500,
+            "relative": 0.01,
+            "required_seeds": 2
+          }
+        },
+        "complete_and_finite_trajectories": {
+          "name": "complete_and_finite_trajectories",
+          "per_seed": [
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "incomplete": [],
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 3,
+          "status": "pass",
+          "threshold": "every required a run completes 500 finite epochs"
+        },
+        "definite_learning": {
+          "name": "definite_learning",
+          "per_seed": [
+            {
+              "incomplete": [],
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 29708.17255076995,
+                "train_initial_MSE": 734144.870792563,
+                "train_reduction": 0.959533637388629,
+                "validation_best_MSE": 31591.666698895584,
+                "validation_initial_MSE": 657152.6931500346,
+                "validation_reduction": 0.9519264441457855
+              }
+            },
+            {
+              "incomplete": [],
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 23808.1347567592,
+                "train_initial_MSE": 2505862.8199229175,
+                "train_reduction": 0.990499027094591,
+                "validation_best_MSE": 20047.564793695517,
+                "validation_initial_MSE": 3383507.8828191753,
+                "validation_reduction": 0.9940749170718669
+              }
+            },
+            {
+              "incomplete": [],
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass",
+              "values": {
+                "train_best_MSE": 28347.12895730657,
+                "train_initial_MSE": 1088520.4021199457,
+                "train_reduction": 0.973958109648566,
+                "validation_best_MSE": 23168.613633003384,
+                "validation_initial_MSE": 742128.6711874972,
+                "validation_reduction": 0.9687808670753405
+              }
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 2,
+          "status": "pass",
+          "threshold": {
+            "required_seeds": 2,
+            "train_MSE_reduction": 0.1,
+            "validation_MSE_reduction": 0.05
+          }
+        },
+        "frozen_evidence_identity": {
+          "name": "frozen_evidence_identity",
+          "per_seed": [
+            {
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+              "seed": 0,
+              "status": "pass"
+            },
+            {
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+              "seed": 1,
+              "status": "pass"
+            },
+            {
+              "problems": [],
+              "repeat_role": "a",
+              "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+              "seed": 2,
+              "status": "pass"
+            }
+          ],
+          "reasons": [],
+          "required_seeds": 3,
+          "status": "pass",
+          "threshold": "all required trajectories share data, graph, coverage, tier and selected learning_rate"
+        }
+      },
+      "status": "pass"
+    },
+    "artifact_format_version": 2,
+    "b_stage": {
+      "completeness": {
+        "name": "complete_and_finite_trajectories",
+        "per_seed": [
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "incomplete": [],
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": "every required b run completes 500 finite epochs"
+      },
+      "identity": {
+        "name": "frozen_evidence_identity",
+        "per_seed": [
+          {
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+            "seed": 0,
+            "status": "pass"
+          },
+          {
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+            "seed": 1,
+            "status": "pass"
+          },
+          {
+            "problems": [],
+            "repeat_role": "b",
+            "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+            "seed": 2,
+            "status": "pass"
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": "all required trajectories share data, graph, coverage, tier and selected learning_rate"
+      },
+      "reproducibility": {
+        "name": "a_vs_b_reproducibility",
+        "per_seed": [
+          {
+            "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+            "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-b-20261214-01",
+            "max_normalized_validation_mae_diff": 0.0,
+            "same_condition": true,
+            "seed": 0,
+            "status": "pass",
+            "validation_prediction_max_abs_diff": 0.0
+          },
+          {
+            "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+            "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-b-20261214-01",
+            "max_normalized_validation_mae_diff": 0.0,
+            "same_condition": true,
+            "seed": 1,
+            "status": "pass",
+            "validation_prediction_max_abs_diff": 0.0
+          },
+          {
+            "a_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+            "b_run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+            "max_normalized_validation_mae_diff": 0.0,
+            "same_condition": true,
+            "seed": 2,
+            "status": "pass",
+            "validation_prediction_max_abs_diff": 0.0
+          }
+        ],
+        "reasons": [],
+        "required_seeds": 3,
+        "status": "pass",
+        "threshold": {
+          "max_normalized_validation_mae_diff": 1e-06,
+          "required_seeds": 3
+        }
+      }
+    },
+    "control_trigger": {
+      "best_reference_model": "LastValue",
+      "best_reference_validation_MSE": 19084.344447843378,
+      "evolvegcnh_a_seed_validation_MSEs": [
+        31591.666698895584,
+        20047.564793695517,
+        23168.613633003384
+      ],
+      "evolvegcnh_mean_validation_MSE": 24935.94837519816,
+      "evolvegcnh_median_validation_MSE": 23168.613633003384,
+      "gap_within_threshold": false,
+      "learning_ready": true,
+      "metric": "validation_original_MSE",
+      "recommended_controls": [],
+      "reference_validation_MSEs": {
+        "LastValue": 19084.344447843378
+      },
+      "relative_gap_mean": 0.30661802103535407,
+      "relative_gap_median": 0.21401150017608012,
+      "relative_gap_threshold": 0.05,
+      "status": "pass",
+      "test_labels_used": false,
+      "triggered": false
+    },
+    "dataset": "region",
+    "graph_mode": "real",
+    "learning_ready": true,
+    "mode": "count",
+    "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+    "shuffle_seed": null,
+    "stage_decision": {
+      "action": "report",
+      "eligible": true,
+      "next_tier": null,
+      "reason": "all a-stage gates and a/b reproducibility gates passed",
+      "report_unlocked": true
+    },
+    "test_labels_used": false,
+    "tier_id": "500"
+  },
+  "graph_mode": "real",
+  "mode": "count",
+  "model": "EvolveGCNH",
+  "per_seed": [
+    {
+      "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261214-01",
+      "seed": 0,
+      "selected_epoch": 155,
+      "test_balanced_activity_mae": {
+        "balanced_activity_group_MAE": 23.172378215985105,
+        "excluded_empty_groups": [],
+        "nonempty_groups": [
+          "inactive",
+          "low",
+          "medium",
+          "high"
+        ],
+        "status": "ok"
+      },
+      "test_coverage_groups": {
+        "covered_nonself_neighbor": {
+          "MAE": 80.99587895666494,
+          "MSE": 146482.40818864826,
+          "RMSE": 382.7302028696563,
+          "absolute_error_sum": 2123711.9462437546,
+          "elements": 26220,
+          "negative_prediction_ratio": 0.0,
+          "nodes": 2185,
+          "squared_error_sum": 3840768742.7063575,
+          "status": "ok"
+        },
+        "uncovered_no_nonself_neighbor": {
+          "MAE": 44.4478171200615,
+          "MSE": 44888.667529654624,
+          "RMSE": 211.86945869958376,
+          "absolute_error_sum": 7552573.08504085,
+          "elements": 169920,
+          "negative_prediction_ratio": 0.0,
+          "nodes": 14160,
+          "squared_error_sum": 7627482386.638914,
+          "status": "ok"
+        }
+      },
+      "test_overall": {
+        "MAE": 49.33356292079435,
+        "MSE": 58469.721267183,
+        "elements": 196140
+      },
+      "test_relu_zero_fraction": 0.5400402773529112,
+      "validation_best": {
+        "MAE": 37.94762286312903,
+        "MSE": 31591.666698895584,
+        "elements": 49035
+      }
+    },
+    {
+      "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s1-lr1e2-a-20261214-01",
+      "seed": 1,
+      "selected_epoch": 189,
+      "test_balanced_activity_mae": {
+        "balanced_activity_group_MAE": 21.22548828299471,
+        "excluded_empty_groups": [],
+        "nonempty_groups": [
+          "inactive",
+          "low",
+          "medium",
+          "high"
+        ],
+        "status": "ok"
+      },
+      "test_coverage_groups": {
+        "covered_nonself_neighbor": {
+          "MAE": 77.71042405105135,
+          "MSE": 146552.01540797797,
+          "RMSE": 382.8211271703509,
+          "absolute_error_sum": 2037567.3186185663,
+          "elements": 26220,
+          "negative_prediction_ratio": 0.0,
+          "nodes": 2185,
+          "squared_error_sum": 3842593843.997183,
+          "status": "ok"
+        },
+        "uncovered_no_nonself_neighbor": {
+          "MAE": 39.8789420993936,
+          "MSE": 46125.59583300928,
+          "RMSE": 214.7687031040819,
+          "absolute_error_sum": 6776229.84152896,
+          "elements": 169920,
+          "negative_prediction_ratio": 9.416195856873823e-05,
+          "nodes": 14160,
+          "squared_error_sum": 7837661243.944938,
+          "status": "ok"
+        }
+      },
+      "test_overall": {
+        "MAE": 44.93625553251517,
+        "MSE": 59550.60205945815,
+        "elements": 196140
+      },
+      "test_relu_zero_fraction": 0.4271897624146018,
+      "validation_best": {
+        "MAE": 32.24472256026791,
+        "MSE": 20047.564793695517,
+        "elements": 49035
+      }
+    },
+    {
+      "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+      "run_id": "p02-t008-region-evolvegcn-h-v1-real-500-s2-lr1e2-a-20261214-01",
+      "seed": 2,
+      "selected_epoch": 282,
+      "test_balanced_activity_mae": {
+        "balanced_activity_group_MAE": 19.435324912210657,
+        "excluded_empty_groups": [],
+        "nonempty_groups": [
+          "inactive",
+          "low",
+          "medium",
+          "high"
+        ],
+        "status": "ok"
+      },
+      "test_coverage_groups": {
+        "covered_nonself_neighbor": {
+          "MAE": 74.73534325806342,
+          "MSE": 146605.00851092872,
+          "RMSE": 382.8903348361365,
+          "absolute_error_sum": 1959560.7002264229,
+          "elements": 26220,
+          "negative_prediction_ratio": 0.0,
+          "nodes": 2185,
+          "squared_error_sum": 3843983323.156551,
+          "status": "ok"
+        },
+        "uncovered_no_nonself_neighbor": {
+          "MAE": 36.02036855404456,
+          "MSE": 46228.878244661726,
+          "RMSE": 215.0090189844643,
+          "absolute_error_sum": 6120581.024703251,
+          "elements": 169920,
+          "negative_prediction_ratio": 0.0005590866290018832,
+          "nodes": 14160,
+          "squared_error_sum": 7855210991.33292,
+          "status": "ok"
+        }
+      },
+      "test_overall": {
+        "MAE": 41.19578731992288,
+        "MSE": 59647.16179509265,
+        "elements": 196140
+      },
+      "test_relu_zero_fraction": 0.537503823799327,
+      "validation_best": {
+        "MAE": 35.46990669772401,
+        "MSE": 23168.613633003384,
+        "elements": 49035
+      }
+    }
+  ],
+  "per_seed_test_summary": {
+    "MAE": {
+      "count": 3,
+      "max": 49.33356292079435,
+      "mean": 45.1552019244108,
+      "median": 44.93625553251517,
+      "min": 41.19578731992288,
+      "std_pop": 3.3258383478884284
+    },
+    "MSE": {
+      "count": 3,
+      "max": 59647.16179509265,
+      "mean": 59222.49504057793,
+      "median": 59550.60205945815,
+      "min": 58469.721267183,
+      "std_pop": 533.7491364988412
+    }
+  },
+  "plan": {
+    "plan_sha256": "f9680c945a9b2fe90b65b0ce5d43e9b59afbb30ea0593427932595ab716b0e9c",
+    "protocol": {
+      "identity": {
+        "documents": [
+          {
+            "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+            "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+          }
+        ],
+        "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1"
+      },
+      "sha256": "31e8caed4139f91a41909e759d6c0db921b1d33d8a619a28b1c9f620ca2c4b5c"
+    },
+    "schema_version": 1,
+    "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+    "snapshot": {
+      "dataset": "region",
+      "graph_mode": "real",
+      "learning_rates": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "mode": "count",
+      "model": "EvolveGCNH",
+      "protocol_documents": [
+        "research/phases/P02/protocol-t008-evolvegcn-h.md"
+      ],
+      "schema_version": 1,
+      "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+      "tiers": [
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            400,
+            500
+          ],
+          "epochs": 500,
+          "id": "500",
+          "tail_end_epoch": 500,
+          "tail_start_epoch": 400
+        }
+      ]
+    },
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "epochs": 500,
+      "id": "500",
+      "tail_end_epoch": 500,
+      "tail_start_epoch": 400
+    },
+    "tier_id": "500",
+    "updates": 500
+  },
+  "report_version": 1,
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "selection_sha256": "4a4a9b4dc0d40649cdf763c8babe412f4e0e71b681f3cf2a81d70e2df698935d",
+  "shared_ridge_selected_lambda": 0.0001,
+  "shuffle_seed": null,
+  "split": {
+    "fitting_month_count": 27,
+    "horizon": 3,
+    "input_length": 6,
+    "months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "name": "main",
+    "omitted_reasons": {
+      "19": "train_validation_target_overlap",
+      "20": "train_validation_target_overlap",
+      "22": "validation_eval_target_overlap",
+      "23": "validation_eval_target_overlap"
+    },
+    "omitted_starts": [
+      19,
+      20,
+      22,
+      23
+    ],
+    "test_starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "test_target_months": [
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "train_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "train_target_months": [
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03"
+    ],
+    "validation_starts": [
+      21
+    ],
+    "validation_target_months": [
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ]
+  },
+  "test_labels_used": true,
+  "test_metrics": {
+    "activity_groups": {
+      "constant_train27": {
+        "MAE": 3.3242291003589046,
+        "MSE": 245.50118853187877,
+        "RMSE": 15.668477543522815,
+        "absolute_error_sum": 53812.62067660995,
+        "elements": 16188,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 1349,
+        "squared_error_sum": 3974173.2399540534,
+        "status": "ok"
+      },
+      "high": {
+        "MAE": 63.22998393812179,
+        "MSE": 80426.01166177967,
+        "RMSE": 283.59480189485083,
+        "absolute_error_sum": 7810673.455908309,
+        "elements": 123528,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 10294,
+        "squared_error_sum": 9934864368.55632,
+        "status": "ok"
+      },
+      "inactive": {
+        "MAE": 3.3242291003589046,
+        "MSE": 245.50118853187877,
+        "RMSE": 15.668477543522815,
+        "absolute_error_sum": 53812.62067660995,
+        "elements": 16188,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 1349,
+        "squared_error_sum": 3974173.2399540534,
+        "status": "ok"
+      },
+      "low": {
+        "MAE": 5.247446055187149,
+        "MSE": 371.7588030138805,
+        "RMSE": 19.281047767532772,
+        "absolute_error_sum": 181666.58243057912,
+        "elements": 34620,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 2885,
+        "squared_error_sum": 12870289.760340542,
+        "status": "ok"
+      },
+      "medium": {
+        "MAE": 8.1570450970831,
+        "MSE": 849.3386143740347,
+        "RMSE": 29.143414597024055,
+        "absolute_error_sum": 177856.21129679994,
+        "elements": 21804,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 1817,
+        "squared_error_sum": 18518979.147811454,
+        "status": "ok"
+      },
+      "nonconstant_train27": {
+        "MAE": 45.40208638767943,
+        "MSE": 55382.844522230786,
+        "RMSE": 235.3355997766398,
+        "absolute_error_sum": 8170196.249635689,
+        "elements": 179952,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 14996,
+        "squared_error_sum": 9966253637.464474,
+        "status": "ok"
+      }
+    },
+    "balanced_activity_mae": {
+      "balanced_activity_group_MAE": 19.989676047687738,
+      "excluded_empty_groups": [],
+      "nonempty_groups": [
+        "inactive",
+        "low",
+        "medium",
+        "high"
+      ],
+      "status": "ok"
+    },
+    "baseline_comparisons": {
+      "LastValue": {
+        "baseline_coverage_groups": {
+          "covered_nonself_neighbor": {
+            "MAE": 20.9140350877193,
+            "MSE": 19051.31868802441,
+            "RMSE": 138.02651443843828,
+            "absolute_error_sum": 548366.0,
+            "elements": 26220,
+            "negative_prediction_ratio": 0.0,
+            "nodes": 2185,
+            "squared_error_sum": 499525576.0,
+            "status": "ok"
+          },
+          "uncovered_no_nonself_neighbor": {
+            "MAE": 37.53123822975518,
+            "MSE": 40435.20028248588,
+            "RMSE": 201.0850573326767,
+            "absolute_error_sum": 6377308.0,
+            "elements": 169920,
+            "negative_prediction_ratio": 0.0,
+            "nodes": 14160,
+            "squared_error_sum": 6870749232.0,
+            "status": "ok"
+          }
+        },
+        "baseline_overall": {
+          "MAE": 35.30985010706638,
+          "MSE": 37576.60246762517
+        },
+        "model_minus_baseline": {
+          "MAE": 6.619429337780659,
+          "MSE": 13255.598056002993
+        },
+        "relative_improvement_over_baseline": {
+          "MAE": -0.1874669339492876,
+          "MSE": -0.35276201640165855
+        }
+      },
+      "SharedRidge": {
+        "baseline_coverage_groups": {
+          "covered_nonself_neighbor": {
+            "MAE": 27.52639642508485,
+            "MSE": 69811.63426627296,
+            "RMSE": 264.2189135286741,
+            "absolute_error_sum": 721742.1142657248,
+            "elements": 26220,
+            "negative_prediction_ratio": 0.008161708619374524,
+            "nodes": 2185,
+            "squared_error_sum": 1830461050.461677,
+            "status": "ok"
+          },
+          "uncovered_no_nonself_neighbor": {
+            "MAE": 50.695615084465096,
+            "MSE": 112046.60260883688,
+            "RMSE": 334.73362933657694,
+            "absolute_error_sum": 8614198.91515231,
+            "elements": 169920,
+            "negative_prediction_ratio": 0.010098870056497174,
+            "nodes": 14160,
+            "squared_error_sum": 19038958715.293564,
+            "status": "ok"
+          }
+        },
+        "baseline_overall": {
+          "MAE": 47.59835336707471,
+          "MSE": 106400.63100721544
+        },
+        "model_minus_baseline": {
+          "MAE": -5.669073922227668,
+          "MSE": -55568.43048358728
+        },
+        "relative_improvement_over_baseline": {
+          "MAE": 0.11910231176503568,
+          "MSE": 0.5222565877435348
+        }
+      }
+    },
+    "contexts": {
+      "MAE_summary": {
+        "count": 7,
+        "max": 99.045050969086,
+        "mean": 41.92927944484704,
+        "median": 27.815167247070125,
+        "min": 9.091476226592539,
+        "std_pop": 30.068484858993813
+      },
+      "MSE_summary": {
+        "count": 7,
+        "max": 185577.21861898666,
+        "mean": 50832.200523628155,
+        "median": 11587.628018984802,
+        "min": 1178.5467823186882,
+        "std_pop": 65673.46872525213
+      },
+      "count": 7,
+      "per_context": {
+        "0": {
+          "MAE": 9.091476226592539,
+          "MSE": 1178.5467823186882,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "1": {
+          "MAE": 99.045050969086,
+          "MSE": 185577.21861898666,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "2": {
+          "MAE": 27.815167247070125,
+          "MSE": 10191.176970467453,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "3": {
+          "MAE": 54.20036216378229,
+          "MSE": 34053.675392223326,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "4": {
+          "MAE": 64.92756478531733,
+          "MSE": 111523.10383204705,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "5": {
+          "MAE": 12.989079045665614,
+          "MSE": 1714.0540503690727,
+          "elements": 28020,
+          "nodes": 2335
+        },
+        "6": {
+          "MAE": 25.43625567641539,
+          "MSE": 11587.628018984802,
+          "elements": 28020,
+          "nodes": 2335
+        }
+      }
+    },
+    "coverage_groups": {
+      "covered_nonself_neighbor": {
+        "MAE": 77.64289398451304,
+        "MSE": 146441.1243592426,
+        "RMSE": 382.67626573808127,
+        "absolute_error_sum": 2035796.6802739317,
+        "elements": 26220,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 2185,
+        "squared_error_sum": 3839686280.6993403,
+        "status": "ok"
+      },
+      "uncovered_no_nonself_neighbor": {
+        "MAE": 36.418386240809596,
+        "MSE": 36078.987347016744,
+        "RMSE": 189.94469549586464,
+        "absolute_error_sum": 6188212.190038366,
+        "elements": 169920,
+        "negative_prediction_ratio": 0.0,
+        "nodes": 14160,
+        "squared_error_sum": 6130541530.005085,
+        "status": "ok"
+      }
+    },
+    "diagnostics": {
+      "clipped_nonnegative": {
+        "MAE": 41.92927944484704,
+        "MSE": 50832.20052362816,
+        "elements": 196140
+      },
+      "negative_prediction_fraction": 0.0
+    },
+    "horizons": {
+      "h1": {
+        "MAE": 41.50423282920789,
+        "MSE": 37527.84087124138,
+        "RMSE": 193.72103879352233,
+        "absolute_error_sum": 2713546.7423736122,
+        "elements": 65380,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 2453570236.1617613,
+        "status": "ok"
+      },
+      "h2": {
+        "MAE": 40.828363991007144,
+        "MSE": 50971.41970063129,
+        "RMSE": 225.76850909865905,
+        "absolute_error_sum": 2669358.437732047,
+        "elements": 65380,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 3332511420.0272737,
+        "status": "ok"
+      },
+      "h3": {
+        "MAE": 43.45524151432607,
+        "MSE": 63997.340999011794,
+        "RMSE": 252.97695744674414,
+        "absolute_error_sum": 2841103.6902066385,
+        "elements": 65380,
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 4184146154.5153913,
+        "status": "ok"
+      }
+    },
+    "overall": {
+      "MAE": 41.92927944484704,
+      "MSE": 50832.20052362816,
+      "elements": 196140
+    },
+    "windows": [
+      {
+        "MAE": 40.317484005011366,
+        "MSE": 37865.998813747006,
+        "RMSE": 194.59187756365117,
+        "absolute_error_sum": 1976967.8281857322,
+        "elements": 49035,
+        "forecast_origin": "2023-06",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 1856759251.8320844,
+        "start": 24,
+        "status": "ok",
+        "target_months": [
+          "2023-07",
+          "2023-08",
+          "2023-09"
+        ]
+      },
+      {
+        "MAE": 38.860680393289925,
+        "MSE": 32379.331202612448,
+        "RMSE": 179.94257751464062,
+        "absolute_error_sum": 1905533.4630849715,
+        "elements": 49035,
+        "forecast_origin": "2023-07",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 1587720505.5201013,
+        "start": 25,
+        "status": "ok",
+        "target_months": [
+          "2023-08",
+          "2023-09",
+          "2023-10"
+        ]
+      },
+      {
+        "MAE": 44.79096690324749,
+        "MSE": 62786.0398990735,
+        "RMSE": 250.57142674110608,
+        "absolute_error_sum": 2196325.0621007406,
+        "elements": 49035,
+        "forecast_origin": "2023-08",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 3078713466.451069,
+        "start": 26,
+        "status": "ok",
+        "target_months": [
+          "2023-09",
+          "2023-10",
+          "2023-11"
+        ]
+      },
+      {
+        "MAE": 43.74798647783938,
+        "MSE": 70297.43217907968,
+        "RMSE": 265.13662926702466,
+        "absolute_error_sum": 2145182.516940854,
+        "elements": 49035,
+        "forecast_origin": "2023-09",
+        "negative_prediction_ratio": 0.0,
+        "squared_error_sum": 3447034586.901172,
+        "start": 27,
+        "status": "ok",
+        "target_months": [
+          "2023-10",
+          "2023-11",
+          "2023-12"
+        ]
+      }
+    ]
+  }
+}

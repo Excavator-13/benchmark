@@ -1,0 +1,381 @@
+{
+  "accounting": {
+    "limit_seconds": 43200,
+    "mode": "live-batch"
+  },
+  "artifact_format_version": 2,
+  "b_used_for_selection": false,
+  "block_id": "p02-t008-r0-lstm-v6-cuda-400-20261211-01",
+  "candidates": [
+    {
+      "allowed_learning_rates": [
+        0.001,
+        0.003
+      ],
+      "cohort_identity": {
+        "continuation_plan_sha256": null,
+        "environment": {
+          "cuda": {
+            "capability": [
+              8,
+              9
+            ],
+            "cublas_workspace_config": ":4096:8",
+            "cudnn_allow_tf32": false,
+            "cudnn_version": 90100,
+            "matmul_allow_tf32": false,
+            "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "runtime_version": "12.1",
+            "torch_version": "2.4.0+cu121",
+            "total_memory_bytes": 8585216000
+          },
+          "determinism": {
+            "default_dtype": "torch.float32",
+            "deterministic_algorithms": true,
+            "num_threads": 1
+          },
+          "device": "cuda",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "1.26.4",
+            "pandas": "3.0.6",
+            "psutil": "7.2.2",
+            "pyarrow": "17.0.0",
+            "torch": "2.4.0+cu121"
+          },
+          "platform": "Windows-10-10.0.26300-SP0",
+          "python_version_info": [
+            3,
+            11,
+            9
+          ],
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          },
+          "threads": 1
+        },
+        "ledger": {
+          "batch_id": "p02-t008-lstm-v6-20261210-01",
+          "ledger_id": "c6addeda85b24649b29626a83afc6aec",
+          "path": "D:\\benchmark\\research\\reports\\p02-t008-execution-20261210-01\\ledger.json"
+        },
+        "parent": {
+          "completed_epoch": 203,
+          "continuation": false,
+          "parent_plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+          "recovery_sha256": "2d1871f6457e962cf9713d787c207b6009414bcd3594f8b5c0a310c73d7bcba8",
+          "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-01",
+          "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-01",
+          "target_plan_sha256": null
+        }
+      },
+      "condition_id": "0a7ebd4ce9691d62840c6282b406b4bf81fdcf1338c99567dc4cecb388a6f471",
+      "config": {
+        "device": "cuda",
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "model": "LSTM",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "continuation": false,
+      "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+      "dataset": "r0",
+      "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "learning_rate": 0.001,
+      "message": null,
+      "mode": "count",
+      "model": "LSTM",
+      "parent_target_epoch": null,
+      "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "1807d511f5367f2b8da7185bf5d441169de4b3c7493a82641ba345bf4158a0bf",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+      "run_sha256": "ad04786bf7af51b70aff4d2d2560039577cc0ee1",
+      "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+      "seed": 0,
+      "selected_epoch": 271,
+      "status": "complete",
+      "tier": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "id": "400",
+        "tail_end_epoch": 400,
+        "tail_start_epoch": 320
+      },
+      "tier_id": "400",
+      "validation_MAE": 113.50501932066564,
+      "validation_MSE": 169870.6482592633
+    },
+    {
+      "allowed_learning_rates": [
+        0.001,
+        0.003
+      ],
+      "cohort_identity": {
+        "continuation_plan_sha256": null,
+        "environment": {
+          "cuda": {
+            "capability": [
+              8,
+              9
+            ],
+            "cublas_workspace_config": ":4096:8",
+            "cudnn_allow_tf32": false,
+            "cudnn_version": 90100,
+            "matmul_allow_tf32": false,
+            "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "runtime_version": "12.1",
+            "torch_version": "2.4.0+cu121",
+            "total_memory_bytes": 8585216000
+          },
+          "determinism": {
+            "default_dtype": "torch.float32",
+            "deterministic_algorithms": true,
+            "num_threads": 1
+          },
+          "device": "cuda",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "1.26.4",
+            "pandas": "3.0.6",
+            "psutil": "7.2.2",
+            "pyarrow": "17.0.0",
+            "torch": "2.4.0+cu121"
+          },
+          "platform": "Windows-10-10.0.26300-SP0",
+          "python_version_info": [
+            3,
+            11,
+            9
+          ],
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          },
+          "threads": 1
+        },
+        "ledger": {
+          "batch_id": "p02-t008-lstm-v6-20261210-01",
+          "ledger_id": "c6addeda85b24649b29626a83afc6aec",
+          "path": "D:\\benchmark\\research\\reports\\p02-t008-execution-20261210-01\\ledger.json"
+        },
+        "parent": null
+      },
+      "condition_id": "88677d2d05c59f999994e222ce5c31861f98fc59481ebba5b3a758529f991dee",
+      "config": {
+        "device": "cuda",
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "grad_clip": 1.0,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.003,
+        "model": "LSTM",
+        "node_chunk": 2048,
+        "seed": 0,
+        "threads": 1
+      },
+      "continuation": false,
+      "data_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+      "dataset": "r0",
+      "keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+      "learning_rate": 0.003,
+      "message": null,
+      "mode": "count",
+      "model": "LSTM",
+      "parent_target_epoch": null,
+      "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+      "protocol_controls_complete": true,
+      "protocol_sha256": "1807d511f5367f2b8da7185bf5d441169de4b3c7493a82641ba345bf4158a0bf",
+      "purpose": "formal",
+      "roles": {
+        "candidate_role": "screening",
+        "repeat_role": "a"
+      },
+      "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+      "run_sha256": "ad04786bf7af51b70aff4d2d2560039577cc0ee1",
+      "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+      "seed": 0,
+      "selected_epoch": 84,
+      "status": "complete",
+      "tier": {
+        "diagnostic_epochs": [
+          10,
+          50,
+          100,
+          200,
+          300,
+          320,
+          400
+        ],
+        "epochs": 400,
+        "id": "400",
+        "tail_end_epoch": 400,
+        "tail_start_epoch": 320
+      },
+      "tier_id": "400",
+      "validation_MAE": 104.74425728733756,
+      "validation_MSE": 170139.82947882987
+    }
+  ],
+  "eliminated": [
+    {
+      "learning_rate": 0.003,
+      "reason": "higher validation MSE 170140 than 169871",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01"
+    }
+  ],
+  "kind": "selection-report",
+  "plan": {
+    "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+    "protocol": {
+      "identity": {
+        "documents": [
+          {
+            "path": "research/phases/P02/protocol-v6-t008-lstm.md",
+            "sha256": "a1f87404e1ecc5e3fac55acd29b11d5b73da077f02120b986fdd217dd2323a19"
+          },
+          {
+            "path": "research/phases/P02/protocol-v5-parametric-gru.md",
+            "sha256": "17079f0a10ddc6b57408efbd4470d428cded8803193beaaaa803f880b463b635"
+          },
+          {
+            "path": "research/phases/P02/protocol-v3.md",
+            "sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5"
+          },
+          {
+            "path": "research/phases/P02/protocol-v2.md",
+            "sha256": "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
+          },
+          {
+            "path": "research/phases/P02/protocol.md",
+            "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+          }
+        ],
+        "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm"
+      },
+      "sha256": "1807d511f5367f2b8da7185bf5d441169de4b3c7493a82641ba345bf4158a0bf"
+    },
+    "schema_version": 1,
+    "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+    "snapshot": {
+      "dataset": "r0",
+      "learning_rates": [
+        0.001,
+        0.003
+      ],
+      "mode": "count",
+      "model": "LSTM",
+      "protocol_documents": [
+        "research/phases/P02/protocol-v6-t008-lstm.md",
+        "research/phases/P02/protocol-v5-parametric-gru.md",
+        "research/phases/P02/protocol-v3.md",
+        "research/phases/P02/protocol-v2.md",
+        "research/phases/P02/protocol.md"
+      ],
+      "schema_version": 1,
+      "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+      "tiers": [
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            320,
+            400
+          ],
+          "epochs": 400,
+          "id": "400",
+          "tail_end_epoch": 400,
+          "tail_start_epoch": 320
+        }
+      ]
+    },
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        320,
+        400
+      ],
+      "epochs": 400,
+      "id": "400",
+      "tail_end_epoch": 400,
+      "tail_start_epoch": 320
+    },
+    "tier_id": "400",
+    "updates": 7600
+  },
+  "purpose": "formal",
+  "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+  "selection_sha256": "a96a86b0c71a0ff3a2a56b2457f06d044b8cf4189f3290e472e859faadcf941d",
+  "status": "frozen",
+  "test_scores_used": false,
+  "tie": false,
+  "winner": {
+    "learning_rate": 0.001,
+    "reason": "lowest best-validation original-unit MSE",
+    "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+    "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+    "selected_epoch": 271,
+    "selection_metric": "best validation original-unit MSE",
+    "validation_MAE": 113.50501932066564,
+    "validation_MSE": 169870.6482592633
+  },
+  "winner_as_a": {
+    "condition_id": "0a7ebd4ce9691d62840c6282b406b4bf81fdcf1338c99567dc4cecb388a6f471",
+    "note": "the winning seed-0 screening trajectory is reused as repetition a by link; it is not refitted",
+    "repeat_role": "a",
+    "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+    "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02"
+  }
+}

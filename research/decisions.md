@@ -326,6 +326,8 @@ T006 任务状态改为 `in_progress`（实现部分完成）。剩余研究项�
 
 影响：T007 完成；T008 的其余依赖只剩 T005（仍因服务器暂缓），若用户决定调整依赖需另行记录。T008 应把共享 Ridge 视为可重复但总体不占优的参照，不得当作已证明有收益的骨架；科学协议、主切分、主评测与门槛不变。
 
+<a name="d022-p01-t005-受控复跑与阶段验收范围核对"></a>
+
 ## D022: T005 受控复跑研究侧验收
 
 提出及接受日期：2026-10-18。状态：`accepted`。
@@ -765,6 +767,8 @@ GPU 计划仍遵守数据粒度、学习率、epoch、seed、学习、末段、�
 
 T007 保持 `in_progress`。region 按预定顺序沿用累计账本和 r0 准入证据，重新做真实数据预检与成本采样，再按该粒度的实测判定推进。[冻结协议](phases/P02/t007-published-graph-protocol.md#4-预算与运行停止点)
 
+<a name="d056-evolvegcnh-图消融独立任务候选"></a>
+
 ## D056: EvolveGCN-H 图消融独立任务候选
 
 状态：`accepted`。提出日期：2026-12-12。2026-12-13 按 [D060](#d060-t007-范围与图消融优先级)立项为 P02-T012。
@@ -815,7 +819,61 @@ T007 以已验收的 r0 和 Region 结束，取消本轮 r1 发布图对照，�
 
 先用 T012 区分 EvolveGCN-H 中沿边传播与真实连边的贡献，再决定 T010 用什么架构检验共享图、投入多少算力。两种图的关系语义不同，发布图的负结果不能排除共享图的价值。T011 决定 P03 范围时需直接评估图收益对架构的依赖，因此将 T012 同时列为 T010、T011 的前置和 P02 的验收项。
 
-## D062: T012 开发协议与抽样重复
+<a name="d053-p02-t008-架构比较协议与首批-lstm-软件委托"></a>
+
+## D062: P02-T008 架构比较协议与首批 LSTM 软件委托
+
+T008 在分支合并前的协议与运行证据中使用 D053、D054、D055。按 T008 语境分别对应合并后的 D062、D063、D064，原链接仍可追溯。
+
+提出及接受日期：2026-12-10。状态：`accepted`。
+来源：用户确认 P02-T008 的三项关键口径选择并授权编排委托。
+
+决定：
+
+1. **T008 纯时序 LSTM 协议与 D043 收束判据**：采用 [P02 v6 LSTM 协议](phases/P02/protocol-v6-t008-lstm.md) `P2-effective-training-L6-H3-v6-t008-lstm` 及[冻结绑定](phases/P02/protocol-v6-t008-lstm.binding.json)，首批在 `r0/count` 上按 [r0 400 轮计划](phases/P02/t008-r0-lstm-v6-cuda.json)（候选 `{1e-3, 3e-3}`、seeds `0, 1, 2` `a/b`、独立 T008 账本）执行。事前冻结 D043 收束判据：在 `r0/count/LSTM` 完整通过学习有效性、末段稳定性与 `a/b` 重复门后，若其与 `r0/count/GRU` 相对 `LastValue`/`SharedRidge` 的验证方向一致，且 `LSTM` 的 3-seed `a` 平均与中位验证原始单位 MSE 相对 `GRU` 的改善率均不超过 `5%`，则 LSTM 参照收束在 `r0`；否则记录完整验证证据并另作扩展决定。
+2. **EvolveGCN-H 新旧口径与按需触发对照**：采用 [T008 EvolveGCN-H 协议](phases/P02/protocol-t008-evolvegcn-h.md) `P2-t008-evolvegcn-h-L6-H3-v1`，按 D044 覆盖 `r0`、`region`、`r1` 三粒度 `count` 模式。既有 P01/T005 `region/count` EvolveGCN-H 证据保留为历史原口径参照（2 seed、raw count、`lr=0.01`、旧 T4 环境），与新条件分列报告而不混用。新条件采用训练期 27 月统一 RMS 缩放、梯度裁剪（`max_norm=1.0`）、有限学习率候选（`{1e-3, 3e-3, 1e-2}`）、500 轮起、3 seed `a/b` 重复、成本门与四窗口 saved-only 复算。先运行三粒度的真实发布图 `EvolveGCN-H`；仅当某粒度通过 readiness 且其 3-seed 验证原始单位 MSE 达到、优于同粒度较优参考（`GRU` 与 `LastValue` 中较优者）或差距不超过 `5%` 时，才针对该粒度补跑空边（仅自环）与 3-seed 保度打乱图平均对照；否则直接收口并严格声明不主张 EvolveGCN-H 存在图增益。
+3. **两步串行 OpenSpec 软件委托**：按 [AGENTS.md](../AGENTS.md) 单委托规则，本轮先在 [DELEGATION](../DELEGATION.md) 登记第一条在途委托 `extend-effective-temporal-lstm-t008`（归属 `P02-T008`），用于将 `effective_temporal_training` 的参数化 formal scope 扩展到 T008 `v6-t008-lstm`；预规划第二条变更 `add-t008-evolvegcn-h-comparison` 待第一条归档关闭后再登记。
+4. **本机 CUDA 执行环境就绪**：已在 D 盘配置独立 Python `3.11.9` 环境 `D:\venvs\benchmark-t008`（`torch 2.4.0+cu121`、`NVIDIA GeForce RTX 4060 Laptop GPU`、`PyG 2.8.1`、`PyG-Temporal 0.54.0`、`torch_scatter 2.1.2+pt24cu121`、`torch_sparse 0.6.18+pt24cu121`、`numpy 1.26.4`、`pandas 3.0.6`、`pyarrow 17.0.0`），通过严格确定性 CUDA 下的 `LSTM` 与 `EvolveGCNH` 前向冒烟验证。按 D047，T008 正式运行将单独记录该执行环境、确定性设置与实测成本。
+
+边界：本次仅完成 T008 协议定稿与首批委托登记，尚未修改实现代码、未执行 OpenSpec 工作流、未启动正式训练，也未执行封存、commit 或 push。
+
+<a name="d054-p02-t008-lstm-参照在-r0-手动收口"></a>
+
+## D063: P02-T008 LSTM 参照在 r0 手动收口
+
+提出及接受日期：2026-12-11。状态：`accepted`。
+来源：用户审阅 [r0/count/LSTM 执行与 D043 对照报告](reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md) 后决定在 `r0` 收口，不再将 `LSTM` 扩展至 `region`/`r1`，并提交完成 `T008.3` 第一段。
+
+观察与限制：
+- `r0/count/LSTM`（400 轮档，RTX 4060 CUDA，参数量 `4,579`）通过全部学习有效性、末段稳定性（2/3 `a` seed ≤ 1%）、3-seed `a/b` 独立重复（差 `0.0`）、四窗口测试与 saved-only `recompute`；相对 `LastValue` 与 `SharedRidge` 的验证方向与 `GRU` 一致。
+- 3-seed `a` 验证原始单位 MSE 均值改善率为 `+3.3812%`（≤ 5%），但中位数改善率为 `+8.2579%`（`> 5%`），未满足 [v6 协议 §4](phases/P02/protocol-v6-t008-lstm.md#4-d043-事前冻结的-r0-收束判据) 的自动收束条件。
+- 跨 seed 方差与指标分裂表明 LSTM 并不动摇 GRU 纯时序基线结论：LSTM 验证 MSE 跨度显著大于 GRU（`153.2k–221.0k`，标准差约 6.5 倍，seed 1 劣于 GRU `20.07%` 且末段仍有 `2.40%` 改善）；且在 P02 主指标 MAE 上，LSTM 在验证均值（`116.89` vs `112.41`）、验证中位（`113.51` vs `111.18`）与描述性四窗口测试（`183.65` vs `181.91`）上均略弱于 GRU。
+
+决定与影响：
+- 接受在 `r0` 手动收口 `LSTM` 参照，不再将 `v6` LSTM 扩展至 `region` 或 `r1`；保持三粒度 `GRU`（T006）作为 P02 纯时序基线与 T007/T010 骨架。
+- `LSTM` 结论严格限定在 `r0` 参照（含上述 `+8.26%` 中位 MSE 与 MAE/方差限制），不外推至其他粒度。
+- `P02-T008` 保持 `in_progress`，下一步转向 `EvolveGCN-H` 跨粒度比较及第二条 OpenSpec 软件委托 `add-t008-evolvegcn-h-comparison`。
+- 随本次授权本地提交入库（提交身份由 Git 历史追溯）；未推送远端、未封存、未核验异地备份。
+
+<a name="d055-p02-t008-研究侧整体验收与跨架构比较收口"></a>
+
+## D064: P02-T008 研究侧整体验收与跨架构比较收口
+
+提出及接受日期：2026-12-14。状态：`accepted`。
+来源：完成 `P02-T008` 全量计划实验、独立复算核验及[跨架构汇总分析报告](analyses/p02-t008-architecture-comparison-20261214-01/report.md)后，对照 [P02 计划](phases/P02/plan.md#31-d037-后续任务)、[D062](#d062-p02-t008-架构比较协议与首批-lstm-软件委托) 与 [D063](#d063-p02-t008-lstm-参照在-r0-手动收口) 进行研究侧整体验收。
+
+结果与核对：
+- **纯时序 `LSTM` 参照**：已按 [D063](#d063-p02-t008-lstm-参照在-r0-手动收口) 完成 `r0/count/LSTM` 并在 `r0` 手动收口（不扩至 `region`/`r1`），保持三粒度 `T006 GRU` 作为纯时序基线。
+- **三粒度 `EvolveGCN-H` 新条件正式执行与软件修复**：经 `add-t008-evolvegcn-h-comparison`（归档 PASS 并回收）与中途 `repair-evolvegcn-h-report-ridge-tolerance`（[DELEGATION](../DELEGATION.md) 已回收关闭）支持，在 `RTX 4060 Laptop GPU`（`D:\venvs\benchmark-t008`）上先后完成 `r0`（[r0 报告](reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)，已随 `c2045e6` 入库）、`region`（[region 报告](reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)）与 `r1`（[r1 报告](reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)）三个真实发布图 500 轮块的全 7 步流程。全部三粒度均通过学习有效性、末段稳定性与 `a/b` 完全一致独立重复（最大预测差 `0.0`，`learning_ready=true`），四窗口测试与脱机 saved-only `recompute` 均以 `0.0` 误差通过。
+- **`control_trigger` 与不主张图增益边界**：三粒度上 `EvolveGCN-H` 的 3-seed `a` 验证原始单位 MSE 均值/中位数（`r0`: `1,307,235.18` / `1,654,942.24`；`region`: `24,935.95` / `23,168.61`；`r1`: `20,534.18` / `17,169.98`）均显著劣于同粒度 `T006 GRU` 参考（`187,697.11` / `13,681.72` / `12,793.62`，相对差距 `+34.21%` 至 `+781.71%`），三粒度 `control_trigger` 均判定为 **`false`**，依约均未触发空边与保度打乱对照；在有非自环邻居节点组上的测试误差也全面劣于 `LastValue` 与 `GRU`。**明确不主张 `EvolveGCN-H` 在 `r0`/`region`/`r1` 存在图增益**。
+- **`region` 历史口径可比性与成本公开**：[汇总分析 §5–§6](analyses/p02-t008-architecture-comparison-20261214-01/report.md) 明确将 `P01-T005`（D022）`region` 原口径单列为不可比历史参照，并完整公开 `GRU`（`3,459` 参、`19,308.253s`）、`LSTM`（`4,579` 参、`757.033s`）与 `EvolveGCN-H`（`315` 参、独立账本 41 条实测共 `2,459.940s`）的训练与搜索成本。
+
+决定与影响：
+- **研究侧验收通过**：接受 `P02-T008` 全部可比基准、跨架构对照、成本记录及主张边界证据，将 [P02 计划](phases/P02/plan.md) 中 **`P02-T008` 状态由 `in_progress` 更新为 `done`**。
+- **不阻塞后续路线**：`EvolveGCN-H` 未带来相对 `GRU`/`LastValue` 的优势不替代 `T006` 固定 `GRU` 编码器本身的受控发布图检验；T007 的合并后状态见 [P02 阶段计划](phases/P02/plan.md#43-t007-基线误差与覆盖对照)。
+- **保存状态**：本次变更与全部新产物按授权完成本地提交（身份由 Git 历史追溯），未推送远端、未封存、未核验异地备份。
+
+## D065: T012 开发协议与抽样重复
 
 状态：`accepted`。日期：2026-12-14。用户确认开发比较采用 15 条主训练加 3 条预定重复，要求计划内粒度可配置切换，避免绑定内核与 GPU 版本。
 

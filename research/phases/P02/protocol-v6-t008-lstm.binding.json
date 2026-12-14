@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+  "protocol_identity": {
+    "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+    "documents": [
+      {
+        "path": "research/phases/P02/protocol-v6-t008-lstm.md",
+        "sha256": "a1f87404e1ecc5e3fac55acd29b11d5b73da077f02120b986fdd217dd2323a19"
+      },
+      {
+        "path": "research/phases/P02/protocol-v5-parametric-gru.md",
+        "sha256": "17079f0a10ddc6b57408efbd4470d428cded8803193beaaaa803f880b463b635"
+      },
+      {
+        "path": "research/phases/P02/protocol-v3.md",
+        "sha256": "c2de23dee3dca40c4920e63ce950f95a3bc9ef3b393856d416f9026aa023f2e5"
+      },
+      {
+        "path": "research/phases/P02/protocol-v2.md",
+        "sha256": "c454954e9443cc363ebf94a23809d8ee003ecdc7844b693d38cb5f304db283d0"
+      },
+      {
+        "path": "research/phases/P02/protocol.md",
+        "sha256": "2f583a3a7f771cfe82c36eb8983e37bfadf65c7c1ee62355d97bdae34872a5f2"
+      }
+    ]
+  },
+  "allowed_plan": {
+    "datasets": ["r0", "region", "r1"],
+    "mode": "count",
+    "model": "LSTM",
+    "learning_rates": [0.0001, 0.0003, 0.001, 0.003, 0.01],
+    "target_epochs": {"minimum": 200, "maximum": 1200},
+    "maximum_target_epoch": 1200,
+    "continuation": "same-condition-parent-linked"
+  }
+}

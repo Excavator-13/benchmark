@@ -1,0 +1,293 @@
+{
+  "batch_id": "p02-t008-lstm-v6-20261210-01",
+  "created": "2026-12-11T10:50:59+08:00",
+  "debit_registry": [],
+  "entries": [
+    {
+      "execution_id": "run_preflight@7901b5f95eb14cc692c926707485e671",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T10:51:01+08:00",
+      "run_id": "run_preflight",
+      "seconds": 2.437999999994645,
+      "status": "fail"
+    },
+    {
+      "execution_id": "run_preflight@3d69963be4eb46709929cda4963cdaab",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:29:04+08:00",
+      "run_id": "run_preflight",
+      "seconds": 3.5,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-20261211-01@e40a9ac2a45145ef8ae16569573ea84a",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'D:\\\\benchmark\\\\research\\\\reports\\\\p02-t008-execution-20261210-01\\\\.ledger-egfv0rs3.tmp' -> 'D:\\\\benchmark\\\\research\\\\reports\\\\p02-t008-execution-20261210-01\\\\ledger.json'",
+      "recorded": "2026-12-11T13:30:01+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-20261211-01",
+      "seconds": 35.905999999988126,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@4b4a35ef220c4b29be5f32fcc7280d6b",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:31:10+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.1719999999913853,
+      "status": "fail"
+    },
+    {
+      "execution_id": "run_preflight@c1b55ff68ca5443fafc444a79953f4a5",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:32:02+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.437999999994645,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-01@42e49413310c403cbdad4ce3d354864e",
+      "kind": "measured",
+      "note": "[WinError 5] \u62d2\u7edd\u8bbf\u95ee\u3002: 'D:\\\\benchmark\\\\research\\\\reports\\\\p02-t008-execution-20261210-01\\\\.ledger-dvwvxk_3.tmp' -> 'D:\\\\benchmark\\\\research\\\\reports\\\\p02-t008-execution-20261210-01\\\\ledger.json'",
+      "recorded": "2026-12-11T13:33:15+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-01",
+      "seconds": 37.171999999991385,
+      "status": "paused"
+    },
+    {
+      "execution_id": "run_preflight@aa20ad8586384603bf4f078c328e050b",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:34:05+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.2189999999827705,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02@4f1275b0c206481e95f7f6eac0617a8c",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "eaa4fd6aa6da4a4eecc7ca407375c0b9586b4b9bc6f30df1c984e8ff19fa7baf",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+        "slot": "screening:0.001",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:35:29+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-a-resume-20261211-02",
+      "seconds": 57.46799999999348,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@34a330f09ec54d619ce76283e73023f5",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:36:02+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.2189999999827705,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01@e143f4cc7d694da1a62be0fa95210446",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "83a36de7b8f5863afbdb4535f88bfe6d3ad26b01ad6e8fa0b72ba712eb438236",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+        "slot": "screening:0.003",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:38:04+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr3e3-a-20261211-01",
+      "seconds": 99.125,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select@c6e3cff1878e46d7a38381eb7378ee39",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:38:45+08:00",
+      "run_id": "run_select",
+      "seconds": 7.344000000011874,
+      "status": "frozen"
+    },
+    {
+      "execution_id": "run_preflight@3b8349989899464599a5d0d58dc626f4",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:39:18+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.2179999999934807,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01@9b33b6f97c114d8ebd3170c82929327d",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "555e56a2911ad4a9a55403782014956f4d9bc7e9ad3d5ba20efe8442a95d253d",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+        "slot": "a:1",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:41:24+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-a-20261211-01",
+      "seconds": 95.04699999999139,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@860181a6fb9c40cc81f7de48c83a3964",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:41:52+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.25,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01@0850cab33ff54c19830bace12b2624dd",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "1c5ab68dfbea27607b22229e1d6fef26acbe35e90fe7c8d19bfa94cbbeeaa4a6",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+        "slot": "a:2",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:43:50+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-a-20261211-01",
+      "seconds": 98.0,
+      "status": "completed"
+    },
+    {
+      "execution_id": "publish_stage@14b55ac71c3044c488eff6307cfe6c8b",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:44:20+08:00",
+      "run_id": "publish_stage",
+      "seconds": 3.73499999998603,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@065437b39d4b4081aef1108bb183808f",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:44:48+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.2969999999913853,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01@f1dcd592f07243b086e41f89f197ee1c",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "7e5d6ddc726ea6daf1c6402191307b7f03008df1e47096f8134fd843f2368083",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+        "slot": "b:0",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:47:01+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s0-lr1e3-b-20261211-01",
+      "seconds": 96.73499999998603,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@b84936fbaeff43819a63407383a9153c",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:48:02+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.187000000005355,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01@e7555c4472a547e9b411dbccb75e6ca8",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "72ba5cab1397721f4e9447c59baf90400333466eb5fac9a0995dfe5eb5dc1469",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+        "slot": "b:1",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:50:06+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s1-lr1e3-b-20261211-01",
+      "seconds": 100.45300000000861,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_preflight@2f6f3c5b115b4e30b3107dd1afb6c3ec",
+      "kind": "measured",
+      "note": "standalone preflight elapsed time including failure",
+      "recorded": "2026-12-11T13:50:39+08:00",
+      "run_id": "run_preflight",
+      "seconds": 1.312000000005355,
+      "status": "pass"
+    },
+    {
+      "execution_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01@50de346a38d44a94add5ab0aca90a0bb",
+      "kind": "measured",
+      "matrix_fit": {
+        "evidence_sha256": "a6ed0142618f3cbf3f796b6e07b01419cc24aa8fbd758444b3d9f4783f151dee",
+        "plan_sha256": "f9888fefb33b6e9bc250be245d72838410c29d38624c22719fa860ea97b131da",
+        "run_dir": "D:\\benchmark\\research\\runs\\p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+        "slot": "b:2",
+        "tier_id": "400"
+      },
+      "note": null,
+      "recorded": "2026-12-11T13:52:39+08:00",
+      "run_id": "p02-t008-r0-lstm-v6-cuda-400-s2-lr1e3-b-20261211-01",
+      "seconds": 95.95300000000861,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose@acd47e2e0f9947a08bffb34b16889874",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:53:21+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.7660000000032596,
+      "status": "pass"
+    },
+    {
+      "execution_id": "publish_stage@28f420592ed24ff1bbe36570cf0bb766",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:54:03+08:00",
+      "run_id": "publish_stage",
+      "seconds": 3.672000000020489,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report@d95d2de24b644900a58e9685d4fd07bc",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:54:49+08:00",
+      "run_id": "run_report",
+      "seconds": 7.89100000000326,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_recompute@0a135dd7259341da89588bd2523882a1",
+      "kind": "measured",
+      "note": "active selection/diagnostic/report/check work including failure publication",
+      "recorded": "2026-12-11T13:55:12+08:00",
+      "run_id": "run_recompute",
+      "seconds": 0.5160000000032596,
+      "status": "pass"
+    }
+  ],
+  "ledger_id": "c6addeda85b24649b29626a83afc6aec",
+  "updated": "2026-12-11T13:55:12+08:00",
+  "version": 1
+}

@@ -387,31 +387,52 @@ def _default_root(args: argparse.Namespace) -> Path:
     )
 
 
-def _ledger_path(args: argparse.Namespace) -> Path:
+def _ledger_path(args: argparse.Namespace, plan: Any = None) -> Path:
     if getattr(args, "ledger", None):
         return Path(args.ledger)
-    if args.purpose == "formal" and getattr(args, "plan", None):
-        from .resources import T006_LEDGER_PATH
+    if args.purpose == "formal" and (plan is not None or getattr(args, "plan", None)):
+        from .resources import formal_ledger_path
 
-        return T006_LEDGER_PATH
+        return formal_ledger_path(plan)
     root = _default_root(args)
     return root / "ledger.json"
 
 
-def _formal_region_ledger_args(args: argparse.Namespace) -> None:
+def _formal_region_ledger_args(
+    args: argparse.Namespace,
+    plan: Any = None,
+    *,
+    allow_create: bool = False,
+    check_missing_only: bool = False,
+) -> None:
     from . import resources
 
     if args.batch_id is None or (
         args.batch_id == "p02-t006" and getattr(args, "ledger", None) is None
     ):
-        args.batch_id = resources.T006_BATCH_ID
-    resources.require_t006_ledger(_ledger_path(args), args.batch_id)
+        args.batch_id = resources.formal_batch_id(plan)
+    path = _ledger_path(args, plan=plan)
+    if (
+        check_missing_only
+        and not path.is_file()
+        and getattr(plan, "scientific_version", None)
+        == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION
+    ):
+        if (
+            path.resolve() != resources.T008_LEDGER_PATH.resolve()
+            or args.batch_id != resources.T008_BATCH_ID
+        ):
+            raise resources.ResourceError(
+                "formal v6 T008 work requires the T008 ledger path and batch"
+            )
+        return
+    resources.require_formal_ledger(plan, path, args.batch_id, allow_create=allow_create)
 
 
-def _lock_path(args: argparse.Namespace) -> Path:
+def _lock_path(args: argparse.Namespace, plan: Any = None) -> Path:
     from .resources import worker_lock_path
 
-    return worker_lock_path(_ledger_path(args))
+    return worker_lock_path(_ledger_path(args, plan=plan))
 
 
 def _data_path(args: argparse.Namespace) -> Optional[Path]:
@@ -565,10 +586,10 @@ def _preflight_request(
         "data_path": str(_data_path(args)) if _data_path(args) else None,
         "run_id": getattr(args, "run_id", None),
         "output_root": str(args.output_root) if args.output_root else None,
-        "ledger_path": str(_ledger_path(args)) if _ledger_path(args) else None,
+        "ledger_path": str(_ledger_path(args, plan=plan)) if _ledger_path(args, plan=plan) else None,
         "ledger_explicit": getattr(args, "ledger", None) is not None,
         "batch_id": getattr(args, "batch_id", "p02-t006"),
-        "lock_path": str(_lock_path(args)) if getattr(args, "batch_id", None) else None,
+        "lock_path": str(_lock_path(args, plan=plan)) if getattr(args, "batch_id", None) else None,
         "recovery_path": str(getattr(args, "recovery", None) or "") or None,
         "dependencies_missing": getattr(args, "dependencies_missing", None),
         "memory_available_bytes": memory,
@@ -600,11 +621,32 @@ def _handle_preflight(args: argparse.Namespace) -> int:
     from . import resources, runner
 
     resolved = resolve_plan(args)
+    plan = resolved[0] if resolved else None
     if resolved and args.purpose == "formal":
         from . import plan as temporal_plan
 
-        temporal_plan.require_formal_region_plan(resolved[0])
-        _formal_region_ledger_args(args)
+        if plan.scientific_version not in {
+            protocol.REGION_SCIENTIFIC_VERSION,
+            *protocol.PARAMETRIC_SCIENTIFIC_VERSIONS,
+        }:
+            raise protocol.ProtocolError(
+                "formal plan work supports the frozen D045 region configuration "
+                "or a bound v5/v6 parametric profile"
+            )
+        temporal_plan.require_formal_region_plan(plan)
+        if protocol.is_parametric_version(plan.scientific_version):
+            if (args.data_name, plan.dataset, plan.mode, args.model) != (
+                plan.dataset, plan.dataset, "count", plan.model
+            ):
+                label = (
+                    "v5"
+                    if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                    else "v6"
+                )
+                raise protocol.ProtocolError(
+                    f"formal {label} data and plan scope must match count/{plan.model}"
+                )
+        _formal_region_ledger_args(args, plan, check_missing_only=True)
     request = _preflight_request(args, operation="preflight", resolved=resolved)
     target = args.out
     if target is not None:
@@ -675,23 +717,32 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
     if plan is not None and args.purpose == "formal":
         if plan.scientific_version not in {
             protocol.REGION_SCIENTIFIC_VERSION,
-            protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            *protocol.PARAMETRIC_SCIENTIFIC_VERSIONS,
         }:
             raise protocol.ProtocolError(
                 "formal plan work supports the frozen D045 region configuration "
-                "or the bound v5 parametric GRU profile"
+                "or the bound v5/v6 parametric profile"
             )
         from . import plan as temporal_plan
 
         temporal_plan.require_formal_region_plan(plan)
-        if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION:
-            if (args.data_name, plan.dataset, plan.mode, plan.model) != (
-                plan.dataset, plan.dataset, "count", "GRU"
+        if protocol.is_parametric_version(plan.scientific_version):
+            expected_model = protocol.PARAMETRIC_PROFILE_MODELS[plan.scientific_version]
+            label = (
+                "v5"
+                if plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION
+                else "v6"
+            )
+            requested_model = expected_model if (operation == "resume" and args.model is None) else args.model
+            if (args.data_name, plan.dataset, plan.mode, plan.model, requested_model) != (
+                plan.dataset, plan.dataset, "count", expected_model, expected_model
             ):
-                raise protocol.ProtocolError("formal v5 data and plan scope must match count/GRU")
+                raise protocol.ProtocolError(
+                    f"formal {label} data and plan scope must match count/{expected_model}"
+                )
         else:
             protocol.require_formal_scope(args.data_name, args.model or "GRU", region=True)
-        _formal_region_ledger_args(args)
+        _formal_region_ledger_args(args, plan)
     parent = None
     if operation == "resume":
         parent = recovery.load_parent(
@@ -716,7 +767,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
         config_payload = config.to_payload()
         if parent.get("extending"):
             if plan is None or tier is None:
-                raise protocol.ProtocolError("v5 epoch continuation requires an explicit frozen target plan")
+                raise protocol.ProtocolError("v5/v6 epoch continuation requires an explicit frozen target plan")
             config_payload["epochs"] = tier.epochs
             config_payload["diagnostic_epochs"] = list(tier.diagnostic_epochs)
         args.ledger = Path(parent["ledger_path"])
@@ -738,7 +789,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
             protocol.FitConfig.from_payload(config_payload)
         )
     if plan is not None and tier is not None:
-        ledger_path = _ledger_path(args)
+        ledger_path = _ledger_path(args, plan=plan)
         b_admission = None
         transition_admission = None
         if roles.get("repeat_role") == "b":
@@ -754,7 +805,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
                 purpose=args.purpose,
             )
         if (not plan.is_initial_tier(tier.id)
-                and plan.scientific_version != protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
+                and not protocol.is_parametric_version(plan.scientific_version)):
             transition_admission = require_admission(
                 None if b_admission else args.admission,
                 resolved=plan,
@@ -763,7 +814,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
                 ledger_path=ledger_path,
                 batch_id=args.batch_id,
             )
-    lock_path = _lock_path(args)
+    lock_path = _lock_path(args, plan=plan)
     preflight_request = _preflight_request(args, operation=operation, resolved=resolved)
     preflight_request["internal_preflight"] = True
     preflight_request.update(model=config_payload["model"], seed=config_payload["seed"])
@@ -776,7 +827,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
         _emit({"status": "fail", "stage": "preflight", "preflight": preflight})
         return EXIT_FAIL
     if (parent is not None and plan is not None
-            and plan.scientific_version == protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION):
+            and protocol.is_parametric_version(plan.scientific_version)):
         current_data = preflight["checks"]["data"]["identity"]
         parent_data = parent["parent_provenance"].get("data") or {}
         if any(current_data.get(field) is None or current_data[field] != parent_data.get(field)
@@ -793,7 +844,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
         "output_root": str(root),
         "config": config_payload,
         "roles": roles,
-        "ledger_path": str(_ledger_path(args)) if _ledger_path(args) else None,
+        "ledger_path": str(_ledger_path(args, plan=plan)) if _ledger_path(args, plan=plan) else None,
         "batch_id": args.batch_id,
         "remaining_fits": int(getattr(args, "remaining_fits", 1)),
         "monitor_interval": float(
@@ -815,7 +866,7 @@ def _run_stage(args: argparse.Namespace, operation: str) -> int:
         request["b_admission"] = b_admission
         request["transition_admission"] = transition_admission
     ledger = resources.Ledger(
-        _ledger_path(args), batch_id=args.batch_id, require_existing=args.ledger is not None,
+        _ledger_path(args, plan=plan), batch_id=args.batch_id, require_existing=args.ledger is not None,
     )
     inherited_fit_seconds = parent["fit_spent_seconds"] if parent is not None else 0.0
     request["execution_id"] = f"{args.run_id}@{uuid.uuid4().hex}"
@@ -1179,13 +1230,13 @@ def _handle_stage(args: argparse.Namespace) -> int:
     if args.purpose == "formal":
         if plan.scientific_version not in {
             protocol.REGION_SCIENTIFIC_VERSION,
-            protocol.PARAMETRIC_GRU_SCIENTIFIC_VERSION,
+            *protocol.PARAMETRIC_SCIENTIFIC_VERSIONS,
         }:
             raise protocol.ProtocolError(
-                "formal stage decisions support D045 region or the bound v5 GRU profile"
+                "formal stage decisions support D045 region or a bound v5/v6 parametric profile"
             )
         temporal_plan.require_formal_region_plan(plan)
-        _formal_region_ledger_args(args)
+        _formal_region_ledger_args(args, plan)
     try:
         a_runs = _parse_seed_runs(args.a_runs, "--a-run")
         b_runs = _parse_seed_runs(args.b_runs, "--b-run")
@@ -1194,7 +1245,7 @@ def _handle_stage(args: argparse.Namespace) -> int:
         return EXIT_USAGE
     block = Path(args.block)
     destination = Path(args.out)
-    ledger_path = args.ledger or _ledger_path(args)
+    ledger_path = args.ledger or _ledger_path(args, plan=plan)
     consumed = [("block", str(block), "dir")]
     from . import resources
     consumed.extend(("ledger bookkeeping", str(path), "file")
@@ -1236,7 +1287,12 @@ def _handle_stage(args: argparse.Namespace) -> int:
                     for item in [*selection.get("candidates", ()), *a_evidence.values(), *b_evidence.values()]
                 }
                 if required - {run["run_dir"] for run in completed.values()}:
-                    raise protocol.ProtocolError("formal stage evidence must be completed on the T006 ledger")
+                    label = (
+                        "T008"
+                        if plan.scientific_version == protocol.PARAMETRIC_LSTM_SCIENTIFIC_VERSION
+                        else "T006"
+                    )
+                    raise protocol.ProtocolError(f"formal stage evidence must be completed on the {label} ledger")
         ridge = (
             checks.read_json(Path(args.ridge)) if args.ridge else None
         )

@@ -1,0 +1,716 @@
+{
+  "artifact_format_version": 2,
+  "condition": {
+    "condition_id": "8fd1216a7a9ae16def41f6440d19ca99bb25730c18bc67d1b2223d83b4c7a4e6",
+    "fields": {
+      "coverage_sha256": "0263c0a6a05037281fd7d242e3e476906ae3c04cbae4e431402d10af393a96d6",
+      "data_sha256": "cde2c6a8ba7f9487a4e3208f434ccfd318856049ccfd52cbc28f7656ac58e1da",
+      "dataset": "r1",
+      "device": "cuda",
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "documents": [
+        {
+          "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+          "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+        }
+      ],
+      "epochs": 500,
+      "exec_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd",
+      "grad_clip": 1.0,
+      "graph_mode": "real",
+      "keys_sha256": "0fccfb892e0dab994cab689123a56503cff25174cce93f86e7e67136bfd62b88",
+      "learning_rate": 0.01,
+      "mode": "count",
+      "model": "EvolveGCNH",
+      "plan_sha256": "7666cc4743b59afc34a9e697550de600334fc06ddb3763e323dd0fc3dbf6d95d",
+      "preprocessing": "train27-rms-scalar",
+      "protocol_sha256": "31e8caed4139f91a41909e759d6c0db921b1d33d8a619a28b1c9f620ca2c4b5c",
+      "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+      "seed": 2,
+      "shuffle_seed": null,
+      "source_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd",
+      "split": "P1-count-L6-H3-v3/main",
+      "tail_end_epoch": 500,
+      "tail_start_epoch": 400,
+      "threads": 1,
+      "tier_id": "500"
+    }
+  },
+  "config": {
+    "device": "cuda",
+    "diagnostic_epochs": [
+      10,
+      50,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "epochs": 500,
+    "grad_clip": 1.0,
+    "graph_mode": "real",
+    "horizon": 3,
+    "learning_rate": 0.01,
+    "model": "EvolveGCNH",
+    "seed": 2,
+    "shuffle_seed": null,
+    "threads": 1,
+    "window_size": 6
+  },
+  "data": {
+    "dataset": "r1",
+    "key_columns": [
+      "r1_id",
+      "skill_id"
+    ],
+    "mode": "count",
+    "months": 36,
+    "node_keys_sha256": "0fccfb892e0dab994cab689123a56503cff25174cce93f86e7e67136bfd62b88",
+    "nodes": 32690,
+    "source_kind": "parquet",
+    "source_path": "D:\\benchmark\\dataset\\demand\\r1.parquet",
+    "source_sha256": "cde2c6a8ba7f9487a4e3208f434ccfd318856049ccfd52cbc28f7656ac58e1da"
+  },
+  "environment": {
+    "cpu_count": 24,
+    "cuda": {
+      "capability": [
+        8,
+        9
+      ],
+      "cublas_workspace_config": ":4096:8",
+      "cudnn_allow_tf32": false,
+      "cudnn_version": 90100,
+      "matmul_allow_tf32": false,
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "runtime_version": "12.1",
+      "torch_version": "2.4.0+cu121",
+      "total_memory_bytes": 8585216000
+    },
+    "determinism": {
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": true,
+      "num_threads": 1
+    },
+    "device": "cuda",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "3.0.6",
+      "psutil": "7.2.2",
+      "pyarrow": "17.0.0",
+      "torch": "2.4.0+cu121",
+      "torch_geometric": "2.8.1",
+      "torch_geometric_temporal": "0.54.0"
+    },
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python_executable": "D:\\venvs\\benchmark-t008\\Scripts\\python.exe",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_version_info": [
+      3,
+      11,
+      9
+    ],
+    "repo_root": "D:\\benchmark",
+    "system": "Windows",
+    "thread_environment": {
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    },
+    "threads": 1
+  },
+  "generated": "2026-12-14T13:53:17+08:00",
+  "graph": {
+    "audit": {
+      "exec_edge_count": 200736,
+      "exec_matches_source": true,
+      "graph_mode": "real",
+      "self_loop_policy": "added_inside_evolvegcnh_gcnconv"
+    },
+    "coverage": {
+      "coverage_rate": 0.1148975221780361,
+      "coverage_sha256": "0263c0a6a05037281fd7d242e3e476906ae3c04cbae4e431402d10af393a96d6",
+      "covered_nodes": 3756,
+      "definition": "context-qualified non-self endpoint coverage: a node has a neighbour when it is an endpoint (row_id or col_id) of a graph row whose row_id != col_id within the same context; self-loop rows supply no neighbour",
+      "definition_id": "p1-count-L6-H3-context-qualified-nonself-endpoints-v1",
+      "node_count": 32690,
+      "source_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd",
+      "source_origin": "published_source_graph",
+      "uncovered_nodes": 28934
+    },
+    "coverage_sha256": "0263c0a6a05037281fd7d242e3e476906ae3c04cbae4e431402d10af393a96d6",
+    "dataset": "r1",
+    "exec_edge_count": 200736,
+    "exec_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd",
+    "graph_mode": "real",
+    "shuffle_seed": null,
+    "source": {
+      "context_count": 14,
+      "coverage_sha256": "0263c0a6a05037281fd7d242e3e476906ae3c04cbae4e431402d10af393a96d6",
+      "covered_nodes": 3756,
+      "dataset": "r1",
+      "key_columns": [
+        "r1_id",
+        "skill_id"
+      ],
+      "nodes": 32690,
+      "raw_row_count": 200736,
+      "source_edge_count": 200736,
+      "source_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd",
+      "source_kind": "parquet",
+      "source_path": "D:\\benchmark\\dataset\\graph\\r1.parquet",
+      "source_sha256": "68a510bbf6afc8ab660e7246681296fe69f9784bd6c8bbc046234444aecc72fa",
+      "symmetry_rate": 1.0,
+      "uncovered_nodes": 28934
+    },
+    "source_edge_count": 200736,
+    "source_edges_sha256": "43f2ea5243cce0de7bd8618f041e0da8108ce3e8e3f5690093e822588318f2cd"
+  },
+  "operation": "fit",
+  "plan": {
+    "plan_sha256": "7666cc4743b59afc34a9e697550de600334fc06ddb3763e323dd0fc3dbf6d95d",
+    "protocol": {
+      "identity": {
+        "documents": [
+          {
+            "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+            "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+          }
+        ],
+        "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1"
+      },
+      "sha256": "31e8caed4139f91a41909e759d6c0db921b1d33d8a619a28b1c9f620ca2c4b5c"
+    },
+    "schema_version": 1,
+    "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+    "snapshot": {
+      "dataset": "r1",
+      "graph_mode": "real",
+      "learning_rates": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "mode": "count",
+      "model": "EvolveGCNH",
+      "protocol_documents": [
+        "research/phases/P02/protocol-t008-evolvegcn-h.md"
+      ],
+      "schema_version": 1,
+      "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+      "tiers": [
+        {
+          "diagnostic_epochs": [
+            10,
+            50,
+            100,
+            200,
+            300,
+            400,
+            500
+          ],
+          "epochs": 500,
+          "id": "500",
+          "tail_end_epoch": 500,
+          "tail_start_epoch": 400
+        }
+      ]
+    },
+    "tier": {
+      "diagnostic_epochs": [
+        10,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "epochs": 500,
+      "id": "500",
+      "tail_end_epoch": 500,
+      "tail_start_epoch": 400
+    },
+    "tier_id": "500",
+    "updates": 500
+  },
+  "protocol": {
+    "identity": {
+      "documents": [
+        {
+          "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+          "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+        }
+      ],
+      "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1"
+    },
+    "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+    "sha256": "31e8caed4139f91a41909e759d6c0db921b1d33d8a619a28b1c9f620ca2c4b5c",
+    "version": "P2-t008-evolvegcn-h-L6-H3-v1"
+  },
+  "purpose": "formal",
+  "roles": {
+    "repeat_role": "b",
+    "seed": 2
+  },
+  "run_id": "p02-t008-r1-evolvegcn-h-v1-real-500-s2-lr1e2-b-20261214-01",
+  "scientific_version": "P2-t008-evolvegcn-h-L6-H3-v1",
+  "source": {
+    "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+    "errors": {},
+    "files": {
+      "benchmark/evolvegcn_h_comparison/__init__.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/__init__.py",
+          "sha256": "fee2d8ad0958813efe3d44375b5c4acdb5ba74175138048f71767a110038ed4d"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/__init__.py",
+        "sha256": "fee2d8ad0958813efe3d44375b5c4acdb5ba74175138048f71767a110038ed4d",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/__main__.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/__main__.py",
+          "sha256": "49503d951e1026b551402182e3a30228b92b1b0dbfdcb5378673e8ff37a80022"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/__main__.py",
+        "sha256": "49503d951e1026b551402182e3a30228b92b1b0dbfdcb5378673e8ff37a80022",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/artifacts.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/artifacts.py",
+          "sha256": "f8dc87abf73a2803a65084b9d995304dce589fb3308957a7bf27b2f90c4b2f15"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/artifacts.py",
+        "sha256": "f8dc87abf73a2803a65084b9d995304dce589fb3308957a7bf27b2f90c4b2f15",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/checkpoints.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/checkpoints.py",
+          "sha256": "6a1037a149379a2513f9588017b57b45e7a25d7b003bc7a47acd64f705fa6803"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/checkpoints.py",
+        "sha256": "6a1037a149379a2513f9588017b57b45e7a25d7b003bc7a47acd64f705fa6803",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/checks.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/checks.py",
+          "sha256": "0aeeb7bf87172569477a07388f031d11f63cd1b7d41493149691dabdb787699d"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/checks.py",
+        "sha256": "0aeeb7bf87172569477a07388f031d11f63cd1b7d41493149691dabdb787699d",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/cli.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/cli.py",
+          "sha256": "0a435dfdaf2e5374c8834578fe520b3cd4744e8f296e6d17372b4e651e8e401d"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/cli.py",
+        "sha256": "0a435dfdaf2e5374c8834578fe520b3cd4744e8f296e6d17372b4e651e8e401d",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/data.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/data.py",
+          "sha256": "28417195d108f8ae23150bfaca6c4b479071def4991cd40125b7a53ce9b74428"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": "git-diff.patch",
+        "path": "benchmark/evolvegcn_h_comparison/data.py",
+        "sha256": "953d764d5004d673025495972739437b5da0e8803183e93e9211e25bc13c899a",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/diagnostics.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/diagnostics.py",
+          "sha256": "648b1c13e7d4b96df19049929cc9719ba774bdc637c21b9f6136c05cffb0c951"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/diagnostics.py",
+        "sha256": "648b1c13e7d4b96df19049929cc9719ba774bdc637c21b9f6136c05cffb0c951",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/engine.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/engine.py",
+          "sha256": "cb2b1f9f2d0179b6e59f863e13047a1d9669ad3b4dca532070bf4822d5a41471"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/engine.py",
+        "sha256": "cb2b1f9f2d0179b6e59f863e13047a1d9669ad3b4dca532070bf4822d5a41471",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/graph.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/graph.py",
+          "sha256": "2abb23a9a21463583086129cd38dfe5aa801a06c7352540a1a79cdb4f2aed7c4"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/graph.py",
+        "sha256": "2abb23a9a21463583086129cd38dfe5aa801a06c7352540a1a79cdb4f2aed7c4",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/model.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/model.py",
+          "sha256": "e67b77a6b8e93aa47b42be9440e5bb46ddd7bc58bea3b56e6dbb021db1a77f3f"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/model.py",
+        "sha256": "e67b77a6b8e93aa47b42be9440e5bb46ddd7bc58bea3b56e6dbb021db1a77f3f",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/plan.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/plan.py",
+          "sha256": "feacb601b9d89925906cd1c2257a4ba2fcd624fc3b77be45e7f6732131542508"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/plan.py",
+        "sha256": "feacb601b9d89925906cd1c2257a4ba2fcd624fc3b77be45e7f6732131542508",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/protocol.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/protocol.py",
+          "sha256": "c871e46ea40d69a2317f39920163f4f6ffdbb343f2334be9f3ea379417f5518c"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/protocol.py",
+        "sha256": "c871e46ea40d69a2317f39920163f4f6ffdbb343f2334be9f3ea379417f5518c",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/recovery.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/recovery.py",
+          "sha256": "52981872443db6d075caf24a7d6d23936038f6ff20b7b9bea4f1df29cd7caae1"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/recovery.py",
+        "sha256": "52981872443db6d075caf24a7d6d23936038f6ff20b7b9bea4f1df29cd7caae1",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/report.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/report.py",
+          "sha256": "f1836c337b88e90dc596b16d85bc8daec8424af978956301ee70451ff8ba73b4"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/report.py",
+        "sha256": "f1836c337b88e90dc596b16d85bc8daec8424af978956301ee70451ff8ba73b4",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/resources.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/resources.py",
+          "sha256": "3adf7b776ae93c8b2dc1214f51857c161490e64abd0142f5018194a7425c23f0"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/resources.py",
+        "sha256": "3adf7b776ae93c8b2dc1214f51857c161490e64abd0142f5018194a7425c23f0",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/runner.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/runner.py",
+          "sha256": "95a04ee008c817fd392befebc4c8b80c6000f86858309a302a545629437ec435"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/runner.py",
+        "sha256": "95a04ee008c817fd392befebc4c8b80c6000f86858309a302a545629437ec435",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/selection.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/selection.py",
+          "sha256": "c47132bd266127e0200dd0e02ec422ec30756c102ae6b8cc3f41bf19f9c502ab"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/selection.py",
+        "sha256": "c47132bd266127e0200dd0e02ec422ec30756c102ae6b8cc3f41bf19f9c502ab",
+        "unavailable_reason": null
+      },
+      "benchmark/evolvegcn_h_comparison/stages.py": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/evolvegcn_h_comparison/stages.py",
+          "sha256": "8c304bf2a6f82fb576d0eda0d6d743991654709ef94b65743dac2c43f13e5e84"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/evolvegcn_h_comparison/stages.py",
+        "sha256": "8c304bf2a6f82fb576d0eda0d6d743991654709ef94b65743dac2c43f13e5e84",
+        "unavailable_reason": null
+      },
+      "benchmark/graph_method/models/evolvegcnh.py": {
+        "content_saved": "code-untracked/benchmark/graph_method/models/evolvegcnh.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/graph_method/models/evolvegcnh.py",
+          "sha256": "08fba1c5096ac6d74132b6856b838f1b8a964197264eed761b941d3b0764d92c"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/graph_method/models/evolvegcnh.py",
+        "sha256": "0f9622d64dd53018096c494ce0a17f986cc5f91c64ab7acce63bbd7ba080d5fe",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/artifacts.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/artifacts.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/artifacts.py",
+          "sha256": "102ced0ef2ac276cbccb26876a874dec8ac04d5649184be90e38c88ecf52ca86"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/artifacts.py",
+        "sha256": "82622865b80ea6a7b3b6e1694c0faa2d76b46d1857d5f0740392e451a5c168f6",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/baselines.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/baselines.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/baselines.py",
+          "sha256": "90030ee66ddd71ef18677dc6195fde06ae3574b6298b5ac070a977372e5d293a"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/baselines.py",
+        "sha256": "baf74b772c39dda9d018e85452e7828d26a2bde8bc8f37472fa6fca51982f8d9",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/data.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/data.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/data.py",
+          "sha256": "43d400c67e557d8750858abacfb7b0adaa656a1721de042a532c8084e95a7d98"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/data.py",
+        "sha256": "f22a2608bd5c833fe7f6a29d1b7b6ad0864410426f0faa0ea191dbc33f60661c",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/metrics.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/metrics.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/metrics.py",
+          "sha256": "476040954e611cafeb05eea71731cd43209ef7601455999f6772c0e21ebf127c"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/metrics.py",
+        "sha256": "b17ee51ca49fed1647260ca85b0b91c2778578380ec3f345a58ae9897ff7781c",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/protocol.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/protocol.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/protocol.py",
+          "sha256": "07d026f3ff921e2584933d2b410b647de5e12d3965c8bcaebb287ca09ed3e2bd"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/protocol.py",
+        "sha256": "03a32990d990c9640f2d133b47ac11e95e3131618fca187ae3d8cc8355cb60b1",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "benchmark/nograph_baseline/ridge.py": {
+        "content_saved": "code-untracked/benchmark/nograph_baseline/ridge.py",
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "benchmark/nograph_baseline/ridge.py",
+          "sha256": "663c78c60792b696cb08380256a4b098aadb5df1021aca4a7433a8e06437cd5e"
+        },
+        "git_status": "modified",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "benchmark/nograph_baseline/ridge.py",
+        "sha256": "de39b94636bded57b43f203caaefb0167ed5615f850628244ee3a55def509704",
+        "unavailable_reason": "working-tree bytes differ from the recorded commit despite a clean Git status"
+      },
+      "research/phases/P02/protocol-t008-evolvegcn-h.md": {
+        "content_saved": null,
+        "git_reference": {
+          "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+          "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+          "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+        },
+        "git_status": "committed_clean",
+        "outside_repository": false,
+        "patch_path": null,
+        "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+        "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c",
+        "unavailable_reason": null
+      }
+    },
+    "generated": "2026-12-14T13:53:13+08:00",
+    "identity_available": true,
+    "patch_bytes": 1010,
+    "patch_errors": {},
+    "patch_path": "git-diff.patch",
+    "patch_unusable_paths": [
+      "benchmark/graph_method/models/evolvegcnh.py",
+      "benchmark/nograph_baseline/artifacts.py",
+      "benchmark/nograph_baseline/baselines.py",
+      "benchmark/nograph_baseline/data.py",
+      "benchmark/nograph_baseline/metrics.py",
+      "benchmark/nograph_baseline/protocol.py",
+      "benchmark/nograph_baseline/ridge.py"
+    ],
+    "policy": "P01-records-v2",
+    "protocol": {
+      "content_saved": null,
+      "git_reference": {
+        "commit": "c2045e6754efcb6bd6ae7f6c5cdd8e25f7d0b8ea",
+        "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+        "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c"
+      },
+      "git_status": "committed_clean",
+      "outside_repository": false,
+      "patch_path": null,
+      "path": "research/phases/P02/protocol-t008-evolvegcn-h.md",
+      "sha256": "ea733b1d278c59b5de0a6e9d4aadf5978de0b54025a9064ff2f90ef95b6bd38c",
+      "unavailable_reason": null
+    },
+    "runtime_scope": [
+      "benchmark/evolvegcn_h_comparison/__init__.py",
+      "benchmark/evolvegcn_h_comparison/__main__.py",
+      "benchmark/evolvegcn_h_comparison/artifacts.py",
+      "benchmark/evolvegcn_h_comparison/checkpoints.py",
+      "benchmark/evolvegcn_h_comparison/checks.py",
+      "benchmark/evolvegcn_h_comparison/cli.py",
+      "benchmark/evolvegcn_h_comparison/data.py",
+      "benchmark/evolvegcn_h_comparison/diagnostics.py",
+      "benchmark/evolvegcn_h_comparison/engine.py",
+      "benchmark/evolvegcn_h_comparison/graph.py",
+      "benchmark/evolvegcn_h_comparison/model.py",
+      "benchmark/evolvegcn_h_comparison/plan.py",
+      "benchmark/evolvegcn_h_comparison/protocol.py",
+      "benchmark/evolvegcn_h_comparison/recovery.py",
+      "benchmark/evolvegcn_h_comparison/report.py",
+      "benchmark/evolvegcn_h_comparison/resources.py",
+      "benchmark/evolvegcn_h_comparison/runner.py",
+      "benchmark/evolvegcn_h_comparison/selection.py",
+      "benchmark/evolvegcn_h_comparison/stages.py",
+      "benchmark/graph_method/models/evolvegcnh.py",
+      "benchmark/nograph_baseline/artifacts.py",
+      "benchmark/nograph_baseline/baselines.py",
+      "benchmark/nograph_baseline/data.py",
+      "benchmark/nograph_baseline/metrics.py",
+      "benchmark/nograph_baseline/protocol.py",
+      "benchmark/nograph_baseline/ridge.py",
+      "research/phases/P02/protocol-t008-evolvegcn-h.md"
+    ],
+    "scoped_dirty": true,
+    "unrecoverable_paths": [],
+    "whole_repository_dirty": true
+  }
+}

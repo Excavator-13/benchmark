@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scientific_version": "P2-effective-training-L6-H3-v6-t008-lstm",
+  "dataset": "r0",
+  "mode": "count",
+  "model": "LSTM",
+  "learning_rates": [0.001, 0.003],
+  "tiers": [
+    {
+      "id": "400",
+      "epochs": 400,
+      "diagnostic_epochs": [10, 50, 100, 200, 300, 320, 400],
+      "tail_start_epoch": 320,
+      "tail_end_epoch": 400
+    }
+  ]
+}

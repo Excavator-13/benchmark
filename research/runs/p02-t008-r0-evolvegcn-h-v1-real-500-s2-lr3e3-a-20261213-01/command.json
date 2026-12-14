@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "fit",
+    "--plan",
+    "research/phases/P02/t008-r0-evolvegcn-h-v1-cuda.json",
+    "--tier",
+    "500",
+    "--purpose",
+    "formal",
+    "--device",
+    "cuda",
+    "--seed",
+    "2",
+    "--lr",
+    "0.003",
+    "--repeat-role",
+    "a",
+    "--graph-mode",
+    "real",
+    "--batch-id",
+    "p02-t008-evolvegcn-h-v1-20261211-01",
+    "--ledger",
+    "research/reports/p02-t008-evolvegcn-h-execution-20261211-01/ledger.json",
+    "--output-dir",
+    "research/runs/p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-a-20261213-01"
+  ],
+  "created": "2026-12-13T18:56:38+08:00",
+  "cwd": "D:\\benchmark",
+  "module": "benchmark.evolvegcn_h_comparison",
+  "python": "D:\\venvs\\benchmark-t008\\Scripts\\python.exe"
+}
