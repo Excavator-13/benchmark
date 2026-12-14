@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "select",
+    "--purpose",
+    "formal",
+    "--batch-id",
+    "p02-t008-evolvegcn-h-v1-20261211-01",
+    "--ledger",
+    "research/reports/p02-t008-evolvegcn-h-execution-20261211-01/ledger.json",
+    "--candidates",
+    "research/runs/p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261213-01",
+    "research/runs/p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261213-01",
+    "research/runs/p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261213-01",
+    "--output-dir",
+    "research/runs/p02-t008-r0-evolvegcn-h-v1-real-500-select-20261213-01"
+  ],
+  "created": "2026-12-13T18:51:53+08:00",
+  "cwd": "D:\\benchmark",
+  "module": "benchmark.evolvegcn_h_comparison",
+  "python": "D:\\venvs\\benchmark-t008\\Scripts\\python.exe"
+}

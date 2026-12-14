@@ -1,0 +1,137 @@
+{
+  "batch_id": "p02-t008-evolvegcn-h-v1-20261211-01",
+  "created": "2026-12-12T20:05:42+08:00",
+  "debit_registry": [],
+  "entries": [
+    {
+      "execution_id": "run_preflight:1e5f1d165253",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-12T20:05:42+08:00",
+      "run_id": "run_preflight",
+      "seconds": 0.15600000001722947,
+      "status": "failed"
+    },
+    {
+      "execution_id": "run_preflight:ce7bf64f8a56",
+      "kind": "measured",
+      "note": "stage run_preflight",
+      "recorded": "2026-12-13T18:39:20+08:00",
+      "run_id": "run_preflight",
+      "seconds": 18.09399999998277,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261213-01:cf991e69",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.001 epochs=500",
+      "recorded": "2026-12-13T18:43:27+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e3-a-20261213-01",
+      "seconds": 182.90599999995902,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261213-01:cc7b4013",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:47:09+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-a-20261213-01",
+      "seconds": 165.18800000002375,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261213-01:196dfada",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.01 epochs=500",
+      "recorded": "2026-12-13T18:50:55+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr1e2-a-20261213-01",
+      "seconds": 178.04699999996228,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_select:8f2f2f53edb0",
+      "kind": "measured",
+      "note": "stage run_select",
+      "recorded": "2026-12-13T18:51:53+08:00",
+      "run_id": "run_select",
+      "seconds": 0.10999999998603016,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-a-20261213-01:e561088c",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:55:40+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-a-20261213-01",
+      "seconds": 179.93799999996554,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-a-20261213-01:f4b047e6",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.003 epochs=500",
+      "recorded": "2026-12-13T18:59:19+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-a-20261213-01",
+      "seconds": 161.10899999999674,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_stage:0a1d0806be24",
+      "kind": "measured",
+      "note": "stage run_stage",
+      "recorded": "2026-12-13T19:00:01+08:00",
+      "run_id": "run_stage",
+      "seconds": 0.14100000000325963,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-b-20261214-01:53a28894",
+      "kind": "measured",
+      "note": "fit seed=0 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:11:38+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s0-lr3e3-b-20261214-01",
+      "seconds": 62.04700000002049,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-b-20261214-01:540fb29f",
+      "kind": "measured",
+      "note": "fit seed=1 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:15:21+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s1-lr3e3-b-20261214-01",
+      "seconds": 65.01600000000326,
+      "status": "completed"
+    },
+    {
+      "execution_id": "fit:p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-b-20261214-01:02f72f17",
+      "kind": "measured",
+      "note": "fit seed=2 lr=0.003 epochs=500",
+      "recorded": "2026-12-14T12:17:08+08:00",
+      "run_id": "p02-t008-r0-evolvegcn-h-v1-real-500-s2-lr3e3-b-20261214-01",
+      "seconds": 63.84299999999348,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_diagnose:7a08f13dc2b0",
+      "kind": "measured",
+      "note": "stage run_diagnose",
+      "recorded": "2026-12-14T12:17:54+08:00",
+      "run_id": "run_diagnose",
+      "seconds": 0.5779999999795109,
+      "status": "completed"
+    },
+    {
+      "execution_id": "run_report:5d3ac48d5ee8",
+      "kind": "measured",
+      "note": "stage run_report",
+      "recorded": "2026-12-14T12:18:49+08:00",
+      "run_id": "run_report",
+      "seconds": 8.53200000000652,
+      "status": "completed"
+    }
+  ],
+  "ledger_id": "72d096f89af24808b55d09d4303c137f",
+  "limit_seconds": 43200,
+  "updated": "2026-12-14T12:18:49+08:00",
+  "version": 1
+}
