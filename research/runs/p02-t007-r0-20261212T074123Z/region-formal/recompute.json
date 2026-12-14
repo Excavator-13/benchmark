@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-13T19:18:48+0800",
+  "dataset": "region",
+  "differences": {},
+  "kind": "t007-recompute",
+  "model_access": false,
+  "problems": [],
+  "raw_data_access": false,
+  "recomputed_report_id": "95f38dd51391d79fcbbf86956a5c0510c927899858b2537456627bf80106c1ff",
+  "saved_report_id": "95f38dd51391d79fcbbf86956a5c0510c927899858b2537456627bf80106c1ff",
+  "scientific_version": "P2-published-graph-L6-H3-v1",
+  "status": "pass"
+}

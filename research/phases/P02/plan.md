@@ -2,7 +2,7 @@
 
 所属阶段：P02。生效日期：2026-10-18（P01-T008 完成时建立）。
 更新时间：2026-12-14，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
-当前安排：T006 三粒度 GRU 自身历史基线、T009 首批职业子类共享图及 P02-T008（LSTM r0 收口与 r0/region/r1 三粒度 EvolveGCN-H 跨架构比较）均已完成研究侧验收（[D055](../../decisions.md#d055-p02-t008-研究侧整体验收与跨架构比较收口)）。下一步待授权推进 T007（发布图对照与固定融合强度，按 §4.3 准备）。
+当前安排：按 [D060](../../decisions.md#d060-t007-范围与图消融优先级) 优先准备 T012 的 r0 图消融，见[当前状态](../../state.md)。
 科学协议：原始骨架沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 和 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围)。T006 [v1](protocol.md) 对应历史首块，[v2](protocol-v2.md) 修订首块预算，[v3](protocol-v3.md) 冻结 r0 的 400 轮块，[v4](protocol-v4-region.md) 规定 region CPU 的分档预算，[v5](protocol-v5-parametric-gru.md) 定义 r0、region、r1 参数化 GRU 训练族，实际覆盖 region 和 r1 的 CUDA 执行。T008 采用 [v6 LSTM 协议](protocol-v6-t008-lstm.md)（`P2-effective-training-L6-H3-v6-t008-lstm`）与 [EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)（`P2-t008-evolvegcn-h-L6-H3-v1`）。各运行按原冻结版本解释，评价边界和适用范围见 §4。
 
 ## 1. 本阶段回答什么
@@ -42,13 +42,16 @@ D037 将后续范围扩展为：先建立有效的时序学习，再检验发布
 | --- | --- | --- | --- | --- | --- |
 | P02-T005 | 新训练条件与成本方案 | done | T004 | 明确 GRU/LSTM 的训练有效性检查、尺度／优化／更新预算候选、统一选模与搜索边界、三数据组开发顺序、设备／时间／内存上限及异常停止条件；给出协议兼容性和所需实现范围，形成后续可执行的条件方案 | [方案报告](../../reports/p02-t005-20261107-01/report.md)、[新协议](protocol.md)、[D038](../../decisions.md#d038-t005-新训练条件与成本方案) |
 | P02-T006 | 多粒度 GRU 自身历史基线 | done | T005 | 按接受的版本化协议逐块完成r0、region、r1 三组 count 数据的 GRU 的有限选择、学习有效性判定、同条件 a/b 重复和适用的四窗口测试／可重算证据，经研究侧验收；未通过块按协议停止并保留诊断，不以软件 PASS 代替任务完成 | [v1 首块执行](../../reports/p02-t006-execution-20261108-01/report.md)、[v1 软件收尾](../../reports/p02-t006-software-closeout-20261108-01/report.md)、[v2 readiness 诊断](../../reports/p02-t006-v2-diagnosis-20261128-01/report.md)、[D041](../../decisions.md#d041-t006-v2-预算末段失败后的固定预算跟进候选)、[v3 软件验收与独立验证](../../reports/p02-t006-software-closeout-20261129-01/report.md)、[v3 r0/GRU 执行与测试报告](../../reports/p02-t006-v3-r0-gru-20261129-01/report.md)、[v4 region 首候选执行](../../reports/p02-t006-region-gru-v4-execution-20261202-01/report.md)、[v5 region GPU 执行与测试报告](../../reports/p02-t006-region-gru-v5-cuda-20261203-01/report.md)、[诊断摘要软件就绪验收](../../reports/p02-t006-diagnostics-identity-closeout-20261204-01/report.md)、[D046 参数化协议](../../decisions.md#d046-t006-参数化训练族与同配置延长)、[v5 r1 GPU 执行与研究侧验收](../../reports/p02-t006-r1-gru-v5-cuda-preflight-20261204-01/report.md) |
-| P02-T007 | 发布图对照与固定融合强度 | todo | T006 | 在有效 GRU 条件下完成自身／真实／保度打乱对照及少量预定 alpha（含 0、1）；同条件独立训练、配对 seeds、验证选配置，按 §4.3 和 §5 报告总体和固定分组收益，判断是否有进入自适应融合的依据 | [T006 基线与覆盖补查](../../analyses/p02-t006-baseline-followup-20261205-01/report.md)，图对照待执行 |
-| P02-T008 | EvolveGCN-H 粒度扩展与架构比较 | done | T006 | 补充市场 r0 与职业大类 r1，核对既有地区证据的可比性；在可比条件下比较 LastValue、Ridge、GRU、EvolveGCN-H；LSTM 先在 r0 与 GRU 配对，按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 的验证条件决定是否扩展，公开各模型训练／搜索成本；任何架构图增益主张须有其内部去图／打乱等受控证据 | [D053](../../decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托)、[D054](../../decisions.md#d054-p02-t008-lstm-参照在-r0-手动收口)、[D055](../../decisions.md#d055-p02-t008-研究侧整体验收与跨架构比较收口)、[v6 LSTM 协议](protocol-v6-t008-lstm.md)、[r0 LSTM 计划](t008-r0-lstm-v6-cuda.json)、[v6 LSTM 软件就绪验收](../../reports/p02-t008-lstm-software-closeout-20261210-01/report.md)、[r0/LSTM 执行与 D043 判定](../../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)、[EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)、[EvolveGCN-H 绑定](protocol-t008-evolvegcn-h.binding.json)、[r0](t008-r0-evolvegcn-h-v1-cuda.json)/[region](t008-region-evolvegcn-h-v1-cuda.json)/[r1](t008-r1-evolvegcn-h-v1-cuda.json) 计划、[EvolveGCN-H 软件就绪验收](../../reports/p02-t008-evolvegcn-h-software-closeout-20261212-01/report.md)、[r0/EvolveGCN-H 执行报告](../../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)、[region/EvolveGCN-H 执行报告](../../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1/EvolveGCN-H 执行报告](../../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)、[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md) |
+| P02-T007 | 发布图对照与固定融合强度 | done | T006 | 在 r0 和 Region 的有效 GRU 条件下完成自身／真实／保度打乱对照及预定 alpha；同条件独立训练与重复、配对 seeds、验证选配置，按 §4.3 和 §5 报告总体和固定分组收益，判断是否有进入自适应融合的依据 | [D060](../../decisions.md#d060-t007-范围与图消融优先级)、[两粒度验收依据](../../runs/p02-t007-r0-20261212T074123Z/summary.md)、[比较协议](t007-published-graph-protocol.md)、[T006 基线与覆盖补查](../../analyses/p02-t006-baseline-followup-20261205-01/report.md) |
+| P02-T008 | EvolveGCN-H 粒度扩展与架构比较 | done | T006 | 补充市场 r0 与职业大类 r1，核对既有地区证据的可比性；在可比条件下比较 LastValue、Ridge、GRU、EvolveGCN-H；LSTM 先在 r0 与 GRU 配对，按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 的验证条件决定是否扩展，公开各模型训练／搜索成本；任何架构图增益主张须有其内部去图／打乱等受控证据 | [D062](../../decisions.md#d062-p02-t008-架构比较协议与首批-lstm-软件委托)、[D063](../../decisions.md#d063-p02-t008-lstm-参照在-r0-手动收口)、[D064](../../decisions.md#d064-p02-t008-研究侧整体验收与跨架构比较收口)、[v6 LSTM 协议](protocol-v6-t008-lstm.md)、[r0 LSTM 计划](t008-r0-lstm-v6-cuda.json)、[v6 LSTM 软件就绪验收](../../reports/p02-t008-lstm-software-closeout-20261210-01/report.md)、[r0/LSTM 执行与 D043 判定](../../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)、[EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)、[EvolveGCN-H 绑定](protocol-t008-evolvegcn-h.binding.json)、[r0](t008-r0-evolvegcn-h-v1-cuda.json)/[region](t008-region-evolvegcn-h-v1-cuda.json)/[r1](t008-r1-evolvegcn-h-v1-cuda.json) 计划、[EvolveGCN-H 软件就绪验收](../../reports/p02-t008-evolvegcn-h-software-closeout-20261212-01/report.md)、[r0/EvolveGCN-H 执行报告](../../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)、[region/EvolveGCN-H 执行报告](../../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1/EvolveGCN-H 执行报告](../../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)、[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md) |
 | P02-T009 | 跨粒度技能关系构造与审计 | done | T005 | 按首批职业子类共享图协议完成软件就绪接受、真实源与目标身份预检、构图及结构／趋势／成本审计，经研究侧接受后冻结少量待比较图；保留完整节点和时间边界，不以有行代替实际需求 | [构图协议](t009-graph-protocol.md)、[软件回收核对](../../reports/p02-t009-software-acceptance-20261107-01/report.md)、[真实图审计与冻结身份](../../reports/p02-t009-20261107-01/report.md)、[保存产物检查](../../reports/p02-t009-20261107-01/check.json)、[D051](../../decisions.md#d051-t009-真实图审计与首批候选冻结)；冻结 cosine，Jaccard 平分限制及暂不冻结理由见报告，无预测收益结论 |
-| P02-T010 | 新关系图的独立价值与互补性 | todo | T007、T009 | 用有效时序骨架比较自身、发布图、新图及相应打乱对照；需要时加入直接输入场景分布的无图对照。先判定新图独立价值，再依据证据开展新旧图融合或记录不进入融合的理由；报告各自收益、代价与信息来源 | 待执行 |
-| P02-T011 | 阶段汇总与方法阶段范围决定 | todo | T007、T008、T010 | 逐项关联证据、条件兼容性、成本与主张边界；依据 §5 决定进入 P03 的具体模块／节点范围，或调整／收敛路线，完成研究侧阶段验收 | 待执行 |
+| P02-T010 | 新关系图的独立价值与互补性 | todo | T007、T009、T012 | 用有效时序骨架比较自身、发布图、新图及相应打乱对照；需要时加入直接输入场景分布的无图对照。先判定新图独立价值，再依据证据开展新旧图融合或记录不进入融合的理由；报告各自收益、代价与信息来源 | 待执行 |
+| P02-T011 | 阶段汇总与方法阶段范围决定 | todo | T007、T008、T010、T012 | 逐项关联证据、条件兼容性、成本与主张边界；依据 §5 决定进入 P03 的具体模块／节点范围，或调整／收敛路线，完成研究侧阶段验收 | 待执行 |
+| P02-T012 | EvolveGCN-H 图消融 | todo | T007 | 先在 r0 上保留 TopK 与权重演化，按匹配训练条件、配对 seeds 和统一验证选模规则独立训练仅自环、真实发布图、保度打乱图，分别判断沿边传播与具体连边的贡献 | [D056](../../decisions.md#d056-evolvegcnh-图消融独立任务候选)、[D060](../../decisions.md#d060-t007-范围与图消融优先级) |
 
-T006、T008 与 T009 均已验收完成（T008 见 [D054](../../decisions.md#d054-p02-t008-lstm-参照在-r0-手动收口) 与 [D055](../../decisions.md#d055-p02-t008-研究侧整体验收与跨架构比较收口)）；下一步可按 §4.3 推进 T007，T010 等待 T007 发布图对照证据并按 §4.4 核对所选目标上的共享图映射。T007 的结果允许为零收益或负收益。
+T012 验收后，结合消融结果确定 T010 的架构和投入范围，并按 §4.4 核对共享图映射。即使发布图无收益，仍须独立检验新图。
+
+T012 的训练预算与评价细则待确定。
 
 ## 4. 条件身份与冻结边界
 
@@ -78,10 +81,14 @@ T006、T008 与 T009 均已验收完成（T008 见 [D054](../../decisions.md#d05
 
 ### 4.3 T007 基线误差与覆盖对照
 
-- 按 D048，在同一四窗口、节点、预测步长和训练期掩码上并列自身、真实、打乱图与 LastValue/Ridge，报告原始单位 MAE、MSE/RMSE、相对简单基线的差值及活动度分解。结果表同时列明训练损失、验证选模指标、主评价指标与推进门槛。图增益仍按 §5 的受控对照判断。[D048](../../decisions.md#d048-t006-基线补查与-t007-发布图覆盖口径) · [跨任务指标表与四窗口基线](../../analyses/p02-t006-baseline-followup-20261205-01/report.md)
-- 启动前用图源 SHA-256 和规范节点顺序核对 r0、region、r1 的覆盖掩码。在所有方法中复用同一掩码，报告有／无非自环邻居的节点和预测元素数、占比、误差。缺失证据登记为未知。按 D015 披露发布图构建截止时间未知，主张限定于固定评测期。[覆盖映射与掩码](../../analyses/p02-t006-baseline-followup-20261205-01/report.md#发布图邻居覆盖) · [D015](../../decisions.md#d015-发布图使用范围与重建时机)
+正式比较的训练条件、融合强度、选模、配对矩阵及成本门见 [T007 补充协议](t007-published-graph-protocol.md)。软件就绪依据见 [D054](../../decisions.md#d054-t007-软件就绪验收与委托回收)，r0 实测与恢复位置见[运行摘要](../../runs/p02-t007-r0-20261212T074123Z/summary.md)。
 
-- 正式运行前接入 r1 发布图和覆盖掩码。现有 r1 证据来自离线补查，旧图骨架尚未接受 r1，时序报告的原图和掩码入口也需支持 r1 规范节点键。用已保存证据核对正式入口的图源和节点顺序。
+Region 成本采样的跨粒度准入修订已按 [D057](../../decisions.md#d057-t007-跨粒度环境可比性候选)完成[软件就绪验收](../../decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)。
+
+- 按 D048，在同一四窗口、节点、预测步长和训练期掩码上并列自身、真实、打乱图与 LastValue/Ridge，报告原始单位 MAE、MSE/RMSE、相对简单基线的差值及活动度分解。结果表同时列明训练损失、验证选模指标、主评价指标与推进门槛。图增益仍按 §5 的受控对照判断。[D048](../../decisions.md#d048-t006-基线补查与-t007-发布图覆盖口径) · [跨任务指标表与四窗口基线](../../analyses/p02-t006-baseline-followup-20261205-01/report.md)
+- 启动前用图源 SHA-256 和规范节点顺序核对 r0、Region 的覆盖掩码。在所有方法中复用同一掩码，报告有／无非自环邻居的节点和预测元素数、占比、误差。缺失证据登记为未知。按 D015 披露发布图构建截止时间未知，主张限定于固定评测期。[覆盖映射与掩码](../../analyses/p02-t006-baseline-followup-20261205-01/report.md#发布图邻居覆盖) · [D015](../../decisions.md#d015-发布图使用范围与重建时机)
+
+- 按 [D060](../../decisions.md#d060-t007-范围与图消融优先级) 取消本轮 r1 正式接入与运行。r1 仅有离线基线及覆盖证据。
 
 ### 4.4 T010 共享图适用边界
 
@@ -94,13 +101,13 @@ T006、T008 与 T009 均已验收完成（T008 见 [D054](../../decisions.md#d05
 
 D037 后续比较继续遵守该边界：固定融合强度、架构比较和新关系检验属于 P02 的证据建立；跨模型排名不等于图增益，新关系增加的信息也不自动归因于图传播。对真实图与打乱对照比较时使用相同的融合与训练／选择规则。只有新图的独立价值已检验后才考虑融合；复杂门控与边选择进入 P03 前仍需收益证据和明确范围决定。
 
-阶段完成条件：T005–T010 按各自判据交付证据并经研究侧接受，T011 完成综合判断及下一阶段／收敛范围决定；阶段完成不以必须出现正收益为条件。未完成任务如需延期或取消，须保留身份并记录决定，不能以删任务宣称完成。
+阶段完成条件：T005–T010 和 T012 按各自判据交付证据并经研究侧接受，T011 完成综合判断及下一阶段／收敛范围决定；阶段完成不以必须出现正收益为条件。未完成任务如需延期或取消，须保留身份并记录决定，不能以删任务宣称完成。
 
 ## 6. 记录与保存
 
 正式 run 使用 `research/runs/<run-id>/`，记录要求按协议 §6.1；检查报告放 `research/reports/`；阶段分析放 `research/analyses/`。实现委托登记在 [DELEGATION](../../../DELEGATION.md)，研究侧不代跑 OpenSpec。
 
-需要新增／修改软件时使用现有 OpenSpec 工作流，并仅在真正启动时由研究侧登记委托；独立验证 PASS 是软件研究侧验收的证据，不代表实验或阶段已完成。本次仅修订研究记录，无新增委托、实现、训练或封存、commit／push；保存事实仍以归档索引和 Git 历史为准。
+需要新增／修改软件时使用现有 OpenSpec 工作流，并仅在真正启动时由研究侧登记委托；独立验证 PASS 是软件研究侧验收的证据，不代表实验或阶段已完成。保存事实以归档索引和 Git 历史为准。
 
 ## 7. 计划修订
 
@@ -191,13 +198,20 @@ D037 后续比较继续遵守该边界：固定融合强度、架构比较和新
 
 - 2026-12-05：合并两条研究分支，保留 T006 与 T009 各自的验收和证据。按用户澄清更新 D044 的预测粒度范围，登记 T010 的共享图适用边界（§4.4）。
 
-- 2026-12-10（[D053](../../decisions.md#d053-p02-t008-架构比较协议与首批-lstm-软件委托)）：按用户确认定稿 T008 两份协议（[v6 LSTM 协议](protocol-v6-t008-lstm.md)含 D043 事前 5% 收束门槛及冻结绑定，[EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)确立新旧口径分列与按需触发去图/打乱对照规则），并完成本机 `RTX 4060 Laptop GPU` 独立 CUDA 环境（`D:\venvs\benchmark-t008`）冒烟就绪。登记首批软件委托 `extend-effective-temporal-lstm-t008` 为 `open`（预规划 `add-t008-evolvegcn-h-comparison` 待其关闭后再登记）。T008 保持 `todo`，尚未修改源码、启动训练、封存或 commit/push。
+- 2026-12-10（[D062](../../decisions.md#d062-p02-t008-架构比较协议与首批-lstm-软件委托)）：按用户确认定稿 T008 两份协议（[v6 LSTM 协议](protocol-v6-t008-lstm.md)含 D043 事前 5% 收束门槛及冻结绑定，[EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)确立新旧口径分列与按需触发去图/打乱对照规则），并完成本机 `RTX 4060 Laptop GPU` 独立 CUDA 环境（`D:\venvs\benchmark-t008`）冒烟就绪。登记首批软件委托 `extend-effective-temporal-lstm-t008` 为 `open`（预规划 `add-t008-evolvegcn-h-comparison` 待其关闭后再登记）。T008 保持 `todo`，尚未修改源码、启动训练、封存或 commit/push。
 - 2026-12-10（委托回收）：`extend-effective-temporal-lstm-t008` 已同步主规格并归档独立 PASS，研究侧核对 2,745 项验证快照及主规格差异后接受 `v6` LSTM 软件就绪并关闭委托（[DELEGATION](../../../DELEGATION.md) → `closed`）。T008 保持 `todo`，尚未启动正式训练、未创建真实 T008 账本、未改动历史证据、未封存或 commit/push，下一步待授权启动 `r0/count/LSTM` 正式预检与执行。[软件就绪验收](../../reports/p02-t008-lstm-software-closeout-20261210-01/report.md)
-- 2026-12-11（`r0/count/LSTM` 正式执行与 [D054](../../decisions.md#d054-p02-t008-lstm-参照在-r0-手动收口) 收口）：按 `v6` 协议与 `RTX 4060` CUDA 环境完成 `r0/count/LSTM` 400 轮档 7 条拟合、readiness 诊断、四窗口测试与 saved-only 复算，T008 → `in_progress`。D043 对照显示均值验证 MSE 改善 `+3.38%`、中位数改善 `+8.26%`（超过 5% 阈值），但 LSTM 跨 seed 方差大且验证/测试 MAE 略弱于 GRU；用户按 D054 决定在 `r0` 手动收口，不再扩展 `LSTM` 至 `region`/`r1`，下一步筹备并登记第二条委托 `add-t008-evolvegcn-h-comparison`。随本次授权本地提交保存（提交身份由 Git 历史追溯），未推送或封存。[r0/LSTM 执行与 D043 判定](../../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)
-- 2026-12-11（登记 `EvolveGCN-H` 软件委托）：冻结 [EvolveGCN-H 协议绑定](protocol-t008-evolvegcn-h.binding.json) 与 `r0`/`region`/`r1` 三份 500 轮初始计划（`t008-{r0,region,r1}-evolvegcn-h-v1-cuda.json`），在 [DELEGATION](../../../DELEGATION.md) 登记第二条在途软件委托 `add-t008-evolvegcn-h-comparison`（`open`）。尚未修改源码、启动 EvolveGCN-H 训练或执行 commit/push/封存。
+- 2026-12-11（D053）：冻结 [T007 发布图补充协议](t007-published-graph-protocol.md)，将组内公平对照、验证选择、重复与成本门落实为正式入口的研究输入。等待软件提案与后续运行。
+- 2026-12-11（`r0/count/LSTM` 正式执行与 [D063](../../decisions.md#d063-p02-t008-lstm-参照在-r0-手动收口) 收口）：按 `v6` 协议与 `RTX 4060` CUDA 环境完成 `r0/count/LSTM` 400 轮档 7 条拟合、readiness 诊断、四窗口测试与 saved-only 复算，T008 → `in_progress`。D043 对照显示均值验证 MSE 改善 `+3.38%`、中位数改善 `+8.26%`（超过 5% 阈值），但 LSTM 跨 seed 方差大且验证/测试 MAE 略弱于 GRU；用户按 D063 决定在 `r0` 手动收口，不再扩展 `LSTM` 至 `region`/`r1`，下一步筹备并登记第二条委托 `add-t008-evolvegcn-h-comparison`。随本次授权本地提交保存（提交身份由 Git 历史追溯），未推送或封存。[r0/LSTM 执行与 D043 判定](../../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)
+- 2026-12-12（D054）：接受 T007 软件就绪并回收委托。实测待启动，T007 保持 `todo`。
+- 2026-12-12：按用户授权启动真实 r0，T007 → `in_progress`。成本准入通过，停止在三条 10 轮样本结束处。[运行摘要](../../runs/p02-t007-r0-20261212T074123Z/summary.md)
+- 2026-12-12（D055）：r0 对照完成研究侧验收，T007 继续 `in_progress`。见 [r0 研究侧验收](../../decisions.md#d055-t007-r0-研究侧验收)。
 - 2026-12-12（`EvolveGCN-H` 委托回收）：`add-t008-evolvegcn-h-comparison` 已同步主规格并归档独立 PASS，研究侧核对 1,001 项验证快照及主规格 8 项需求后接受 `EvolveGCN-H` 软件就绪并关闭委托（[DELEGATION](../../../DELEGATION.md) → `closed`）。`P02-T008` 保持 `in_progress`，尚未启动 EvolveGCN-H 正式实验或创建真实账本，下一步待授权依次启动 `r0`、`region`、`r1` 真实发布图正式预检与拟合；随本次授权本地提交保存（提交身份由 Git 历史追溯），未推送或封存。[软件就绪验收](../../reports/p02-t008-evolvegcn-h-software-closeout-20261212-01/report.md)
+- 2026-12-13（D058）：接受跨粒度准入修订的软件就绪并回收委托。T007 保持 `in_progress`，待原批次的 Region 重新预检和真实成本采样。[研究侧验收](../../decisions.md#d058-t007-跨粒度准入修订的软件就绪验收)
+- 2026-12-13（D059）：Region 正式对照完成研究侧验收。T007 保持 `in_progress`，r1 执行范围待决定。[研究侧验收](../../decisions.md#d059-t007-region-研究侧验收)
+- 2026-12-13（[D060](../../decisions.md#d060-t007-范围与图消融优先级)）：考虑预算及目标架构的证据需求，T007 按已验收的 r0 和 Region 范围转为 `done`，原协议和判定门槛不变。新增 T012，优先准备 r0 消融。
+- 2026-12-13（[D061](../../decisions.md#d061-图消融与阶段验收依赖)）：T010 和 T011 均增加 T012 为前置，阶段验收纳入目标架构的图消融证据。
 - 2026-12-14（`r0/count/EvolveGCNH` 真实图正式执行）：按 `P2-t008-evolvegcn-h-L6-H3-v1` 在本机 `RTX 4060` CUDA 环境下完成 `r0/count/EvolveGCNH`（`real`）500 轮档全部 7 步正式流程：预检、三学习率筛选并按验证原始单位 MSE 冻结 `lr=0.003`、3-seed `a/b` 拟合与完全一致重复性验证（`learning_ready=true`，账本 14 条实测共 `1,085.705s`）、四窗口正式测试评估（3-seed 集成总体 MAE `564.0001` / MSE `4,782,934.0821`）及 saved-only `recompute`（163 项 0 误差 `passed=true`）。`control_trigger` 检测验证 MSE 均值（`1,307,235.1780`）与中位数（`1,654,942.2430`）均远劣于 `r0/GRU`（`187,697.1127`，相对差距 `+596.46%` / `+781.71%`），故未触发 `no_edge`/`shuffled` 对照，明确不主张在 `r0` 存在图增益。`P02-T008` 保持 `in_progress`，下一步待用户确认是否先本地提交 `r0` 结果或继续开展 `region` 与 `r1` 正式实验；尚未 commit/push/封存。[r0/EvolveGCN-H 执行报告](../../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)
 - 2026-12-14（`r0` 提交及 `region/count/EvolveGCNH` 第 1–5 步与修复委托）：已将 `r0/count/EvolveGCNH` 产物与科研记录完成本地提交（`c2045e6`，未推送）。随后完成 `region/count/EvolveGCNH`（`real`，500 轮 CUDA）第 1–5 步：`preflight-region-01`（`16,345` 节点、`218,840` 条边、覆盖 `2,185` 节点 `13.37%`）、三学习率筛选冻结 `lr=0.01`（val MSE `31,591.6667`，MAE `37.9476`）、3-seed `a/b` 拟合（`seed 1/a` `20,047.5648`、`seed 2/a` `23,168.6136`）及完整 `diagnose`（`learning_ready=true`，`a/b` 差 `0.0`，`control_trigger.triggered=false`：相对 `region/GRU` `13,681.7169` 的均值/中位差距为 `+82.26%` / `+69.34%`）。第 6 步运行 `report` 时因 `benchmark/evolvegcn_h_comparison/data.py:442` 使用 `np.allclose(y_test_orig, targets, atol=1e-12, rtol=0.0)` 校验 `SharedRidge` 往返精度报错 `"SharedRidge test target layout does not match ReportArrays"` 受阻；只读核查确认系约 `1.8e4` 量级计数值在 `float64` 标准化/反标准化 1–2 ULP 舍入所致（`region` 最大绝对差 `3.64e-12`、超 `1e-12` 计 4 项，`r1` 最大 `3.64e-12`、超 `1e-12` 计 5 项，相对误差约 `2e-16`）。按方案 A 已在 [DELEGATION](../../../DELEGATION.md) 登记在途修复委托 `repair-evolvegcn-h-report-ridge-tolerance`（`open`），未修改源码、未启动 `r1`、`P02-T008` 保持 `in_progress`。
 - 2026-12-14（委托回收与 `region/count/EvolveGCNH` 完成）：`repair-evolvegcn-h-report-ridge-tolerance` 归档独立验证 PASS（`1,007` 项快照及 `data.py` 指纹 `953d764d...` 一致，主规格已同步），研究侧核对确认仅修改往返容差与清除冗余 `return` 死代码后回收并关闭委托（[DELEGATION](../../../DELEGATION.md) → `closed`）。随后复用已落盘的 `region` 拟合与诊断产物补跑四窗口正式 `report`（3-seed 集成测试总体 MAE `41.9293` / MSE `50,832.2005` / RMSE `225.4600`）与脱机 saved-only `recompute`（187 项 0 误差 `passed=true`），账本本块耗时 `682.641s`。明确不主张 `EvolveGCN-H` 在 `region` 存在图增益；`P02-T008` 保持 `in_progress`，接续推进 `r1/count/EvolveGCNH` 正式实验。[region/EvolveGCN-H 执行报告](../../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)
 - 2026-12-14（`r1/count/EvolveGCNH` 完成）：在本机 `RTX 4060` CUDA 环境下一次通过完成 `r1/count/EvolveGCNH`（`real`，500 轮）全部 7 步正式流程：`preflight-r1-01`（`32,690` 节点、`200,736` 条边、覆盖 `3,756` 节点 `11.49%`）、三学习率筛选冻结 `lr=0.01`（val MSE `15,895.7038`，MAE `17.5724`）、3-seed `a/b` 拟合与完全一致重复性验证（`learning_ready=true`，`a/b` 差 `0.0`，本块账本 13 条实测 `691.594s`；三粒度累计 `41` 条 `2,459.940 / 43,200.0s`）、四窗口正式评估（3-seed 集成测试总体 MAE `25.4242` / MSE `60,017.0808` / RMSE `244.9838`）及脱机 saved-only `recompute`（215 项 0 误差 `passed=true`）。`control_trigger` 检测验证 MSE 均值（`20,534.1829`）与中位数（`17,169.9768`）均劣于 `r1/GRU`（`12,793.6211`，相对差距 `+60.50%` / `+34.21%`），不触发 `no_edge`/`shuffled` 对照，明确不主张在 `r1` 存在图增益。`P02-T008` 保持 `in_progress`，待研究侧最终验收并随用户授权做本地提交。[r1/EvolveGCN-H 执行报告](../../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)
-- 2026-12-14（[D055](../../decisions.md#d055-p02-t008-研究侧整体验收与跨架构比较收口) 研究侧验收与收口）：对照本表完成判据、D053 与 D054 逐项复核，补齐[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md)（含验证期/四窗口测试期/覆盖分组对比、非负裁剪敏感性、`P01-T005` 历史原口径不可比对照与成本汇总），正式接受 `P02-T008` → `done`。随本次授权本地提交保存（身份由 Git 历史追溯），未推送远端或封存；后续可推进 T007。
+- 2026-12-14（[D064](../../decisions.md#d064-p02-t008-研究侧整体验收与跨架构比较收口) 研究侧验收与收口）：对照本表完成判据、D062 与 D063 逐项复核，补齐[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md)（含验证期/四窗口测试期/覆盖分组对比、非负裁剪敏感性、`P01-T005` 历史原口径不可比对照与成本汇总），正式接受 `P02-T008` → `done`。随本次授权本地提交保存（身份由 Git 历史追溯），未推送远端或封存；后续可推进 T007。

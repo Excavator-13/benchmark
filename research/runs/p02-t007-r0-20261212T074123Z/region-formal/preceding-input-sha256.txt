@@ -1,0 +1,7 @@
+d9997a8cb87de7c36940e7c0680bffbdbe52a30c60966c0f33a801067849b33d  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/ledger.json
+767201584d780ecaeb4538c09cf2422ba5a1cc19a965e1d82b29f7e621da2cfe  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/run.json
+79ec609930b4c83e62fdd2592302f82b87fe80de85e30432d84ad7c81a1eed3a  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/preflight.json
+8dab8ec6836821faf91c3c36ce87f313d42fd5fc644026c799eba9cc85a69906  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/cost/decision-r0.json
+89f735e526a70c289a211f115f628ff8955ee8f9dc7d1ee0fd352ca4d3235387  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/validation/admission.json
+43aa9e78a04257fceaa8bc7e1629873f0c51af1d07e497d9090b955adb188430  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/report/report.json
+db149575284dab1e115dc505f4e612cbea8fece73456bda9f92059ba8a62c936  /root/t007-formal-r0.ofH9PE6y/research/runs/p02-t007-r0-20261212T074123Z/recompute.json

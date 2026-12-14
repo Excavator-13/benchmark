@@ -1,0 +1,1 @@
+Linux-5.4.0-182-generic-x86_64-with-glibc2.35 1.26.4 2.8.0+cu128 12.8 NVIDIA GeForce RTX 2080 Ti
