@@ -147,6 +147,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_deb.add_argument("--ledger", dest="ledger_path")
     p_deb.add_argument("--batch-id")
 
+    # T012 v2 ablation workflow (protocol-isolated command group)
+    from .ablation.cli import add_parser as _add_ablation_parser
+
+    _add_ablation_parser(sub)
+
     return parser
 
 
@@ -172,6 +177,10 @@ def _dispatch(args: argparse.Namespace, raw_argv: Sequence[str]) -> Dict[str, An
             [Path(p) for p in args.run_dirs],
             output_path=Path(args.output_path) if args.output_path else None,
         )
+    if cmd == "ablation":
+        from .ablation import cli as ablation_cli
+
+        return ablation_cli.dispatch(args, raw_argv)
 
     from . import runner
 
@@ -322,6 +331,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.command == "diagnose" and not result.get("learning_ready", False):
             return 3
         if args.command == "stage" and not (result.get("stage_decision") or {}).get("eligible", False):
+            return 3
+        if (
+            args.command == "ablation"
+            and getattr(args, "ablation_command", None) == "recompute"
+            and not result.get("passed", False)
+        ):
             return 3
         return 0
     except resources.BatchBudgetExceeded as exc:

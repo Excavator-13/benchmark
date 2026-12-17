@@ -66,6 +66,8 @@ class EvolveGCNHForecaster(nn.Module):
         *,
         window_size: int = protocol.WINDOW_SIZE,
         pred_length: int = protocol.HORIZON,
+        add_self_loops: bool = True,
+        cached: bool = False,
     ):
         super().__init__()
         if int(num_nodes) < protocol.MIN_NODES_EVOLVEGCNH:
@@ -81,13 +83,17 @@ class EvolveGCNHForecaster(nn.Module):
         self.num_nodes = int(num_nodes)
         self.window_size = int(window_size)
         self.pred_length = int(pred_length)
+        self.add_self_loops = bool(add_self_loops)
+        self.cached = bool(cached)
+        if self.cached:
+            raise protocol.ProtocolError("EvolveGCN-H adjacency caching must stay disabled")
         self.recurrent = evolvegcnh_cls(
             num_of_nodes=self.num_nodes,
             in_channels=self.window_size,
             improved=False,
-            cached=False,
+            cached=self.cached,
             normalize=True,
-            add_self_loops=True,
+            add_self_loops=self.add_self_loops,
         )
         self.linear = nn.Linear(self.window_size, self.pred_length)
 
@@ -174,7 +180,12 @@ def set_determinism(seed: int, threads: int, device: str) -> None:
     torch.use_deterministic_algorithms(True)
 
 
-def build_model(num_nodes: int, config: protocol.FitConfig) -> EvolveGCNHForecaster:
+def build_model(
+    num_nodes: int,
+    config: protocol.FitConfig,
+    *,
+    add_self_loops: bool = True,
+) -> EvolveGCNHForecaster:
     """按给定 seed 与设备构建确定性初始化的 EvolveGCN-H 预测模型。"""
     protocol.validate_model(config.model)
     set_determinism(config.seed, config.threads, config.device)
@@ -182,6 +193,7 @@ def build_model(num_nodes: int, config: protocol.FitConfig) -> EvolveGCNHForecas
         num_nodes=num_nodes,
         window_size=protocol.WINDOW_SIZE,
         pred_length=protocol.HORIZON,
+        add_self_loops=add_self_loops,
     )
     model.to(resolve_device(config.device), dtype=torch.float32)
     return model

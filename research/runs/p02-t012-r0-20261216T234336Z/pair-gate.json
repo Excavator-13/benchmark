@@ -1,0 +1,80 @@
+{
+  "cross_backend_reported_separately": [],
+  "name": "validation_repetition_gate",
+  "pairs": [
+    {
+      "a_MAE": 123.87851061963033,
+      "attempt_a": 1,
+      "attempt_b": 1,
+      "b_MAE": 123.87851061963033,
+      "device_models": [
+        "NVIDIA GeForce RTX 2080 Ti",
+        "NVIDIA GeForce RTX 2080 Ti"
+      ],
+      "devices": [
+        "cuda",
+        "cuda"
+      ],
+      "eligible": true,
+      "gpu_model_differs": false,
+      "max_abs_prediction_diff": 0.0,
+      "normalized_MAE_diff": 0.0,
+      "reasons": [],
+      "same_backend": true,
+      "status": "pass",
+      "tolerance": 0.0001,
+      "trajectory_a": "a-s0-A",
+      "trajectory_b": "b-s0-A"
+    },
+    {
+      "a_MAE": 169.103145810544,
+      "attempt_a": 1,
+      "attempt_b": 1,
+      "b_MAE": 169.103145810544,
+      "device_models": [
+        "NVIDIA GeForce RTX 2080 Ti",
+        "NVIDIA GeForce RTX 2080 Ti"
+      ],
+      "devices": [
+        "cuda",
+        "cuda"
+      ],
+      "eligible": true,
+      "gpu_model_differs": false,
+      "max_abs_prediction_diff": 0.0,
+      "normalized_MAE_diff": 0.0,
+      "reasons": [],
+      "same_backend": true,
+      "status": "pass",
+      "tolerance": 0.0001,
+      "trajectory_a": "a-s0-B",
+      "trajectory_b": "b-s0-B"
+    },
+    {
+      "a_MAE": 169.95358074667448,
+      "attempt_a": 1,
+      "attempt_b": 1,
+      "b_MAE": 169.95358074667448,
+      "device_models": [
+        "NVIDIA GeForce RTX 2080 Ti",
+        "NVIDIA GeForce RTX 2080 Ti"
+      ],
+      "devices": [
+        "cuda",
+        "cuda"
+      ],
+      "eligible": true,
+      "gpu_model_differs": false,
+      "max_abs_prediction_diff": 0.0,
+      "normalized_MAE_diff": 0.0,
+      "reasons": [],
+      "same_backend": true,
+      "status": "pass",
+      "tolerance": 0.0001,
+      "trajectory_a": "a-s0-C0",
+      "trajectory_b": "b-s0-C0"
+    }
+  ],
+  "reasons": [],
+  "status": "pass"
+}

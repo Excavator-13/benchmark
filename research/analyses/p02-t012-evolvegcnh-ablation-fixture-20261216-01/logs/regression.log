@@ -1,0 +1,157 @@
+=== T007 ===
+................................................................. [ 55%]
+................................................ [ 96%]
+....                                                                     [100%]
+117 passed, 244 deselected, 31 subtests passed in 40.21s
+T007_EXIT:0
+=== T006 ===
+............................................s............................................. [ 36%]
+..........s............................. [ 53%]
+......s...........................................................................................................                 [100%]
+241 passed, 3 skipped, 117 deselected, 172 subtests passed in 184.42s (0:03:04)
+T006_EXIT:0
+=== graph_method ===
+................................................s....s....sss................................s.............. [ 61%]
+.......ss...................F......... [ 82%]
+..............................                             [100%]
+=================================== FAILURES ===================================
+_ DocumentationContractTests.test_every_documented_script_resolves_from_the_repository_root (script='-m') _
+
+self = <test_main.DocumentationContractTests testMethod=test_every_documented_script_resolves_from_the_repository_root>
+
+    def test_every_documented_script_resolves_from_the_repository_root(self):
+        scripts = set()
+        for line in self._documented_commands():
+            match = re.match(r"python\s+(\S+)", line)
+            if match:
+                scripts.add(match.group(1))
+        self.assertIn("benchmark/graph_method/main.py", scripts)
+        self.assertIn("benchmark/graph_method/prepare_graph_data.py", scripts)
+        for script in scripts:
+            with self.subTest(script=script):
+>               self.assertTrue(
+                    (self.repository_root / script).is_file(),
+                    f"{script} must exist relative to the repository root",
+                )
+E               AssertionError: False is not true : -m must exist relative to the repository root
+
+benchmark/graph_method/tests/test_main.py:1021: AssertionError
+_ DocumentationContractTests.test_every_documented_script_resolves_from_the_repository_root (script='-') _
+
+self = <test_main.DocumentationContractTests testMethod=test_every_documented_script_resolves_from_the_repository_root>
+
+    def test_every_documented_script_resolves_from_the_repository_root(self):
+        scripts = set()
+        for line in self._documented_commands():
+            match = re.match(r"python\s+(\S+)", line)
+            if match:
+                scripts.add(match.group(1))
+        self.assertIn("benchmark/graph_method/main.py", scripts)
+        self.assertIn("benchmark/graph_method/prepare_graph_data.py", scripts)
+        for script in scripts:
+            with self.subTest(script=script):
+>               self.assertTrue(
+                    (self.repository_root / script).is_file(),
+                    f"{script} must exist relative to the repository root",
+                )
+E               AssertionError: False is not true : - must exist relative to the repository root
+
+benchmark/graph_method/tests/test_main.py:1021: AssertionError
+_ DocumentationContractTests.test_every_documented_script_resolves_from_the_repository_root (script='-c') _
+
+self = <test_main.DocumentationContractTests testMethod=test_every_documented_script_resolves_from_the_repository_root>
+
+    def test_every_documented_script_resolves_from_the_repository_root(self):
+        scripts = set()
+        for line in self._documented_commands():
+            match = re.match(r"python\s+(\S+)", line)
+            if match:
+                scripts.add(match.group(1))
+        self.assertIn("benchmark/graph_method/main.py", scripts)
+        self.assertIn("benchmark/graph_method/prepare_graph_data.py", scripts)
+        for script in scripts:
+            with self.subTest(script=script):
+>               self.assertTrue(
+                    (self.repository_root / script).is_file(),
+                    f"{script} must exist relative to the repository root",
+                )
+E               AssertionError: False is not true : -c must exist relative to the repository root
+
+benchmark/graph_method/tests/test_main.py:1021: AssertionError
+_ DocumentationContractTests.test_every_documented_script_resolves_from_the_repository_root (script='-B') _
+
+self = <test_main.DocumentationContractTests testMethod=test_every_documented_script_resolves_from_the_repository_root>
+
+    def test_every_documented_script_resolves_from_the_repository_root(self):
+        scripts = set()
+        for line in self._documented_commands():
+            match = re.match(r"python\s+(\S+)", line)
+            if match:
+                scripts.add(match.group(1))
+        self.assertIn("benchmark/graph_method/main.py", scripts)
+        self.assertIn("benchmark/graph_method/prepare_graph_data.py", scripts)
+        for script in scripts:
+            with self.subTest(script=script):
+>               self.assertTrue(
+                    (self.repository_root / script).is_file(),
+                    f"{script} must exist relative to the repository root",
+                )
+E               AssertionError: False is not true : -B must exist relative to the repository root
+
+benchmark/graph_method/tests/test_main.py:1021: AssertionError
+_ DocumentationContractTests.test_readme_documents_the_real_options_and_environment _
+
+self = <test_main.DocumentationContractTests testMethod=test_readme_documents_the_real_options_and_environment>
+
+    def test_readme_documents_the_real_options_and_environment(self):
+        self.assertIn("--model_name", self.graph_section)
+>       self.assertIsNone(
+            re.search(r"(?<![\w-])--model(?![\w-])", self.graph_section),
+            "the graph section must not document a bare --model option",
+        )
+E       AssertionError: <re.Match object; span=(34224, 34231), match='--model'> is not None : the graph section must not document a bare --model option
+
+benchmark/graph_method/tests/test_main.py:985: AssertionError
+=============================== warnings summary ===============================
+../../../../../opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491
+../../../../../opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491
+../../../../../opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491
+  /opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBFAILED(script='-m') benchmark/graph_method/tests/test_main.py::DocumentationContractTests::test_every_documented_script_resolves_from_the_repository_root
+SUBFAILED(script='-') benchmark/graph_method/tests/test_main.py::DocumentationContractTests::test_every_documented_script_resolves_from_the_repository_root
+SUBFAILED(script='-c') benchmark/graph_method/tests/test_main.py::DocumentationContractTests::test_every_documented_script_resolves_from_the_repository_root
+SUBFAILED(script='-B') benchmark/graph_method/tests/test_main.py::DocumentationContractTests::test_every_documented_script_resolves_from_the_repository_root
+FAILED benchmark/graph_method/tests/test_main.py::DocumentationContractTests::test_readme_documents_the_real_options_and_environment
+5 failed, 167 passed, 8 skipped, 3 warnings, 296 subtests passed in 4.90s
+GRAPH_METHOD_EXIT:1
+=== T008 fast ===
+test_development_namespace_protection_blocks_protected_roots_and_aliases (benchmark.evolvegcn_h_comparison.tests.test_plan_and_protocol.PlanAndProtocolTests.test_development_namespace_protection_blocks_protected_roots_and_aliases) ... ok
+test_out_of_scope_plans_rejected (benchmark.evolvegcn_h_comparison.tests.test_plan_and_protocol.PlanAndProtocolTests.test_out_of_scope_plans_rejected) ... ok
+test_research_initial_plans_resolve_and_bind (benchmark.evolvegcn_h_comparison.tests.test_plan_and_protocol.PlanAndProtocolTests.test_research_initial_plans_resolve_and_bind) ... ok
+test_tampered_binding_rejected_before_directory_reservation (benchmark.evolvegcn_h_comparison.tests.test_plan_and_protocol.PlanAndProtocolTests.test_tampered_binding_rejected_before_directory_reservation) ... ok
+test_evaluate_report_baselines_large_count_roundtrip_and_misalignment_rejection (benchmark.evolvegcn_h_comparison.tests.test_data_graph_and_modes.DataGraphAndModesTests.test_evaluate_report_baselines_large_count_roundtrip_and_misalignment_rejection) ... ok
+test_graph_modes_real_no_edge_and_dds_v2_shuffled_preserve_coverage_and_degree (benchmark.evolvegcn_h_comparison.tests.test_data_graph_and_modes.DataGraphAndModesTests.test_graph_modes_real_no_edge_and_dds_v2_shuffled_preserve_coverage_and_degree) ... ok
+test_published_datasets_and_graphs_match_protocol_assertions (benchmark.evolvegcn_h_comparison.tests.test_data_graph_and_modes.DataGraphAndModesTests.test_published_datasets_and_graphs_match_protocol_assertions) ... ok
+test_unaligned_fixture_reorders_identically_and_rejects_bad_inputs (benchmark.evolvegcn_h_comparison.tests.test_data_graph_and_modes.DataGraphAndModesTests.test_unaligned_fixture_reorders_identically_and_rejects_bad_inputs) ... ok
+test_atomic_checkpoint_save_and_load_with_real_fsync (benchmark.evolvegcn_h_comparison.tests.test_model_and_engine.ModelAndEngineTests.test_atomic_checkpoint_save_and_load_with_real_fsync) ... /opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+test_best_selection_tie_breaks_to_earliest_epoch (benchmark.evolvegcn_h_comparison.tests.test_model_and_engine.ModelAndEngineTests.test_best_selection_tie_breaks_to_earliest_epoch) ... ok
+test_evolution_weight_resets_across_traversals_and_evolves_within_traversal (benchmark.evolvegcn_h_comparison.tests.test_model_and_engine.ModelAndEngineTests.test_evolution_weight_resets_across_traversals_and_evolves_within_traversal) ... ok
+test_parameter_count_315_and_small_node_rejection (benchmark.evolvegcn_h_comparison.tests.test_model_and_engine.ModelAndEngineTests.test_parameter_count_315_and_small_node_rejection) ... ok
+test_rms_isolation_from_validation_and_single_step_per_epoch (benchmark.evolvegcn_h_comparison.tests.test_model_and_engine.ModelAndEngineTests.test_rms_isolation_from_validation_and_single_step_per_epoch) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.443s
+
+OK
+T008_FAST_EXIT:0
+DONE

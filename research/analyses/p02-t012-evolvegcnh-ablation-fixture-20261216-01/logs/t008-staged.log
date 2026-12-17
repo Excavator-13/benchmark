@@ -1,0 +1,16 @@
+test_control_trigger_thresholds_and_learning_ready_gate (benchmark.evolvegcn_h_comparison.tests.test_staged_flow_and_isolation.StagedFlowAndIsolationTests.test_control_trigger_thresholds_and_learning_ready_gate) ... ok
+test_end_to_end_staged_flow_gates_control_trigger_and_offline_cli (benchmark.evolvegcn_h_comparison.tests.test_staged_flow_and_isolation.StagedFlowAndIsolationTests.test_end_to_end_staged_flow_gates_control_trigger_and_offline_cli) ... /opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/homebrew/Caskroom/miniconda/base/envs/job-sdf-baseline/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+test_formal_ledger_creation_and_cross_ledger_isolation (benchmark.evolvegcn_h_comparison.tests.test_staged_flow_and_isolation.StagedFlowAndIsolationTests.test_formal_ledger_creation_and_cross_ledger_isolation) ... ok
+test_select_tie_breaks_to_smaller_learning_rate (benchmark.evolvegcn_h_comparison.tests.test_staged_flow_and_isolation.StagedFlowAndIsolationTests.test_select_tie_breaks_to_smaller_learning_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 51.543s
+
+OK
+EXIT:0

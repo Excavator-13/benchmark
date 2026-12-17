@@ -160,6 +160,7 @@ class Trajectory:
         hooks: Optional[Hooks] = None,
         restore: Optional[RestoreState] = None,
         tier: Optional[Any] = None,
+        add_self_loops: bool = True,
     ):
         arrays.assert_no_test_labels()
         if exec_graph.node_count != arrays.node_count:
@@ -175,7 +176,10 @@ class Trajectory:
         self.device = ev_model.resolve_device(self.config.device)
 
         ev_model.reset_cuda_peak_stats(self.config.device)
-        self.model = ev_model.build_model(arrays.node_count, self.config)
+        self.add_self_loops = bool(add_self_loops)
+        self.model = ev_model.build_model(
+            arrays.node_count, self.config, add_self_loops=self.add_self_loops
+        )
         self.parameter_report = ev_model.parameter_count_report(self.model)
         if not self.parameter_report["matches_protocol_architecture"]:
             raise protocol.ProtocolError(
@@ -576,7 +580,14 @@ def run_trajectory(
     hooks: Optional[Hooks] = None,
     restore: Optional[RestoreState] = None,
     tier: Optional[Any] = None,
+    add_self_loops: bool = True,
 ) -> FitResult:
     return Trajectory(
-        arrays, exec_graph, config, hooks=hooks, restore=restore, tier=tier
+        arrays,
+        exec_graph,
+        config,
+        hooks=hooks,
+        restore=restore,
+        tier=tier,
+        add_self_loops=add_self_loops,
     ).run()

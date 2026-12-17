@@ -1,8 +1,8 @@
 # 第二阶段计划：图是否带来额外预测价值
 
 所属阶段：P02。生效日期：2026-10-18（P01-T008 完成时建立）。
-更新时间：2026-12-14，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
-当前安排：按 [D060](../../decisions.md#d060-t007-范围与图消融优先级) 优先准备 T012 的 r0 图消融，见[当前状态](../../state.md)。
+更新时间：2026-12-17，Asia/Shanghai。阶段状态：`active`，尚未验收结束。
+当前安排：准备 T010 共享技能图独立价值检验，见[当前状态](../../state.md)。
 科学协议：原始骨架沿用 [P01 协议](../P01/protocol.md) `P1-count-L6-H3-v3` 和 [D023](../../decisions.md#d023-t008-阶段验收与-p02-骨架范围)。T006 [v1](protocol.md) 对应历史首块，[v2](protocol-v2.md) 修订首块预算，[v3](protocol-v3.md) 冻结 r0 的 400 轮块，[v4](protocol-v4-region.md) 规定 region CPU 的分档预算，[v5](protocol-v5-parametric-gru.md) 定义 r0、region、r1 参数化 GRU 训练族，实际覆盖 region 和 r1 的 CUDA 执行。T008 采用 [v6 LSTM 协议](protocol-v6-t008-lstm.md)（`P2-effective-training-L6-H3-v6-t008-lstm`）与 [EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)（`P2-t008-evolvegcn-h-L6-H3-v1`）。各运行按原冻结版本解释，评价边界和适用范围见 §4。
 
 ## 1. 本阶段回答什么
@@ -46,12 +46,20 @@ D037 将后续范围扩展为：先建立有效的时序学习，再检验发布
 | P02-T008 | EvolveGCN-H 粒度扩展与架构比较 | done | T006 | 补充市场 r0 与职业大类 r1，核对既有地区证据的可比性；在可比条件下比较 LastValue、Ridge、GRU、EvolveGCN-H；LSTM 先在 r0 与 GRU 配对，按 [D043](../../decisions.md#d043-t006-多粒度-gru-基线与-t008-lstm-参照) 的验证条件决定是否扩展，公开各模型训练／搜索成本；任何架构图增益主张须有其内部去图／打乱等受控证据 | [D062](../../decisions.md#d062-p02-t008-架构比较协议与首批-lstm-软件委托)、[D063](../../decisions.md#d063-p02-t008-lstm-参照在-r0-手动收口)、[D064](../../decisions.md#d064-p02-t008-研究侧整体验收与跨架构比较收口)、[v6 LSTM 协议](protocol-v6-t008-lstm.md)、[r0 LSTM 计划](t008-r0-lstm-v6-cuda.json)、[v6 LSTM 软件就绪验收](../../reports/p02-t008-lstm-software-closeout-20261210-01/report.md)、[r0/LSTM 执行与 D043 判定](../../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)、[EvolveGCN-H 协议](protocol-t008-evolvegcn-h.md)、[EvolveGCN-H 绑定](protocol-t008-evolvegcn-h.binding.json)、[r0](t008-r0-evolvegcn-h-v1-cuda.json)/[region](t008-region-evolvegcn-h-v1-cuda.json)/[r1](t008-r1-evolvegcn-h-v1-cuda.json) 计划、[EvolveGCN-H 软件就绪验收](../../reports/p02-t008-evolvegcn-h-software-closeout-20261212-01/report.md)、[r0/EvolveGCN-H 执行报告](../../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)、[region/EvolveGCN-H 执行报告](../../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1/EvolveGCN-H 执行报告](../../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)、[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md) |
 | P02-T009 | 跨粒度技能关系构造与审计 | done | T005 | 按首批职业子类共享图协议完成软件就绪接受、真实源与目标身份预检、构图及结构／趋势／成本审计，经研究侧接受后冻结少量待比较图；保留完整节点和时间边界，不以有行代替实际需求 | [构图协议](t009-graph-protocol.md)、[软件回收核对](../../reports/p02-t009-software-acceptance-20261107-01/report.md)、[真实图审计与冻结身份](../../reports/p02-t009-20261107-01/report.md)、[保存产物检查](../../reports/p02-t009-20261107-01/check.json)、[D051](../../decisions.md#d051-t009-真实图审计与首批候选冻结)；冻结 cosine，Jaccard 平分限制及暂不冻结理由见报告，无预测收益结论 |
 | P02-T010 | 新关系图的独立价值与互补性 | todo | T007、T009、T012 | 用有效时序骨架比较自身、发布图、新图及相应打乱对照；需要时加入直接输入场景分布的无图对照。先判定新图独立价值，再依据证据开展新旧图融合或记录不进入融合的理由；报告各自收益、代价与信息来源 | 待执行 |
-| P02-T011 | 阶段汇总与方法阶段范围决定 | todo | T007、T008、T010、T012 | 逐项关联证据、条件兼容性、成本与主张边界；依据 §5 决定进入 P03 的具体模块／节点范围，或调整／收敛路线，完成研究侧阶段验收 | 待执行 |
-| P02-T012 | EvolveGCN-H 图消融 | todo | T007 | 先在 r0 上保留 TopK 与权重演化，按匹配训练条件、配对 seeds 和统一验证选模规则独立训练仅自环、真实发布图、保度打乱图，分别判断沿边传播与具体连边的贡献 | [D056](../../decisions.md#d056-evolvegcnh-图消融独立任务候选)、[D060](../../decisions.md#d060-t007-范围与图消融优先级) |
+| P02-T013 | r0 神经模型两折时间回测 | todo | T006、T008、T012 | 按 §3.2 对照两折验证及开发评估，区分跨期与跨 seed 波动，交付可复算结果和主张边界 | [D070](../../decisions.md#d070-r0-神经模型两折时间回测) |
+| P02-T011 | 阶段汇总与方法阶段范围决定 | todo | T007、T008、T010、T012、T013 | 逐项关联证据、条件兼容性、成本与主张边界；依据 §5 决定进入 P03 的具体模块／节点范围，或调整／收敛路线，完成研究侧阶段验收 | 待执行 |
+| P02-T012 | EvolveGCN-H 图消融 | done | T007 | 先在 r0 上保留 TopK 与权重演化，按匹配训练条件、配对 seeds 和统一验证选模规则独立训练仅自环、真实发布图、保度打乱图，分别判断沿边传播与具体连边的贡献 | [D068](../../decisions.md#d068-t012-r0-研究侧验收)、[r0 结果](../../runs/p02-t012-r0-20261216T234336Z/summary.md)、[D067](../../decisions.md#d067-t012-软件就绪验收)（软件）、[D056](../../decisions.md#d056-evolvegcnh-图消融独立任务候选)、[D060](../../decisions.md#d060-t007-范围与图消融优先级) |
 
-T012 验收后，结合消融结果确定 T010 的架构和投入范围，并按 §4.4 核对共享图映射。即使发布图无收益，仍须独立检验新图。
+结合 T012 消融结果确定 T010 的架构和投入范围，并按 §4.4 核对共享图映射。即使发布图无收益，仍须独立检验新图。
 
-T012 的训练预算与评价细则待确定。
+T012 采用[消融协议 v2](t012-evolvegcnh-protocol.md)。§4.1 的同 seed 重复覆盖范围在本次开发比较中按 [D065](../../decisions.md#d065-t012-开发协议与抽样重复) 执行。
+
+### 3.2 T013 两折时间回测
+
+按 [P01 §8](../P01/protocol.md#8-少量时间数据下的验证策略) 的 A、B 折，在 r0/count 完整网格比较 GRU、LSTM 自身历史和 EvolveGCN-H 仅自环，保留 TopK 与权重演化。以 LastValue 为主参照，身份一致时直接引用 P01-T007 的 LastValue、SharedRidge 折内结果。两折均不引入发布图或共享图。
+
+- 沿用 L6/H3。每折按拟合截止月重建窗口、预处理和活动分组，模型从头训练，配对 seeds 0、1、2。开跑前冻结候选、更新预算、重复与成本规则。仅用折内验证原始单位 MSE 选配置与 checkpoint，不带入主切分选优结果。两折选择全部锁定后再比较开发评估，禁止按评估结果挑 seed。
+- 按折、模型及 seed 报告验证与开发评估 MAE、RMSE、相对 LastValue 的 MAE 收益及排名变化，列出各折跨 seed 均值、离散程度和最差表现。按 P01 §6.2，仅两折各自平均 MAE 收益均为正才支持跨期正收益。保留选模依据和可复算预测，负结果同样可验收。两折有时间重叠，仅作开发证据。
 
 ## 4. 条件身份与冻结边界
 
@@ -101,7 +109,7 @@ Region 成本采样的跨粒度准入修订已按 [D057](../../decisions.md#d057
 
 D037 后续比较继续遵守该边界：固定融合强度、架构比较和新关系检验属于 P02 的证据建立；跨模型排名不等于图增益，新关系增加的信息也不自动归因于图传播。对真实图与打乱对照比较时使用相同的融合与训练／选择规则。只有新图的独立价值已检验后才考虑融合；复杂门控与边选择进入 P03 前仍需收益证据和明确范围决定。
 
-阶段完成条件：T005–T010 和 T012 按各自判据交付证据并经研究侧接受，T011 完成综合判断及下一阶段／收敛范围决定；阶段完成不以必须出现正收益为条件。未完成任务如需延期或取消，须保留身份并记录决定，不能以删任务宣称完成。
+阶段完成条件：T005–T010、T012 和 T013 按各自判据交付证据并经研究侧接受，T011 完成综合判断及下一阶段／收敛范围决定；阶段完成不以必须出现正收益为条件。未完成任务如需延期或取消，须保留身份并记录决定，不能以删任务宣称完成。
 
 ## 6. 记录与保存
 
@@ -215,3 +223,7 @@ D037 后续比较继续遵守该边界：固定融合强度、架构比较和新
 - 2026-12-14（委托回收与 `region/count/EvolveGCNH` 完成）：`repair-evolvegcn-h-report-ridge-tolerance` 归档独立验证 PASS（`1,007` 项快照及 `data.py` 指纹 `953d764d...` 一致，主规格已同步），研究侧核对确认仅修改往返容差与清除冗余 `return` 死代码后回收并关闭委托（[DELEGATION](../../../DELEGATION.md) → `closed`）。随后复用已落盘的 `region` 拟合与诊断产物补跑四窗口正式 `report`（3-seed 集成测试总体 MAE `41.9293` / MSE `50,832.2005` / RMSE `225.4600`）与脱机 saved-only `recompute`（187 项 0 误差 `passed=true`），账本本块耗时 `682.641s`。明确不主张 `EvolveGCN-H` 在 `region` 存在图增益；`P02-T008` 保持 `in_progress`，接续推进 `r1/count/EvolveGCNH` 正式实验。[region/EvolveGCN-H 执行报告](../../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)
 - 2026-12-14（`r1/count/EvolveGCNH` 完成）：在本机 `RTX 4060` CUDA 环境下一次通过完成 `r1/count/EvolveGCNH`（`real`，500 轮）全部 7 步正式流程：`preflight-r1-01`（`32,690` 节点、`200,736` 条边、覆盖 `3,756` 节点 `11.49%`）、三学习率筛选冻结 `lr=0.01`（val MSE `15,895.7038`，MAE `17.5724`）、3-seed `a/b` 拟合与完全一致重复性验证（`learning_ready=true`，`a/b` 差 `0.0`，本块账本 13 条实测 `691.594s`；三粒度累计 `41` 条 `2,459.940 / 43,200.0s`）、四窗口正式评估（3-seed 集成测试总体 MAE `25.4242` / MSE `60,017.0808` / RMSE `244.9838`）及脱机 saved-only `recompute`（215 项 0 误差 `passed=true`）。`control_trigger` 检测验证 MSE 均值（`20,534.1829`）与中位数（`17,169.9768`）均劣于 `r1/GRU`（`12,793.6211`，相对差距 `+60.50%` / `+34.21%`），不触发 `no_edge`/`shuffled` 对照，明确不主张在 `r1` 存在图增益。`P02-T008` 保持 `in_progress`，待研究侧最终验收并随用户授权做本地提交。[r1/EvolveGCN-H 执行报告](../../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)
 - 2026-12-14（[D064](../../decisions.md#d064-p02-t008-研究侧整体验收与跨架构比较收口) 研究侧验收与收口）：对照本表完成判据、D062 与 D063 逐项复核，补齐[跨架构汇总分析](../../analyses/p02-t008-architecture-comparison-20261214-01/report.md)（含验证期/四窗口测试期/覆盖分组对比、非负裁剪敏感性、`P01-T005` 历史原口径不可比对照与成本汇总），正式接受 `P02-T008` → `done`。随本次授权本地提交保存（身份由 Git 历史追溯），未推送远端或封存；后续可推进 T007。
+- 2026-12-14（[D065](../../decisions.md#d065-t012-开发协议与抽样重复)）：冻结 T012 的开发矩阵、抽样重复和跨粒度、跨设备验收规则，减少重复开销及环境绑定。既有运行不变。
+- 2026-12-14（[D066](../../decisions.md#d066-t012-训练条件与历史产物复用)）：T012 对齐 T008 验证选定条件，保留独立拟合并明确逐轮交付要求。
+- 2026-12-17（[D068](../../decisions.md#d068-t012-r0-研究侧验收)）：按 r0 有效负结果完成 T012，T010 前置条件已满足。
+- 2026-12-17（[D070](../../decisions.md#d070-r0-神经模型两折时间回测)）：新增 T013 验证跨期表现，纳入 T011 和阶段验收，不改变 T010 前置。

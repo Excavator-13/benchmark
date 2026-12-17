@@ -1,0 +1,18 @@
+{
+  "checked": {
+    "pairs": 3,
+    "recomputed_metrics": 15,
+    "trajectories": 15
+  },
+  "claims_status": "valid_no_gain",
+  "max_abs_diff": 0.0,
+  "operation": "t012-recompute",
+  "passed": true,
+  "reasons": [],
+  "report_sha256": "b4600184160507d4638343cf8002a9dff6f4f651f80050710041994616c1d411",
+  "saved_only": true,
+  "selection_sha256": "d1cd657f33fcb4d6a05230186677e7c7e87cafdc7b2d8169abeb5467db00ba57",
+  "source_parquet_touched": false,
+  "tolerance": 1e-12,
+  "worst_field": ""
+}

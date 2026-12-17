@@ -1,0 +1,261 @@
+{
+  "admission": {
+    "checks": {
+      "remaining_fitting_projection_seconds": 0.0,
+      "report_reserve_fraction": 0.30000000000000004,
+      "report_reserve_seconds": 0.0,
+      "spend_limit_ok": true,
+      "spend_limit_seconds": 28800,
+      "spent_seconds": 1545.4592655971646,
+      "time_limit_ok": true,
+      "total_required_seconds": 1545.4592655971646
+    },
+    "evaluated": "2026-12-17T00:13:21+00:00",
+    "per_trajectory": [
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s0-A"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s0-B"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s0-C0"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s0-C1"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s0-C2"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s1-A"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s1-B"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s1-C0"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s1-C1"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s1-C2"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s2-A"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s2-B"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s2-C0"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s2-C1"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "a-s2-C2"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "b-s0-A"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "b-s0-B"
+      },
+      {
+        "remaining_seconds": 0.0,
+        "state": "completed",
+        "trajectory_id": "b-s0-C0"
+      }
+    ],
+    "projection_by_branch": {
+      "A": 98.90443491190672,
+      "B": 98.47223246097565,
+      "C0": 99.13141136988997
+    },
+    "reasons": [],
+    "status": "pass"
+  },
+  "complete": true,
+  "entries": [
+    {
+      "T10_seconds": 3.7255333587527275,
+      "attempt": 1,
+      "branch_label": "A",
+      "by_device": {
+        "cuda:NVIDIA GeForce RTX 2080 Ti:7.5": {
+          "T10_seconds": 3.7255333587527275,
+          "attempt": 1,
+          "complete": true,
+          "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+          "epochs": 500,
+          "formula": "T10 + 2*(epochs-sample_epochs)*median(epoch_seconds[6..10])",
+          "measured_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "measurement_only": false,
+          "projection_seconds": 98.90443491190672,
+          "sample_epochs": 10,
+          "steady_epochs": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "steady_median_seconds": 0.09712132811546326,
+          "timing_path": "runs/a-s0-A/attempt-01/epoch-timing.json"
+        }
+      },
+      "complete": true,
+      "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+      "projection_seconds": 98.90443491190672,
+      "steady_median_seconds": 0.09712132811546326,
+      "trajectory_id": "a-s0-A"
+    },
+    {
+      "T10_seconds": 1.2350478172302246,
+      "attempt": 1,
+      "branch_label": "B",
+      "by_device": {
+        "cuda:NVIDIA GeForce RTX 2080 Ti:7.5": {
+          "T10_seconds": 1.2350478172302246,
+          "attempt": 1,
+          "complete": true,
+          "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+          "epochs": 500,
+          "formula": "T10 + 2*(epochs-sample_epochs)*median(epoch_seconds[6..10])",
+          "measured_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "measurement_only": false,
+          "projection_seconds": 98.47223246097565,
+          "sample_epochs": 10,
+          "steady_epochs": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "steady_median_seconds": 0.0992216169834137,
+          "timing_path": "runs/a-s0-B/attempt-01/epoch-timing.json"
+        }
+      },
+      "complete": true,
+      "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+      "projection_seconds": 98.47223246097565,
+      "steady_median_seconds": 0.0992216169834137,
+      "trajectory_id": "a-s0-B"
+    },
+    {
+      "T10_seconds": 1.2459824793040752,
+      "attempt": 1,
+      "branch_label": "C0",
+      "by_device": {
+        "cuda:NVIDIA GeForce RTX 2080 Ti:7.5": {
+          "T10_seconds": 1.2459824793040752,
+          "attempt": 1,
+          "complete": true,
+          "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+          "epochs": 500,
+          "formula": "T10 + 2*(epochs-sample_epochs)*median(epoch_seconds[6..10])",
+          "measured_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "measurement_only": false,
+          "projection_seconds": 99.13141136988997,
+          "sample_epochs": 10,
+          "steady_epochs": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "steady_median_seconds": 0.09988309070467949,
+          "timing_path": "runs/a-s0-C0/attempt-01/epoch-timing.json"
+        }
+      },
+      "complete": true,
+      "device": "cuda:NVIDIA GeForce RTX 2080 Ti:7.5",
+      "projection_seconds": 99.13141136988997,
+      "steady_median_seconds": 0.09988309070467949,
+      "trajectory_id": "a-s0-C0"
+    }
+  ],
+  "epochs": 500,
+  "grain": "r0",
+  "recorded": "2026-12-16T23:45:30+00:00",
+  "sample_epochs": 10,
+  "scientific_version": "P2-EvolveGCNH-ablation-L6-H3-v2",
+  "steady_epochs": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}
