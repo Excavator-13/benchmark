@@ -886,3 +886,21 @@ T008 在分支合并前的协议与运行证据中使用 D053、D054、D055。�
 依据 [r0](reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)、[region](reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1](reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md) 的验证筛选和[训练实现](../benchmark/evolvegcn_h_comparison/engine.py)，整段反传、每轮一次更新与 T012 相符。r0 筛选胜者在末轮取得最佳验证分数，原预算可能截断学习。沿用已报告条件，不依据测试排名再选。
 
 核对合并后工作区 `research/runs/p02-t008-*evolvegcn*`（含忽略文件）及[归档索引](archives/index.md)：仅见 command.json、provenance.json、report.json。[训练入口](../benchmark/evolvegcn_h_comparison/runner.py) 会写 history.json，但本地缺逐轮记录、逐拟合指标、选择文件、权重和预测数组，无法独立重建选模、核对配对初值及复算误差。原机留存未知。可引用报告和复用实现，现有交付物不足以替代 B。保留 D064 验收，不要求补交才能启动 T012。
+
+## D067: T012 软件就绪验收
+
+状态：`accepted`。2026-12-17，按用户要求回收已归档的实现。活跃目录已移除，[独立验证](../openspec/changes/archive/2026-12-17-implement-t012-evolvegcnh-ablation/verification.md) 为 PASS。已核对归档快照 SHA-256，当前 benchmark 文件清单、内容和 T012 v2 协议与快照一致。
+
+依据[协议 §7](phases/P02/t012-evolvegcnh-protocol.md#7-软件交付检查)接受软件交付。归档记录 55 项测试通过，三个粒度 CPU 样例各完成 18 条 150 轮轨迹，交付物复算最大绝对差为零，覆盖恢复、成本和缺件拒绝。可进入 r0 预检。真实 CUDA、物理跨机恢复及正式 500 轮训练尚未实测，图收益待实验判断。
+
+## D068: T012 r0 研究侧验收
+
+状态：`accepted`。2026-12-17，用户确认以 r0 结束 T012。
+
+按 [v2 §6](phases/P02/t012-evolvegcnh-protocol.md#6-报告和验收) 核对[运行结果](runs/p02-t012-r0-20261216T234336Z/summary.md#四窗口结果)、[报告](runs/p02-t012-r0-20261216T234336Z/report.json)与[保存产物复算](runs/p02-t012-r0-20261216T234336Z/recompute.json)。矩阵、选模、配对及抽查完整，接受 `valid_no_gain`。沿边传播相对仅自环退化，真实连边相对保度打乱的优势未达实用门槛。结论限定在 r0 固定评测期和共同训练条件。此次不扩到 region 或 r1，其他粒度的架构内部消融仍未知。T010 保留发布图对照，独立检验 T009 冻结的共享图。
+
+## D069: EvolveGCN-H 多种子调参候选
+
+状态：`proposed`。2026-12-17，来源为用户讨论及 [T012 初始化敏感性](runs/p02-t012-r0-20261216T234336Z/summary.md#初始化敏感性)。
+
+[T008](phases/P02/protocol-t008-evolvegcn-h.md) 仅用 seed 0 筛学习率，T012 固定共同配置。建议按[路线图](roadmap.md)先查现有训练和验证曲线，再以有限预算比较学习率与梯度裁剪，预先规定跨 seed 验证选参规则，报告离散程度和最差表现。若重检图收益，各分支使用同一套选定条件和预算，保留全部 seed。测试期已查看，不据此选参。暂不新增任务或阻塞 T010。

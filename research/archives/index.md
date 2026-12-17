@@ -415,3 +415,9 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：[补查报告、复算入口与覆盖掩码](../analyses/p02-t006-baseline-followup-20261205-01/report.md)。[本机复算](../analyses/p02-t006-baseline-followup-20261205-01/results.json)包含同口径简单基线及覆盖结果。[原 Windows 执行机回传](../analyses/p02-t006-baseline-followup-20261205-01/results-windows.json)补齐 r1 seed 2 逐轮轨迹、三粒度 GRU 覆盖组误差和逐节点配对计数。
 
 存储：本机补查产物由 `230667e` 保存，Windows 回传文件由 `151562a` 保存，两次提交分别经 PR #22 和 #23 合入 `my-change`。未封存，异地备份未核验。原 GRU 的逐轮历史和预测数组仍按 Windows 原运行目录定位。
+
+## P02-T012 r0/CUDA 图消融（2026-12-17）
+
+对象：[p02-t012-r0-20261216T234336Z](../runs/p02-t012-r0-20261216T234336Z/summary.md)。
+
+2026-12-17 已将云机运行目录完整回传至本机工作区的同名 run，保留云机原件。按 [交付清单](../runs/p02-t012-r0-20261216T234336Z/report.json) 核对 301 项大小及 SHA-256，按 [报告清单](../runs/p02-t012-r0-20261216T234336Z/report/artifacts-sha256.json) 核对 4 项 SHA-256，全部匹配。复算回执来自云机，本地仅核对文件。摘要、报告及摘要直接引用的执行脚本和回执随本次提交入库，身份由 Git 历史追溯。完整运行目录未入库、未封存，异地备份未核验。

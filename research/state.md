@@ -1,16 +1,12 @@
 # 当前状态
 
-更新时间：2026-12-14，Asia/Shanghai。
-当前阶段：[P02](phases/P02/plan.md) 进行中。下一任务是 P02-T012 EvolveGCN-H 图消融。
+更新时间：2026-12-17，Asia/Shanghai。
+当前阶段：[P02](phases/P02/plan.md) 进行中。下一任务为 P02-T010 共享技能图独立价值检验。
 
 ## 恢复位置
 
-T007 已按 D060 收口。T008 已完成研究侧验收，见 [D064](decisions.md#d064-p02-t008-研究侧整体验收与跨架构比较收口)。
-
-按 [D066](decisions.md#d066-t012-训练条件与历史产物复用) 冻结 [T012 消融协议 v2](phases/P02/t012-evolvegcnh-protocol.md)。首批 r0，已有 [P01 邻接探针](analyses/p01-t002-adjacency-probe-20261011-01/report.md) 仅支持前向敏感性判断。
-
-[T012 提案](../openspec/changes/implement-t012-evolvegcnh-ablation/proposal.md) 已提出，尚未 apply。T008 的实现已合入，现有提案仍基于 v1，未启动训练。
+T012 已按 [D068](decisions.md#d068-t012-r0-研究侧验收) 以 r0 收束。[D069](decisions.md#d069-evolvegcnh-多种子调参候选) 为待讨论建议。当前无在途委托，本轮未启动新实验。
 
 ## 下一可执行动作
 
-获授权推进时先登记委托，按 v2 更新现有 change，再实现并独立验证 §7。首批仅 r0，无需等待 T008 原机补件。
+按 [P02 §4.4](phases/P02/plan.md) 核对 T009 冻结的 cosine 图与目标节点映射，结合 T007、T012 的结果确定 T010 的时序骨架、粒度、对照和预算。

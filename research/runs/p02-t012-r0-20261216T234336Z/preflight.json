@@ -1,0 +1,423 @@
+{
+  "artifact_format_version": 1,
+  "baselines": {
+    "information_budget": {
+      "SeasonalNaive12": "twelve months of pre-window history"
+    },
+    "scores": {
+      "LastValue": {
+        "MAE": 185.62655246252677,
+        "MSE": 397984.1727337616,
+        "elements": 7005
+      },
+      "SeasonalNaive12": {
+        "MAE": 226.25024982155603,
+        "MSE": 846365.5601713062,
+        "elements": 7005
+      },
+      "TrainMean27": {
+        "MAE": 180.80885082084225,
+        "MSE": 606931.7965286407,
+        "elements": 7005
+      },
+      "WindowMean6": {
+        "MAE": 185.12186533428505,
+        "MSE": 669875.6088746135,
+        "elements": 7005
+      },
+      "Zero": {
+        "MAE": 1042.729193433262,
+        "MSE": 15993006.493647395,
+        "elements": 7005
+      }
+    },
+    "split": "validation",
+    "stage": "fit",
+    "starts": [
+      21
+    ],
+    "test_labels_used": false,
+    "validation_target_months": [
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ]
+  },
+  "compute_probe": {
+    "checks": {
+      "deterministic_repeat": true,
+      "finite_gradients": true,
+      "finite_parameters": true,
+      "finite_predictions": true,
+      "grad_norm": 28.36912779554612,
+      "identity_convolution": true,
+      "initial_weight_gradient_reaches": true,
+      "known_neighbor_changes_output": true,
+      "known_neighbor_delta": 0.08917975425720215,
+      "one_backward_update_changes_parameters": true,
+      "stable_topk": true
+    },
+    "device": "cuda",
+    "elapsed_seconds": 2.6948269084095955,
+    "precision": {
+      "amp_enabled": false,
+      "cudnn_allow_tf32": false,
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": true,
+      "matmul_allow_tf32": false,
+      "num_threads": 1
+    },
+    "reason": null,
+    "status": "pass"
+  },
+  "config_snapshot": {
+    "epochs": 500,
+    "grain": "r0",
+    "published_inputs": true,
+    "purpose": "formal",
+    "sample_epochs": 10,
+    "scientific_version": "P2-EvolveGCNH-ablation-L6-H3-v2"
+  },
+  "data": {
+    "dataset": "r0",
+    "decoded_months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ],
+    "key_columns": [
+      "r0_id",
+      "skill_id"
+    ],
+    "mode": "count",
+    "model": "GRU",
+    "node_keys_sha256": "8928c4f21d4585d4dc79811e72d0c733649fa525ef900fb8db25328d7f9cb6fa",
+    "nodes": 2335,
+    "science_sha256": "dee21d1158b9d2fea17f8ccc7c3fa31c6a9abbd8bddf182c1dd66dc8f1367ac5",
+    "scientific_version": "P2-published-graph-L6-H3-v1",
+    "source_path": "/root/autodl-tmp/p02-t012-b632603/dataset/demand/r0.parquet",
+    "source_sha256": "fc8ebd497f3100f76bc92078529535055a34c281857d61a8d7bd8034898c6946",
+    "test_starts": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "train_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "validation_starts": [
+      21
+    ]
+  },
+  "dependencies": {
+    "checks": {
+      "numpy": {
+        "available": true
+      },
+      "pandas": {
+        "available": true
+      },
+      "psutil": {
+        "available": true
+      },
+      "pyarrow": {
+        "available": true
+      },
+      "torch": {
+        "available": true
+      },
+      "torch_geometric": {
+        "available": true
+      },
+      "torch_geometric_temporal": {
+        "available": true
+      }
+    },
+    "missing": [],
+    "status": "pass"
+  },
+  "device": "cuda",
+  "environment": {
+    "cublas_workspace_config": ":4096:8",
+    "cudnn_version": 91002,
+    "cwd": "/root/autodl-tmp/p02-t012-b632603",
+    "determinism": {
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": true,
+      "num_threads": 1
+    },
+    "device_actual": "cuda",
+    "device_requested": "cuda",
+    "driver_version": "12.8",
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "gpu_model": "NVIDIA GeForce RTX 2080 Ti",
+    "gpu_ordinal": 0,
+    "hostname": "autodl-container-36da11a152-ba326c7d",
+    "kernel": "5.4.0-182-generic",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "psutil": "7.0.0",
+      "pyarrow": "17.0.0",
+      "torch": "2.8.0+cu128",
+      "torch_geometric": "2.8.0",
+      "torch_geometric_temporal": "0.54.0"
+    },
+    "platform": "Linux-5.4.0-182-generic-x86_64-with-glibc2.35",
+    "precision_policy": {
+      "amp": false,
+      "compute_dtype": "float32",
+      "deterministic_algorithms": true,
+      "tf32": false,
+      "threads": 1
+    },
+    "python_executable": "/root/miniconda3/bin/python",
+    "python_version": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "recorded": "2026-12-16T23:45:20+00:00",
+    "repo_root": "/root/autodl-tmp/p02-t012-b632603",
+    "runtime_version": "12.8",
+    "scientific_version": "P2-EvolveGCNH-ablation-L6-H3-v2",
+    "stage": "preflight",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    },
+    "torch_version": "2.8.0+cu128"
+  },
+  "grain": "r0",
+  "graph_bindings": {
+    "A": {
+      "branch": "A",
+      "coverage_sha256": "9a131787508fa8bd9d288c21e1e173e5fe1e7a5c0f6dc28cb607ef8ddac71a69",
+      "exec_edges_sha256": "e8af465b8cf3a3e5d710e10f4169a889a468fdbef416d7f00973ec598beda6ed",
+      "grain": "r0",
+      "graph_mode": "no_edge",
+      "graph_seed": null,
+      "label": "A",
+      "node_count": 2335,
+      "nonself_edges_sha256": "ed17a259d9ab70c0cf2756ea435c89f60150f3e5c14d2b4bf186c9c61e1b812e",
+      "published_identity_sha256": "2f70480e1b697e84c64f1492823fc8657f71c28f16bce4835526c5a7b7d0cdfc",
+      "published_source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "shuffle_seed": null,
+      "source_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416"
+    },
+    "B": {
+      "branch": "B",
+      "coverage_sha256": "9a131787508fa8bd9d288c21e1e173e5fe1e7a5c0f6dc28cb607ef8ddac71a69",
+      "exec_edges_sha256": "341d7836d43796a36da150c82b0bb41c9e05136941ac85bd024247942689fe7f",
+      "grain": "r0",
+      "graph_mode": "real",
+      "graph_seed": null,
+      "label": "B",
+      "node_count": 2335,
+      "nonself_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416",
+      "published_identity_sha256": "2f70480e1b697e84c64f1492823fc8657f71c28f16bce4835526c5a7b7d0cdfc",
+      "published_source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "shuffle_seed": null,
+      "source_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416"
+    },
+    "C0": {
+      "branch": "C",
+      "coverage_sha256": "9a131787508fa8bd9d288c21e1e173e5fe1e7a5c0f6dc28cb607ef8ddac71a69",
+      "exec_edges_sha256": "90b22897390a55e2870e8e9446652c73043d3052a057e12d2d83edbbebfabb0f",
+      "grain": "r0",
+      "graph_mode": "shuffled",
+      "graph_seed": 0,
+      "label": "C0",
+      "node_count": 2335,
+      "nonself_edges_sha256": "4cdc9c4268c2c5c5448af058ddf0a769f64b6138bcb0e10b1cba74fb9a009aff",
+      "published_identity_sha256": "2f70480e1b697e84c64f1492823fc8657f71c28f16bce4835526c5a7b7d0cdfc",
+      "published_source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "shuffle_seed": 0,
+      "source_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416"
+    },
+    "C1": {
+      "branch": "C",
+      "coverage_sha256": "9a131787508fa8bd9d288c21e1e173e5fe1e7a5c0f6dc28cb607ef8ddac71a69",
+      "exec_edges_sha256": "6a4468252723f3937d5b81ab85c43153e8f62d3f3277c0f8d21ec57d0fcfaff7",
+      "grain": "r0",
+      "graph_mode": "shuffled",
+      "graph_seed": 1,
+      "label": "C1",
+      "node_count": 2335,
+      "nonself_edges_sha256": "29bc5f53f8a320e0f221c2fc88f8af5f15d0e37440bb29aee90fa410103e68d2",
+      "published_identity_sha256": "2f70480e1b697e84c64f1492823fc8657f71c28f16bce4835526c5a7b7d0cdfc",
+      "published_source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "shuffle_seed": 1,
+      "source_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416"
+    },
+    "C2": {
+      "branch": "C",
+      "coverage_sha256": "9a131787508fa8bd9d288c21e1e173e5fe1e7a5c0f6dc28cb607ef8ddac71a69",
+      "exec_edges_sha256": "64c23093353b4ff30d747c30769ed44b8f0c1096d1b9a812e4395e449e10f19a",
+      "grain": "r0",
+      "graph_mode": "shuffled",
+      "graph_seed": 2,
+      "label": "C2",
+      "node_count": 2335,
+      "nonself_edges_sha256": "96c9a8d18260fa76c1b344a031bba295c076e397eca35c4d8cb8e4e6c5e60cdd",
+      "published_identity_sha256": "2f70480e1b697e84c64f1492823fc8657f71c28f16bce4835526c5a7b7d0cdfc",
+      "published_source_sha256": "c49bc2ecfddd24ddc7a6c6654fdc7bf2e908820139a987f99a115c11b583aa5b",
+      "shuffle_seed": 2,
+      "source_edges_sha256": "21515adfd8a6ac7ea02a1936376f5abd8300775f9b794e89b902eddd11541416"
+    }
+  },
+  "graph_manifest_sha256": "56bfb01c89f9e6b081876e2bb78c7a5a9e35e083911ea5e1d7da18d010a9188e",
+  "ledger": {
+    "entries": [],
+    "entry_count": 0,
+    "grain": "r0",
+    "ledger_id": "9d19b7a82018459d95e28924532b4619",
+    "total_charged_seconds": 0.0
+  },
+  "limits": {
+    "disk_bytes": 4294967296,
+    "ram_bytes": 4294967296,
+    "spend_seconds": 28800,
+    "time_seconds": 28800,
+    "vram_bytes": 4294967296
+  },
+  "limits_missing": [],
+  "plan_sha256": "401cfeca5bdb76119d20a0e5c4800e55e5da9fd6f72c93712d35692228d0e9e8",
+  "precision": {
+    "amp_enabled": false,
+    "cudnn_allow_tf32": false,
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": true,
+    "matmul_allow_tf32": false,
+    "num_threads": 1
+  },
+  "protocol_identity_sha256": "2446c5ae67a59425f5a40528f98dce905bb323be3aee1b99c17a0d6622b418d9",
+  "purpose": "formal",
+  "recorded": "2026-12-16T23:45:20+00:00",
+  "resources": {
+    "applicable_missing_limits": [],
+    "available_memory_bytes": 343638564864,
+    "checks": {
+      "disk_free": {
+        "limit": 4294967296,
+        "status": "pass",
+        "value": 53316370432
+      },
+      "memory_available": {
+        "limit": 4294967296,
+        "status": "pass",
+        "value": 343638564864
+      },
+      "psutil": {
+        "available": true,
+        "rss_bytes": 1646100480
+      },
+      "vram_free": {
+        "limit": 4294967296,
+        "status": "pass",
+        "value": 10992287744
+      }
+    },
+    "configured_limits": {
+      "disk_bytes": 4294967296,
+      "ram_bytes": 4294967296,
+      "spend_seconds": 28800,
+      "time_seconds": 28800,
+      "vram_bytes": 4294967296
+    },
+    "disk_free_bytes": 53316370432,
+    "reason": null,
+    "status": "pass"
+  },
+  "scientific_version": "P2-EvolveGCNH-ablation-L6-H3-v2",
+  "source_manifest": {
+    "file_count": 45,
+    "git_head": "unknown"
+  },
+  "state": "ready",
+  "test_labels_used": false,
+  "training_rms": {
+    "elements": 63045,
+    "months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03"
+    ],
+    "scale": 3505.721244333227,
+    "square_sum": 774828184572.0
+  }
+}

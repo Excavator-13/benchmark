@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scientific_version": "P2-EvolveGCNH-ablation-L6-H3-v2",
+  "grain": "r0",
+  "purpose": "formal",
+  "device": "cuda",
+  "output_root": "/root/autodl-tmp/p02-t012-b632603/research/runs/p02-t012-r0-20261216T234336Z",
+  "limits": {
+    "time_seconds": 28800,
+    "spend_seconds": 28800,
+    "ram_bytes": 4294967296,
+    "vram_bytes": 4294967296,
+    "disk_bytes": 4294967296
+  }
+}
