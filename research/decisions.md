@@ -927,3 +927,14 @@ T010 仍优先，T011 汇总时纳入时间稳定性证据。已查看主测试�
 2. **冻结协议 `P2-t013-r0-backtest-L6-H3-v1`**：见 [T013 两折时间回测协议](phases/P02/t013-backtest-protocol.md)。在 `r0/count` 的 Fold A（18 月拟合期 `2021-01..2022-06`）与 Fold B（21 月拟合期 `2021-01..2022-09`）各自独立重算统一 RMS 与折内分组；保持固定训练轮数（`GRU`、`LSTM` 400 轮，`EvolveGCN-H` 仅自环 500 轮）；沿用折内 `seed 0` 验证原始单位 MSE 筛选学习率（`GRU`/`LSTM` `{1e-3, 3e-3}`，`EvolveGCN-H` `{1e-3, 3e-3, 1e-2}`）；按 P01 §6.2 第 1 项采用全量 3-seed `a/b` 独立重复（每折 22 条，两折共 44 条拟合）；统一在本机 `RTX 4060 Laptop GPU`（`D:\venvs\benchmark-t008`，确定性 FP32、关闭 TF32）下执行。
 3. **非阻断诊断与跨两折锁定门控**：完整记录学习有效性、末段变化与卫星统计但不因学习启发式未达标阻断评估；必须待 Fold A 与 Fold B 全部 6 个“折×模型”块完成折内选模与全部 18 对 `a/b` 验证重复门并生成跨两折锁定清单后，才解锁全 seed（`0, 1, 2`）`eval` 评估。固定 `LastValue` 为主参照，并在身份与公开数值一致性校验后对齐引用 [P01-T007](analyses/p01-t007-backtest-20261017-01/report.md) 折内基线。
 4. **软件委托与边界**：按 [AGENTS.md](../AGENTS.md) 登记独立软件委托 `implement-t013-r0-temporal-backtest`（新建协议隔离的独立入口，不改动既有主切分协议守卫、历史 run 与验收）。本次仅完成协议冻结与提案准备，尚未启动训练。
+
+## D073: T013 软件就绪验收与委托回收
+
+状态：`accepted`。日期：2026-12-18。来源：按 [DELEGATION](../DELEGATION.md) 结束判据只读核对已归档的 `implement-t013-r0-temporal-backtest`。
+
+核对与验收：
+
+- 活跃目录 `openspec/changes/implement-t013-r0-temporal-backtest` 已移除，主规格已同步至 [r0-temporal-backtest](../openspec/specs/r0-temporal-backtest/spec.md)，归档[独立验证](../openspec/changes/archive/2026-12-18-implement-t013-r0-temporal-backtest/verification.md)为 `PASS`（`2026-12-18T20:20:00+08:00`）。
+- 核对归档 `verification-state.json`（SHA-256 `c4901fa1f18b8a59e75b0509076e184dc7d6c7d8d8221edb26ddb0ea18303e11`）：`benchmark/temporal_backtest/` 全部 12 个源码模块、5 个测试模块（含 `__init__.py`）与 [T013 协议](phases/P02/t013-backtest-protocol.md) 的当前哈希与验证快照一致，既有包与历史产物零改动。
+- 对照[协议 §6](phases/P02/t013-backtest-protocol.md#6-软件交付检查)接受软件就绪：12/12 `unittest`（含 44 条合成端到端、`EVAL_ACCESS` 读列哨兵与毒丸缓冲、`lock.json` 与 36 条轨迹防篡改、非阻断 `learning_ready`、真实 `r0.parquet` 的 `P01-T007` 对齐校验、禁用 `torch`/`pandas`/`pyarrow` 的子进程纯 NumPy `recompute <= 1e-12` 及 `"test"` 键禁令）与本机 `RTX 4060` CUDA 算子探针全部通过；旧包既有 9 项 Windows 非管理员/机型命名测试异常已核实与本次变更无关。
+- 边界：软件就绪验收不等于 T013 实验完成，正式 44 条 400/500 轮 CUDA 训练尚未运行；关闭 [DELEGATION](../DELEGATION.md) 委托指针，`P02-T013` 保持 `todo`，等待授权提交实现与启动 `r0` 两折正式预检与执行。

@@ -39,9 +39,9 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 
 | 字段 | 值 |
 | --- | --- |
-| Status | `open` |
+| Status | `closed` |
 | 变更名 | `implement-t013-r0-temporal-backtest` |
 | 研究任务 | P02-T013 |
 | 结束判据 | 活跃目录已移除，归档独立验证为 PASS，验证依据与当前实现一致 |
 | 研究侧收尾 | 对照 T013 协议 §6 验收软件就绪，记录决定并更新阶段计划与 state 至 r0 两折正式预检交接点。 |
-| Recycle record | — |
+| Recycle record | 2026-12-18，核对活跃目录已移除、归档 verification.md 为 PASS 且 verification-state.json 哈希与当前实现/协议一致，完成软件就绪验收并关闭委托，见 [D073](research/decisions.md#d073-t013-软件就绪验收与委托回收)。 |

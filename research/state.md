@@ -1,12 +1,12 @@
 # 当前状态
 
 更新时间：2026-12-18，Asia/Shanghai。
-当前阶段：[P02](phases/P02/plan.md) 进行中。当前优先任务为 `P02-T013` r0 神经模型两折时间回测（状态 `todo`）；`P02-T010` 保持待执行。
+当前阶段：[P02](phases/P02/plan.md) 进行中。当前优先任务为 `P02-T013` r0 神经模型两折时间回测（状态 `todo`，软件已就绪，待授权正式运行）；`P02-T010` 保持待执行。
 
 ## 恢复位置
 
-已按 [D072](decisions.md#d072-t013-两折回测协议冻结与优先推进) 冻结 [T013 两折回测协议](phases/P02/t013-backtest-protocol.md)（`P2-t013-r0-backtest-L6-H3-v1`），在 [DELEGATION.md](../DELEGATION.md) 登记软件委托 `implement-t013-r0-temporal-backtest` 为 `open` 并建立 OpenSpec 提案。[D069](decisions.md#d069-evolvegcnh-多种子调参候选) 仍为待讨论建议，本轮未启动实验。
+`implement-t013-r0-temporal-backtest` 已归档独立验证 `PASS`，并按 [D073](decisions.md#d073-t013-软件就绪验收与委托回收) 完成研究侧软件就绪验收与委托回收（当前无在途委托）。实现源码、归档记录及本次研究侧验收记录尚在分支 `fjw2013` 工作区未提交。[D069](decisions.md#d069-evolvegcnh-多种子调参候选) 仍为待讨论建议，本轮未启动训练。
 
 ## 下一可执行动作
 
-在 OpenSpec 侧对 `implement-t013-r0-temporal-backtest` 完成实现、独立验证（`PASS`）与归档；研究侧只读核对回收软件就绪后，在本机 `RTX 4060` CUDA 环境下执行 T013 预检与两折正式回测，随后接续 `P02-T010`。
+待用户确认是否先将软件实现、归档与 D073 验收记录提交/推送至 `fjw2013`；获授权正式执行后，配置 T013 正式运行 JSON 并通过 `D:\venvs\benchmark-t008\Scripts\python.exe -m benchmark.temporal_backtest` 在本机 `RTX 4060` CUDA 环境依次执行 `preflight` → `cost-sample` → 44 条 `fit`（`--all-screening` / `--all-pending`）→ `select` → `lock` → `report` → `recompute`，完成后进行 T013 研究验收并接续 `P02-T010`。
