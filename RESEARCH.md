@@ -12,6 +12,7 @@
 - [P02-T007 发布图固定融合强度协议](research/phases/P02/t007-published-graph-protocol.md)
 - [P02-T009 职业子类共享技能图协议](research/phases/P02/t009-graph-protocol.md)
 - [P02-T012 EvolveGCN-H 发布图消融协议](research/phases/P02/t012-evolvegcnh-protocol.md)
+- [P02-T013 r0 神经模型两折时间回测协议](research/phases/P02/t013-backtest-protocol.md)
 - [P02-T005 训练条件与成本方案](research/reports/p02-t005-20261107-01/report.md)
 - [P01 阶段汇总](research/analyses/p01-t008-stage-summary-20261018-01/report.md)
 - [委托指针](DELEGATION.md)
