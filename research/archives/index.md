@@ -421,3 +421,11 @@ region/r0 产物：[组合报告](../reports/p02-t002-remaining-20261022-01/repo
 对象：[p02-t012-r0-20261216T234336Z](../runs/p02-t012-r0-20261216T234336Z/summary.md)。
 
 2026-12-17 已将云机运行目录完整回传至本机工作区的同名 run，保留云机原件。按 [交付清单](../runs/p02-t012-r0-20261216T234336Z/report.json) 核对 301 项大小及 SHA-256，按 [报告清单](../runs/p02-t012-r0-20261216T234336Z/report/artifacts-sha256.json) 核对 4 项 SHA-256，全部匹配。复算回执来自云机，本地仅核对文件。摘要、报告及摘要直接引用的执行脚本和回执随本次提交入库，身份由 Git 历史追溯。完整运行目录未入库、未封存，异地备份未核验。
+
+## P02-T013 r0 两折时间回测（2026-12-19）
+
+对象：[p02-t013-r0-20261219-01](../runs/p02-t013-r0-20261219-01/summary.md) 与 [T013 跨折分析报告](../analyses/p02-t013-r0-backtest-20261219-01/report.md)。执行环境为本机 `NVIDIA GeForce RTX 4060 Laptop GPU`（`D:\venvs\benchmark-t008`），基准提交 `b787234`（分支 `fjw2013`）。
+
+44 条 CUDA 拟合、6 块选模、两折统一锁定（`lock.json`）、18 对 `validation`/`eval` 独立重复（最大差 `0.0`）、`P01-T007` 对齐校验与纯 NumPy 脱机 `recompute`（`max_abs_diff=0.0`）全部通过，累计计费 `2,714.421s`。
+
+保存状态：配置、可读摘要、跨折分析报告与研究记录随本次文档提交入库并推送至 `origin/fjw2013`（提交身份从 Git 历史追溯）；完整 `trajectories/`、`report/arrays.npz`、`ledger.json` 等大型产物仍保留本机工作区（受 `.gitignore` 忽略），未封存，异地备份与恢复未核验。

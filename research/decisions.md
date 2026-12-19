@@ -938,3 +938,14 @@ T010 仍优先，T011 汇总时纳入时间稳定性证据。已查看主测试�
 - 核对归档 `verification-state.json`（SHA-256 `c4901fa1f18b8a59e75b0509076e184dc7d6c7d8d8221edb26ddb0ea18303e11`）：`benchmark/temporal_backtest/` 全部 12 个源码模块、5 个测试模块（含 `__init__.py`）与 [T013 协议](phases/P02/t013-backtest-protocol.md) 的当前哈希与验证快照一致，既有包与历史产物零改动。
 - 对照[协议 §6](phases/P02/t013-backtest-protocol.md#6-软件交付检查)接受软件就绪：12/12 `unittest`（含 44 条合成端到端、`EVAL_ACCESS` 读列哨兵与毒丸缓冲、`lock.json` 与 36 条轨迹防篡改、非阻断 `learning_ready`、真实 `r0.parquet` 的 `P01-T007` 对齐校验、禁用 `torch`/`pandas`/`pyarrow` 的子进程纯 NumPy `recompute <= 1e-12` 及 `"test"` 键禁令）与本机 `RTX 4060` CUDA 算子探针全部通过；旧包既有 9 项 Windows 非管理员/机型命名测试异常已核实与本次变更无关。
 - 边界：软件就绪验收不等于 T013 实验完成，正式 44 条 400/500 轮 CUDA 训练尚未运行；关闭 [DELEGATION](../DELEGATION.md) 委托指针，`P02-T013` 保持 `todo`，等待授权提交实现与启动 `r0` 两折正式预检与执行。
+
+## D074: P02-T013 研究侧验收
+
+状态：`accepted`。日期：2026-12-19。来源：用户审阅 [T013 运行摘要](runs/p02-t013-r0-20261219-01/summary.md) 与 [跨折分析报告](analyses/p02-t013-r0-backtest-20261219-01/report.md) 后确认接受验收并提交推送。
+
+核对与验收：
+
+- 正式运行 `p02-t013-r0-20261219-01`（基准提交 `b787234`，本机 `RTX 4060 Laptop GPU` 确定性 FP32）按 [T013 协议](phases/P02/t013-backtest-protocol.md) 完成 44 条拟合、6 块折内选模、两折统一锁定（`lock.json`）、18 对 `validation` 与 18 对 `eval` 独立重复（最大绝对预测差与归一化 MAE 差均为 `0.0`）、`P01-T007` 对齐校验及纯 NumPy 脱机 `recompute`（`max_abs_diff=0.0`，`source_parquet_touched=false`），累计计费 `2,714.421s`。
+- 跨期稳健性判定（主参照 `LastValue`，`eval` 开发评估）：仅 `LSTM` 两折跨 seed 平均 `eval` MAE 收益均为正（Fold A `+0.94%`、Fold B `+14.56%`），但 Fold A 平均 RMSE 恶化 `+1.98%`（超 `1%` 约束）；`GRU` 一负一正（`-1.34%` / `+6.64%`），且 `A:GRU` 末段未完全稳定（`learning_ready=false`，不阻塞验收）；`EvolveGCN-H` 仅自环两折均负且高方差坍塌（`-99.84%` / `-21.58%`）。两折时间重叠且位于主训练期内，结果仅作 `development_backtest` 开发证据，不替代主测试期，也不构成图收益结论。
+- 决定：接受 `P02-T013` 完成，将 [P02 计划](phases/P02/plan.md) 中 `P02-T013` 由 `in_progress` 转为 `done`，后续接续 `P02-T010`（共享技能图独立价值检验）；按 [D071](#d071-p02-收束原则) 不为 `A:GRU` 末段追加训练轮数。
+- 保存：配置、可读摘要、跨折分析报告与研究记录随本次授权提交并推送至 `origin/fjw2013`（提交身份从 Git 历史追溯）；完整大型产物留存本机工作区，未封存，异地备份未核验。
