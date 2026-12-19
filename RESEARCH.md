@@ -8,6 +8,8 @@
 - [T005 原服务器受控复跑指导](research/phases/P01/t005-evolvegcnh-guide.md)
 - [T007 训练期内部两折无图回测指导](research/phases/P01/t007-backtest-guide.md)
 - [第二阶段计划](research/phases/P02/plan.md)
+- [P02 阶段汇总与节点诊断](research/analyses/p02-t011-stage-summary-20261219-01/report.md)
+- [第三阶段计划](research/phases/P03/plan.md)
 - [P02 后续训练协议](research/phases/P02/protocol.md)
 - [P02-T007 发布图固定融合强度协议](research/phases/P02/t007-published-graph-protocol.md)
 - [P02-T009 职业子类共享技能图协议](research/phases/P02/t009-graph-protocol.md)
