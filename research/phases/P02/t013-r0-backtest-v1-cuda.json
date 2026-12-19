@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scientific_version": "P2-t013-r0-backtest-L6-H3-v1",
+  "purpose": "formal",
+  "device": "cuda",
+  "output_root": "../../runs/p02-t013-r0-20261219-01",
+  "demand_path": null,
+  "limits": {
+    "time_seconds": 3600.0,
+    "sample_seconds": 900.0,
+    "spend_seconds": 28800.0,
+    "ram_bytes": 4294967296,
+    "vram_bytes": 2147483648,
+    "disk_bytes": 4294967296
+  },
+  "epochs_recurrent": 400,
+  "epochs_evolvegcn": 500,
+  "sample_epochs": 10,
+  "node_chunk": 2048,
+  "published_inputs": true,
+  "p01_reference_check": true
+}

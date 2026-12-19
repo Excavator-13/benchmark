@@ -1,0 +1,47 @@
+# Implementation Notes
+
+- Change: implement-t013-r0-temporal-backtest
+- Schema: spec-driven
+- Store: local
+- Implementation roots: D:\benchmark
+- Updated: 2026-12-18T20:04:26+08:00
+- Implementation revision: 24a2069090ad1909044a191e0d89e7dd0676618f (dirty worktree：仅新增 `benchmark/temporal_backtest/` 与本 `implementation-notes.md`，更新 `openspec/changes/implement-t013-r0-temporal-backtest/tasks.md`；三大既有包、`benchmark/graph_method`、`dataset/`、`research/`、`DELEGATION.md` 均零改动)
+- Progress: 12/12 tasks complete
+
+## Implementation Map
+
+| Task / requirement / scenario | Code and tests | Decisions / context |
+| ----------------------------- | -------------- | ------------------- |
+| 1.1 包结构、CLI、协议常量、44 条矩阵、目录隔离与主切分拒绝 | `benchmark/temporal_backtest/__init__.py`, `__main__.py`, `cli.py`, `protocol.py`, `matrix.py`; 测试 `benchmark/temporal_backtest/tests/test_protocol_matrix_data.py` | `protocol.py` 与 `matrix.py` 保持纯 Python（零 `torch`/`pandas`/`pyarrow` 顶层导入）；绑定 `P2-t013-r0-backtest-L6-H3-v1` 协议文档 SHA-256；枚举 Fold A/B 共 6 块 44 条完整拟合（14 screening + 12 confirmation `a` + 18 repeat `b`，`seed 0` 胜者复用为 `seed 0/a`）；`formal`（`research/runs/<subdir>`）与 `fixture` 输出隔离；`reject_main_split_artifact` 拒绝 T006/T007/T008/T012 产物；原子写含 Windows WinError 5 重试。 |
+| 1.2 折切分复用、列投影数据适配、RMS/掩码与读列哨兵 | `benchmark/temporal_backtest/data.py`; 测试 `benchmark/temporal_backtest/tests/test_protocol_matrix_data.py` | 复用 `benchmark.nograph_baseline.protocol` 的 `FOLD_A`（18 月）与 `FOLD_B`（21 月）切分与 `pd.read_parquet(..., columns=...)` 列投影；计算折内 float64 统一 RMS `s_fold` 与 `fit18`/`fit21` 活跃度/常数掩码；进程级 `EVAL_ACCESS` 哨兵永久禁止解码 `2023-04..12` 并禁止未 `arm("report", lock_sha256)` 解码当折 `eval` 目标月；构建未解码列填充 `np.float32(np.nan)` 毒丸的 36 列缓冲供 `nograph_baseline` 调用。 |
+| 2.1 GRU / LSTM 确定性训练引擎与诊断 | `benchmark/temporal_backtest/engine.py`; 测试 `benchmark/temporal_backtest/tests/test_models_engine_selection.py` | 复用 `RecurrentForecaster` 与 `squared_error_sum` 实现 Fold A（10 窗/轮）与 Fold B（13 窗/轮）下 `GRU`（3,459 参、400 轮）与 `LSTM`（4,579 参、仅取 `h`、400 轮）确定性训练、全局 L2 裁剪 `max_norm=1.0`、Adam 更新、候选初值摘要配对及隐状态饱和诊断记录。 |
+| 2.2 EvolveGCN-H 仅自环冷启动引擎与监控 | `benchmark/temporal_backtest/engine.py`; 测试 `benchmark/temporal_backtest/tests/test_models_engine_selection.py` | 复用 `EvolveGCNHForecaster(..., add_self_loops=False, cached=False)`（315 参、500 轮）显式构建精确 N 条单位阵自环边，实现全图稳定 `TopK(k=6)` 节点序平局打破监控、`validation`/`eval` 冷启动隔离、整段反传与逐轮 `history.json`/梯度/`initial_weight` 梯度/TopK 饱和记录。 |
+| 2.3 逐轨迹选轮、块内选学习率与断点恢复 | `benchmark/temporal_backtest/engine.py`, `runner.py`; 测试 `benchmark/temporal_backtest/tests/test_models_engine_selection.py` | 逐轨迹在 epoch `1..target_epoch` 选择最早最低验证 MSE checkpoint（排除 epoch 0）；各 `(fold, model)` 块按 `seed 0` 验证 MSE 选学习率（精确平局取较小值），确保主切分超参不渗透；支持路径无关同科学身份的逐轮原子断点恢复。 |
+| 3.1 独立账本、预检与成本采样门控 | `benchmark/temporal_backtest/ledger.py`, `runner.py`, `cli.py`; 测试 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 实现独立 T013 `SessionLedger`（拒绝 T006/T008/T012 历史账本）、单 worker 锁、依赖与 RAM/VRAM/磁盘资源下限及 CPU/CUDA 小图计算探针 `preflight`；实现 6 块首候选 10 轮 `cost-sample` 投影与 30% 余量预算门控。 |
+| 3.2 验证重复检查、非阻断诊断与两折统一锁定 | `benchmark/temporal_backtest/runner.py`, `report.py`; 测试 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 实现 18 对 `a/b` 验证重复检查（CPU `<= 1e-6`、CUDA `<= 1e-4` 并校验 `b` 独立执行记录）；6 块非阻断学习有效性/末段诊断（`learning_ready`, `blocking=False`）；`lock` 核验全部 6 块选模、44 条有限拟合与 18 对验证重复通过后写入 `lock.json`，并在 `verify_lock_for_report` 发现缺失/超限/篡改时阻断 `report`。 |
+| 4.1 r0 基线生成与 P01-T007 硬对齐校验 | `benchmark/temporal_backtest/baselines.py`; 测试 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 复用 `benchmark.nograph_baseline` 生成 Fold A/B 全部 6 个基线（显式处理 `p01_ridge.predict_from_standardized` 单窗 2D 返回值 reshape 为 3D），并硬性核验与 `P01-T007` 公开 `r0` 身份（`source_sha256`, `node_keys_sha256`, `nodes=2335`）、`SharedRidge lambda`（0.1/1.0）及公开数值一致，不匹配即拒绝。 |
+| 4.2 解锁后全 seed 评估与报告交付 | `benchmark/temporal_backtest/report.py`, `checks.py`; 测试 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 解锁后一次性评估两折全 seed（`0, 1, 2`）`validation`/`eval`（严禁 `"test"` split 键，`evidence_role="development_backtest"`）与 `eval` 阶段 18 对 `a/b` 重复复核；计算非负裁剪敏感性、相对 `LastValue`/`SharedRidge` 收益、跨 seed 汇总、`validation->eval` 排名变化与两折跨期正收益/恶化 `<= 1%` 判定，写出 `report.json`、`arrays.npz`、`provenance.json`、`summary.md`、`artifacts-sha256.json`。 |
+| 4.3 纯 NumPy 脱机复算 | `benchmark/temporal_backtest/checks.py`, `cli.py`; 测试 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 纯 NumPy + 标准库实现 `recompute`（零 `torch`/`pandas`/`pyarrow` 导入、`1e-12` 容差、全量 SHA-256 核验），验证移走源 parquet 后可脱机复算及缺件/篡改交付目录拒绝。 |
+| 5.1 小样例完整端到端闭环验证 | `benchmark/temporal_backtest/tests/fixtures.py`, `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py` | 合成小样例完整跑通 `preflight` -> `cost-sample` -> 44 条完整矩阵 `fit`/`resume` -> 6 块 `select` -> `lock` -> `report` -> 脱机 `recompute`，覆盖中断恢复一致性、非阻断 `learning_ready=false` 锁定、锁/checkpoint 篡改阻断及独立子进程拦截 `torch`/`pandas`/`pyarrow` 复算。 |
+| 5.2 三大既有包回归验证 | 见下方 Checks Run | 在三大既有包零源码修改前提下运行全量现有测试套件，确认所有失败均与本次 T013 无关（为 Windows 非管理员 symlink 权限、Windows 路径分隔符或本机物理 RTX 4060 GPU 设备键字符串差异）。 |
+
+## Checks Run
+
+| Command | Working directory / setup | Result / evidence | Run time or revision |
+| ------- | ------------------------- | ----------------- | -------------------- |
+| `D:\venvs\benchmark-t008\Scripts\python.exe -m benchmark.temporal_backtest --help` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`） | 退出码 `0`；完整列出 `preflight`, `cost-sample`, `fit`, `resume`, `select`, `lock`, `report`, `recompute` 8 个子命令。 | Revision `24a20690`（本次会话） |
+| `D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/temporal_backtest/tests -v` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`；该 venv 未安装 `pytest`，全仓库统一使用标准库 `unittest`） | `Ran 12 tests in 75.814s — OK`（12/12 通过）。覆盖协议矩阵、`EVAL_ACCESS` 读列哨兵、三模型训练与冷启动、平局选模、断点恢复、成本/重复/非阻断诊断门、真实 `dataset/demand/r0.parquet` 上 Fold A/B `P01-T007` 对齐校验、44 条小样例端到端与子进程纯 NumPy 脱机 `recompute`。 | Revision `24a20690`（本次会话） |
+| `$env:PYTHONPATH="D:\benchmark;D:\benchmark\benchmark\nograph_baseline\tests"; D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/nograph_baseline/tests -t benchmark/nograph_baseline/tests` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`） | `Ran 288 tests in 659.074s`：282 passed，3 skipped，3 errors。3 处 error 均为 Windows 非管理员缺少 `os.symlink` 特权触发 `OSError: [WinError 1314]`（位于 `test_folds.py:925`, `test_runner_cli.py:1840`, `test_runner_cli.py:2352`），与本次修改无关。 | Revision `24a20690`（本次会话） |
+| `D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/evolvegcn_h_comparison/tests -t D:\benchmark -v` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`） | `Ran 18 tests in 732.793s — OK`（18/18 通过），包含本机 RTX 4060 CUDA 500 轮确定性及断点恢复冒烟测试（`test_cuda_smoke.py`）。 | Revision `24a20690`（本次会话） |
+| `D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/evolvegcn_h_comparison/ablation/tests -t D:\benchmark -v` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`） | `Ran 55 tests in 268.928s`：53 passed，1 failure，1 error。失败与错误均位于 `test_t012_recovery_cost_gates.py:271,333`：旧测试硬编码 `timing_device == "cuda"`，而本机存在物理 RTX 4060 GPU 返回 `"cuda:NVIDIA GeForce RTX 4060 Laptop GPU:8.9"`，属既有机型命名假设问题。 | Revision `24a20690`（本次会话） |
+| `$env:PYTHONPATH="D:\benchmark;D:\benchmark\benchmark\multivariate_time_series\tests"; D:\venvs\benchmark-t008\Scripts\python.exe -m unittest discover -s benchmark/multivariate_time_series/tests -t benchmark/multivariate_time_series/tests` | `D:\benchmark`；`D:\venvs\benchmark-t008\Scripts\python.exe`（`BypassSandbox: true`） | `Ran 361 tests in 2124.558s`：355 passed，2 skipped，3 errors，1 failure。3 处 error 均为 Windows 非管理员无 `os.symlink` 特权 `OSError: [WinError 1314]`（`test_temporal_artifacts_checks.py:74`, `test_temporal_cli.py:263`, `test_temporal_repairs.py:115`）；1 处 failure 位于 `test_t007_end_to_end.py:241`，Windows manifest 路径键 `'report\\report.json'` 与旧测试硬编码 POSIX `'report/report.json'` 不符。 | Revision `24a20690`（本次会话） |
+
+## Verification Reminders
+
+1. **Python 环境与测试运行方式**：正式环境位于工作区外的 `D:\venvs\benchmark-t008\Scripts\python.exe`，未安装 `pytest`；验证请使用标准库 `unittest` 并注意 Windows 沙箱访问工作区外 venv 需要 `BypassSandbox: true`。
+2. **正式大规模训练尚未执行（符合本变更范围边界）**：本次 apply 已在 CPU 合成小样例上完整跑通 44 条完整矩阵端到端流程，并在真实 `dataset/demand/r0.parquet` 上完成 Fold A/B `P01-T007` 基线生成与公开数值硬对齐校验；正式 `r0.parquet` 的 44 条 400/500 轮 CUDA 正式运行属于独立实验执行阶段，尚未运行，需在验证时区分“小样例端到端/真实基线对齐已验证”与“正式 44 条全量训练尚未运行”。
+3. **既有包测试在当前主机上的环境固有异常**：在 Windows 非管理员（无 `os.symlink` 特权）且携带物理 RTX 4060 GPU 的当前主机上，旧包测试存在上述 9 处既有环境/平台假设失败（6 处 `WinError 1314`、1 处 `report\\report.json` 反斜杠、2 处 `timing_device` 设备名字符串）；三大既有包及历史产物均保持零修改。
+4. **建议独立验证重点核查的路径与机制**：
+   - `benchmark/temporal_backtest/data.py` 与 `tests/test_protocol_matrix_data.py`：`EVAL_ACCESS` 哨兵对 `2023-04..12` 与未解锁当折 `eval` 月份的列拦截，以及传递给 `nograph_baseline` 的 36 列 `NaN` 毒丸缓冲。
+   - `benchmark/temporal_backtest/report.py` 与 `runner.py`：`lock.json` 与 36 条锁定轨迹 checkpoint 哈希校验对 `report` 的防篡改阻断，以及 `learning_ready=false` 的非阻断语义。
+   - `benchmark/temporal_backtest/checks.py` 与 `cli.py`：独立子进程禁用 `torch`/`pandas`/`pyarrow` 后执行 `recompute` 达 `<= 1e-12` 精度，以及全交付物不含 `"test"` split 键（见 `benchmark/temporal_backtest/tests/test_gates_baselines_report_recompute.py`）。
