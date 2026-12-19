@@ -12,6 +12,8 @@
 
 ## 已有运行
 
+2026-12-19 [P02-T010 实机产物](../runs/p02-t010-shared-graph-20261219T015441Z/summary.md)已回传至运行目录的 `return/` 并核对清单。完整产物由 Git 忽略，未封存，独立备份未核验。本次提交保存运行摘要和研究验收记录，仅从 Git 无法恢复原始产物。
+
 ### P02-T008 架构比较（2026-12-11 至 2026-12-14）
 
 [r0 LSTM](../reports/p02-t008-r0-lstm-v6-cuda-20261211-01/report.md)的报告与运行回执入库 `a0a84c3`，[r0 EvolveGCN-H](../reports/p02-t008-r0-evolvegcn-h-v1-cuda-20261214-01/report.md)的报告与回执入库 `c2045e6`，[Region](../reports/p02-t008-region-evolvegcn-h-v1-cuda-20261214-01/report.md)、[r1](../reports/p02-t008-r1-evolvegcn-h-v1-cuda-20261214-01/report.md)的报告、回执与[跨架构汇总](../analyses/p02-t008-architecture-comparison-20261214-01/report.md)入库 `ff3da8e`。报告中引用的逐次拟合 `metrics.json` 和选模 `selection.json` 未随这些提交入库。完整运行产物未封存，异地备份未核验。

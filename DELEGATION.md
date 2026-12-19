@@ -40,8 +40,8 @@ OpenSpec 的 propose / apply / verify / fix / archive 既不读也不写它，�
 | 字段 | 值 |
 | --- | --- |
 | Status | `closed` |
-| 变更名 | `implement-t012-evolvegcnh-ablation` |
-| 研究任务 | P02-T012 |
+| 变更名 | `implement-t010-shared-graph` |
+| 研究任务 | P02-T010 |
 | 结束判据 | 活跃目录已移除，归档独立验证为 PASS，验证依据与当前实现一致 |
-| 研究侧收尾 | 对照 T012 v2 §7 验收软件，更新阶段计划及 r0 预检交接点。 |
-| Recycle record | 2026-12-17，原指针仍为已关闭的 T008，未见 T012 事前登记。依归档证据补记回收，见 [D067](research/decisions.md#d067-t012-软件就绪验收)。 |
+| 研究侧收尾 | 对照 [T010 v1 §5](research/phases/P02/t010-shared-graph-protocol.md#5-报告与验收)验收软件，区分模拟与实机证据，更新阶段计划及 r0 预检交接点，明确 T007 复用和 T009 映射的待核项。 |
+| Recycle record | 2026-12-19，已按 [D073](research/decisions.md#d073-t010-软件就绪验收)验收软件并更新 r0 预检交接点。 |
