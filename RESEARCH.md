@@ -19,12 +19,14 @@
 - [P02-T005 训练条件与成本方案](research/reports/p02-t005-20261107-01/report.md)
 - [P01 阶段汇总](research/analyses/p01-t008-stage-summary-20261018-01/report.md)
 - [委托指针](DELEGATION.md)
-- [建议与决定](research/decisions.md)
+- [研究想法及重访条件](research/ideas.md)
+- [研究决定及待决提案](research/decisions.md)
 - [实验与归档索引](research/archives/index.md)
 - [首次记录标准化](research/archives/migrations/20261006-standardize-research.md)
 - [历史材料整理与路径映射](research/archives/migrations/20261008-legacy-cleanup.md)
+- [新版记录约定的增量采用](research/archives/migrations/20261220-incremental-adoption.md)
 - [上游参考与本地文献说明](references/README.md)
 
-总计划描述研究方向；阶段计划是任务和验收状态的权威来源；state 提供当前工作位置和下一动作；decisions 区分候选建议与已接受决定；run 保存执行事实；归档索引维护封存、提交及备份状态。
+总计划描述研究方向；阶段计划是任务和验收状态的权威来源；state 提供当前交接点；ideas 维护可重访的想法及条件；decisions 维护提案与决定；run 和分析保存执行事实与证据；归档索引维护产物保存及备份状态。当前阶段采用新版模板，已结束阶段和历史证据可沿用原有布局，范围见增量采用记录。
 
 按仓库内的 [research-maintainer skill](.agents/skills/research-maintainer/SKILL.md)维护，其他 agent 无需依赖本机全局安装；本项目以仓库版本为准。运行代码 commit 是历史身份，无需随 HEAD 更新。旧包和包内快照保持封存时内容；后续提交和备份在外部索引记录。
