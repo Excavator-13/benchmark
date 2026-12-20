@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "<ID>",
+  "task_id": "<ID>",
+  "source": {
+    "repository": null,
+    "base_commit": null,
+    "relevant_diff_path": null,
+    "executed_files_sha256_path": null
+  },
+  "protocol": {
+    "version": null,
+    "snapshot_path": null
+  },
+  "config_path": null,
+  "environment_path": null,
+  "input_manifest_path": null,
+  "commands_path": null,
+  "output_manifest_path": null,
+  "limitations": []
+}

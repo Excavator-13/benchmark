@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Maintainer"
-  short_description: "Maintain research plans, evidence, and agent handoffs"
-  default_prompt: "Use $research-maintainer to resume this research project and maintain its plans, current work, decisions, and experiment provenance."
+  short_description: "Maintain research ideas, progress, decisions and evidence"
+  default_prompt: "Use $research-maintainer to resume this project, revisit relevant ideas and maintain progress, decisions and evidence."
